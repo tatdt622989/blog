@@ -1,0 +1,882 @@
+<!DOCTYPE HTML>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+  <title>2026 年 12 月 JLPT 考前最後一週衝刺攻略：用 AI 抓錯題盲點、練聽力與考場急救包 | 6yuwei</title>
+  
+  <meta name="author" content="6yuwei">
+  <meta name="description" content="2026 年 12 月 6 日 JLPT 日檢倒數一週怎麼搶分？整理 N1 到 N5 官方合格門檻與配速底線，示範如何用 Claude 與 ChatGPT 拆解考古題錯因、強化讀解刪去法與喇叭公放聽力訓練，附上台灣 LTTC 考場必帶清單。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/">
+  
+  <link rel="alternate" hreflang="zh-TW" href="https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://blog.6yuwei.com/zh-cn/2026/11/29/jlpt-2026-december-last-week-ai-study-guide/">
+  
+  <link rel="alternate" hreflang="en" href="https://blog.6yuwei.com/en/2026/11/29/jlpt-2026-december-last-week-ai-study-guide/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/">
+  
+
+  <meta property="og:title" content="2026 年 12 月 JLPT 考前最後一週衝刺攻略：用 AI 抓錯題盲點、練聽力與考場急救包"/>
+  <meta property="og:description" content="2026 年 12 月 6 日 JLPT 日檢倒數一週怎麼搶分？整理 N1 到 N5 官方合格門檻與配速底線，示範如何用 Claude 與 ChatGPT 拆解考古題錯因、強化讀解刪去法與喇叭公放聽力訓練，附上台灣 LTTC 考場必帶清單。"/>
+  <meta property="og:site_name" content="6yuwei"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/"/>
+  <meta property="og:locale" content="zh_TW"/>
+  
+  <meta property="og:locale:alternate" content="zh_CN"/>
+  
+  <meta property="og:locale:alternate" content="en_US"/>
+  
+  <meta property="og:image" content="https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/cover.jpg?v=d9ec6f0a" />
+  <meta property="og:image:alt" content="2026 年 12 月 JLPT 考前最後一週衝刺攻略：用 AI 抓錯題盲點、練聽力與考場急救包" />
+  
+  <meta property="article:published_time" content="2026-11-29T14:40:00.000Z" />
+  <meta property="article:modified_time" content="2026-11-29T14:40:00.000Z" />
+  <meta property="article:section" content="日語學習" />
+  
+  <meta property="article:tag" content="日語學習" />
+  
+  <meta property="article:tag" content="AI" />
+  
+  <meta property="article:tag" content="Claude" />
+  
+  <meta property="article:tag" content="ChatGPT" />
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 年 12 月 JLPT 考前最後一週衝刺攻略：用 AI 抓錯題盲點、練聽力與考場急救包">
+  <meta name="twitter:description" content="2026 年 12 月 6 日 JLPT 日檢倒數一週怎麼搶分？整理 N1 到 N5 官方合格門檻與配速底線，示範如何用 Claude 與 ChatGPT 拆解考古題錯因、強化讀解刪去法與喇叭公放聽力訓練，附上台灣 LTTC 考場必帶清單。">
+  <meta name="twitter:image" content="https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/cover.jpg?v=d9ec6f0a">
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":"https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/","url":"https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/","headline":"2026 年 12 月 JLPT 考前最後一週衝刺攻略：用 AI 抓錯題盲點、練聽力與考場急救包","description":"2026 年 12 月 6 日 JLPT 日檢倒數一週怎麼搶分？整理 N1 到 N5 官方合格門檻與配速底線，示範如何用 Claude 與 ChatGPT 拆解考古題錯因、強化讀解刪去法與喇叭公放聽力訓練，附上台灣 LTTC 考場必帶清單。","datePublished":"2026-11-29T14:40:00.000Z","dateModified":"2026-11-29T14:40:00.000Z","inLanguage":"zh-TW","articleSection":"日語學習","keywords":"日語學習, AI, Claude, ChatGPT","author":[{"@type":"Person","name":"6yuwei","url":"https://blog.6yuwei.com/"}],"publisher":{"@type":"Organization","name":"6yuwei","url":"https://blog.6yuwei.com/","logo":{"@type":"ImageObject","url":"https://blog.6yuwei.com/img/logo.png","width":596,"height":230}},"image":["https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/cover.jpg"]}</script>
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.6yuwei.com/"},{"@type":"ListItem","position":2,"name":"日語學習","item":"https://blog.6yuwei.com/categories/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/"},{"@type":"ListItem","position":3,"name":"2026 年 12 月 JLPT 考前最後一週衝刺攻略：用 AI 抓錯題盲點、練聽力與考場急救包","item":"https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/"}]}</script>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  </noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  </noscript>
+
+  <script>
+  (function(){
+    var callbacks = [];
+    var loaded = false;
+    window.loadBlogThirdParty = function(callback){
+      if (loaded) {
+        callback();
+      } else {
+        callbacks.push(callback);
+      }
+    };
+    function flush(){
+      if (loaded) return;
+      loaded = true;
+      callbacks.splice(0).forEach(function(callback){ callback(); });
+    }
+    function schedule(timeout){
+      if (loaded) return;
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(flush, { timeout: timeout });
+      } else {
+        setTimeout(flush, Math.min(timeout, 1000));
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ schedule(1200); }, { once: true });
+    } else {
+      schedule(1200);
+    }
+    window.addEventListener('load', function(){ schedule(300); }, { once: true });
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(eventName){
+      window.addEventListener(eventName, flush, { once: true, passive: true });
+    });
+  }());
+  </script>
+
+  <script>
+  // Real ads only on the production host, so hexo server and other local previews never inflate AdSense.
+  if (location.hostname === 'blog.6yuwei.com') loadBlogThirdParty(function(){
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3389697259947664';
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+  });
+  </script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://blog.6yuwei.com/favicon-32x32.png?v=20260817">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://blog.6yuwei.com/favicon-192x192.png?v=20260817">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://blog.6yuwei.com/apple-touch-icon.png?v=20260817">
+  <link rel="shortcut icon" href="https://blog.6yuwei.com/favicon.png?v=20260817">
+  
+    <link rel="alternate" href="/rss.xml" title="6yuwei" type="application/rss+xml">
+  
+  <link rel="stylesheet" href="/css/style.css?v=bf31fc8e0c">
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+<!-- Google tag (gtag.js) - GA4 -->
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-HW6MDZLN6Z');
+	loadBlogThirdParty(function(){
+		var script = document.createElement('script');
+		script.async = true;
+		script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HW6MDZLN6Z';
+		document.head.appendChild(script);
+	});
+</script>
+
+
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft">
+  <div class="logo">
+    <a href="/">
+      <img src="/img/logo.svg" alt="6yuwei" width="298" height="115">
+    </a>
+  </div>
+</div>
+<div class="header-search">
+  <button type="button" class="search-trigger header-search__trigger" aria-label="搜尋">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">搜尋</span>
+  </button>
+</div>
+
+<div class="language-switcher">
+  <details class="language-switcher__menu">
+    <summary aria-label="切換語言">
+      <span class="language-switcher__globe" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21M12 3C9.6 5.5 8.4 8.5 8.4 12S9.6 18.5 12 21"></path>
+        </svg>
+      </span>
+      <span class="language-switcher__current">中文</span>
+      <span class="language-switcher__chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="language-switcher__panel">
+      <a
+        href="/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/"
+        lang="zh-TW"
+        hreflang="zh-TW"
+        class="language-switcher__option is-active"
+        aria-current="page"
+      >
+        <span>繁體中文</span>
+        <span class="language-switcher__code" aria-hidden="true">TC</span>
+      </a>
+      <a
+        href="/zh-cn/2026/11/29/jlpt-2026-december-last-week-ai-study-guide/"
+        lang="zh-CN"
+        hreflang="zh-CN"
+        class="language-switcher__option "
+        
+      >
+        <span>簡體中文</span>
+        <span class="language-switcher__code" aria-hidden="true">SC</span>
+      </a>
+      <a
+        href="/en/2026/11/29/jlpt-2026-december-last-week-ai-study-guide/"
+        lang="en"
+        hreflang="en"
+        class="language-switcher__option "
+        
+      >
+        <span>English</span>
+        <span class="language-switcher__code" aria-hidden="true">EN</span>
+      </a>
+    </div>
+  </details>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">首頁</a></li>
+    
+      <li><a href="/archives">彙整</a></li>
+    
+      <li><a href="/ai-dev-map/">開發地圖</a></li>
+    
+    <li><a href="https://iraiya.com" target="_blank" rel="noopener">產品</a></li>
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div class="mobile-search inner">
+    <button type="button" class="search-trigger mobile-search__trigger" aria-label="搜尋">
+      <span class="search-trigger__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <span class="search-trigger__label">搜尋</span>
+    </button>
+  </div>
+  <div id="content" class="inner">
+    
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="post-2026-年-12-月-JLPT-考前最後一週衝刺攻略：用-AI-抓錯題盲點、練聽力與考場急救包" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon" style="display: none"></div>
+        <time class="dt-published" datetime="2026-11-29T14:40:00.000Z"><a href="/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/">2026-11-29</a></time>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">2026 年 12 月 JLPT 考前最後一週衝刺攻略：用 AI 抓錯題盲點、練聽力與考場急救包</h1>
+  
+
+    </header>
+    
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p class="post-cover-frame"><img src="/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/cover-card-720.jpg?v=6eb2a61f" alt="溫暖日系扁平向量插畫描繪冬日陽光書桌上的筆記本、耳機、無數字指針時鐘、鉛筆橡皮擦、熱茶與象徵 AI 學習助手的發光稜鏡，呈現 2026 年 12 月 JLPT 考前最後一週專注複習氛圍" width="1280" height="720" decoding="async" class="auto-layout-image post-cover-image" srcset="/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/cover-card-480.jpg?v=6709a5e9 480w, /2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/cover-card-720.jpg?v=6eb2a61f 720w, /2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/cover-card-960.jpg?v=b08555ef 960w, /2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/cover.jpg?v=d9ec6f0a 1280w" sizes="(max-width: 820px) calc(100vw - 40px), 711px"></p>
+<p>距離 <strong>2026 年 12 月 6 日（週日）</strong> 的年度第二回 JLPT 日本語能力試驗只剩最後一週。考前這七天，考生最容易陷入的焦慮就是盯著厚厚的單字本猛背生字，結果背到考前一晚越看越心慌，上了考場反而連原本會的文法都寫錯。</p>
+<p>其實最後七天背全新單字的投資報酬率已經非常低。這個階段真正能把分數拉過合格線的做法只有三件事：<strong>先看懂單科門檻保底、用 AI 把考古題的重複錯因一次挖出來補平、以及把讀解配速和聽力耳朵調回考場狀態</strong>。這篇直接整理一套這七天就能照著跑的實戰流程與台灣考場急救包。</p>
+<span id="more"></span>
+
+<h2 id="先看底線：JLPT-官方合格門檻與各科時間"><a href="#先看底線：JLPT-官方合格門檻與各科時間" class="headerlink" title="先看底線：JLPT 官方合格門檻與各科時間"></a>先看底線：JLPT 官方合格門檻與各科時間</h2><p>JLPT 滿分 180 分，採用項目反應理論（IRT）尺度計分，也就是說並不是答對一題固定給幾分，而是依題目難度與整體作答表現換算。更重要的是，官方規定必須<strong>同時通過總分門檻與每一個分項的最低基準分</strong>，只要有一科掉到基準線以下，就算總分衝到 120 分一樣不合格。</p>
+<p>以下依據 <a target="_blank" rel="noopener" href="https://www.jlpt.jp/">JLPT 官方網站</a> 公告整理各級數的合格線與作答時間，最後一週分配複習精力前請先對照自己的級別：</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右捲動" tabindex="0" style="--table-min-width:560px"><table>
+<thead>
+<tr>
+<th align="left">級別</th>
+<th align="center">總分合格線（滿分 180）</th>
+<th align="left">分項最低門檻</th>
+<th align="left">各節官方考試時間</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>N1</strong></td>
+<td align="center"><strong>100 分</strong></td>
+<td align="left">言語知識 19／讀解 19／聽解 19</td>
+<td align="left">言語知識＋讀解 110 分鐘；聽解 55 分鐘</td>
+</tr>
+<tr>
+<td align="left"><strong>N2</strong></td>
+<td align="center"><strong>90 分</strong></td>
+<td align="left">言語知識 19／讀解 19／聽解 19</td>
+<td align="left">言語知識＋讀解 105 分鐘；聽解 50 分鐘</td>
+</tr>
+<tr>
+<td align="left"><strong>N3</strong></td>
+<td align="center"><strong>95 分</strong></td>
+<td align="left">言語知識 19／讀解 19／聽解 19</td>
+<td align="left">文字語彙 30 分鐘；文法＋讀解 70 分鐘；聽解 40 分鐘</td>
+</tr>
+<tr>
+<td align="left"><strong>N4</strong></td>
+<td align="center"><strong>90 分</strong></td>
+<td align="left">言語知識與讀解合併 38／聽解 19</td>
+<td align="left">文字語彙 25 分鐘；文法＋讀解 55 分鐘；聽解 35 分鐘</td>
+</tr>
+<tr>
+<td align="left"><strong>N5</strong></td>
+<td align="center"><strong>80 分</strong></td>
+<td align="left">言語知識與讀解合併 38／聽解 19</td>
+<td align="left">文字語彙 20 分鐘；文法＋讀解 40 分鐘；聽解 30 分鐘</td>
+</tr>
+</tbody></table></div>
+<p>從規則可以直接推出最後一週的核心戰略：<strong>不要再花時間把強科從 45 分刷到 55 分，而是要把最不穩的那一科穩穩推上 30 分安全區</strong>。只要三科都不踩低標，過關機率就會大幅拉開。</p>
+<hr>
+<h2 id="實戰一：用-AI-做「錯題體檢」，別只問單題為什麼選-B"><a href="#實戰一：用-AI-做「錯題體檢」，別只問單題為什麼選-B" class="headerlink" title="實戰一：用 AI 做「錯題體檢」，別只問單題為什麼選 B"></a>實戰一：用 AI 做「錯題體檢」，別只問單題為什麼選 B</h2><p>很多人用 <strong>Claude</strong> 或 <strong>ChatGPT</strong> 準備日檢，習慣把錯的題目一題一題貼上去問「這題為什麼選 B」。這種問法看完當下覺得懂了，但隔兩天遇到換個句子的同類型考題照樣選錯。</p>
+<p>最後一週更有效率的做法，是把你近兩週寫模擬題或考古題<strong>錯過的 10 到 15 題一次貼給 AI</strong>（直接拍照上傳或貼文字都行），要求它做跨題目的<strong>盲點分類</strong>。你很快就會發現，自己並不是「全部都不會」，而是反覆栽在兩三個固定死角——例如分不清表示逆接的近義句型、敬語的主詞方向搞混，或是漢語長短音總在特定漢字出錯。</p>
+<p>你可以直接把下面這段提示詞貼給 AI 使用：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">我下週日要考 JLPT N2（請自行改為你的級別）。</span><br><span class="line">以下是我最近寫模擬題錯過的 12 題（含題目、選項、我選的答案與正確答案）。</span><br><span class="line">請不要逐題照本宣科翻譯，幫我做三件事：</span><br><span class="line">1. 歸納我反覆犯錯的 3 個核心盲點（例如：接續形態、近義文法語氣差異、副詞呼應）。</span><br><span class="line">2. 針對這些容易混淆的文法或單字，整理成一張「一句話語感差異＋常見陷阱」對照表。</span><br><span class="line">3. 依據我的弱點，立刻出 5 題難度相當、故意放進我常中招陷阱的小測驗，等我作答後再公布解析。</span><br></pre></td></tr></table></figure>
+
+<p>這個流程跑完大概只需要 20 分鐘，但抓出來的全部都是你個人最容易失分的「高頻破口」，比盲目重翻整本文法書精準得多。</p>
+<hr>
+<aside class="article-ad article-ad--article" aria-label="廣告"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="實戰二：讀解總寫不完？用-AI-練結構拆解與配速"><a href="#實戰二：讀解總寫不完？用-AI-練結構拆解與配速" class="headerlink" title="實戰二：讀解總寫不完？用 AI 練結構拆解與配速"></a>實戰二：讀解總寫不完？用 AI 練結構拆解與配速</h2><p>考 <strong>N1</strong> 與 <strong>N2</strong> 的人最常遇到的崩盤情境，是言語知識和讀解合在同一張卷子（110 分鐘與 105 分鐘），前面文字語彙與文法猶豫太久，寫到中長文時只剩不到 40 分鐘，最後情報檢索跟主張理解全靠直覺硬猜。</p>
+<p>最後七天想搶救讀解，重點不在「把整篇文章每個單字查懂」，而在訓練眼睛<strong>快速鎖定作者立場與轉折訊號</strong>。把你寫錯的讀解文章和題目貼給 AI，下達這個指令：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">這是一篇我寫錯的 JLPT 讀解題。請用條列方式幫我拆解：</span><br><span class="line">1. 標出文章中決定答案的「關鍵轉折詞」與「作者真正的主張句」（附上原文與白話解釋）。</span><br><span class="line">2. 逐一分析三個錯誤選項分別用了哪種常見干擾手法（例如：過度推論、偷換主詞、只說了前半段事實、與作者語氣相反）。</span><br><span class="line">3. 提醒我下次看到這類題型時，應該先看文章哪一段來省時間。</span><br></pre></td></tr></table></figure>
+
+<p>連續這樣拆解 5 到 6 篇錯題後，你對選項裡常見的「絕對化字眼」或「因果倒置」會變得非常敏感。</p>
+<p>另外，上考場前建議先把<strong>配速底線</strong>記在心裡：</p>
+<ul>
+<li><strong>N1 &#x2F; N2 言語知識（文字語彙＋文法）</strong>：嚴格壓在 <strong>30 到 35 分鐘</strong> 內寫完。單字和文法題會就會、不會想三分鐘也不會變會，卡住超過 30 秒就先做記號選一個最順眼的跳過，把至少 <strong>70 分鐘</strong> 留給讀解。</li>
+<li><strong>讀解作答順序</strong>：如果平常長文看到後面容易疲乏，可以先衝最後一大題的<strong>情報檢索</strong>（看圖表、公告找條件，像在找答案一樣，最不容易受疲勞影響又能快速拿保底分），再回頭穩穩啃短文、中文與長文。</li>
+</ul>
+<hr>
+<h2 id="實戰三：考前耳朵開機，用語音模式模擬「轉折陷阱」"><a href="#實戰三：考前耳朵開機，用語音模式模擬「轉折陷阱」" class="headerlink" title="實戰三：考前耳朵開機，用語音模式模擬「轉折陷阱」"></a>實戰三：考前耳朵開機，用語音模式模擬「轉折陷阱」</h2><p>聽解是最後一週最容易靠「手感回溫」把分數拉上來的科目。不少考生平常其實聽得懂單字，進考場卻一聽就慌，多半是因為兩個原因：第一是還沒聽懂問題要問什麼對話就結束了；第二是前面聽到關鍵字就急著打勾，結果最後兩句一個「でも」「やっぱり」直接大反轉。</p>
+<p>如果你平常有在用 <strong>ChatGPT 語音模式</strong> 或 <strong>Gemini Live</strong>，這幾天可以把它當成隨機出題的聽力陪練機（關於語音模式的細部互動與糾錯設定，可以參考我之前寫過的 <a href="/2026/08/17/ChatGPT-%E8%AA%9E%E9%9F%B3%E6%A8%A1%E5%BC%8F%E5%AD%B8%E6%97%A5%E8%AA%9E%E5%AF%A6%E6%88%B0%EF%BC%9A%E5%BE%9E%E6%83%85%E5%A2%83%E8%A8%AD%E5%AE%9A%E5%88%B0%E5%8D%B3%E6%99%82%E7%B3%BE%E9%8C%AF%E7%9A%84%E9%AB%98%E6%95%88%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/">ChatGPT 語音模式學日語實戰</a> 與 <a href="/2026/05/25/%E6%97%A5%E8%AA%9E%E8%87%AA%E5%AD%B8%E4%B9%9F%E8%83%BD%E9%AB%98%E6%95%88%EF%BC%8C%E7%B2%BE%E9%81%B8AI%E5%AD%B8%E7%BF%92%E5%B7%A5%E5%85%B7%E5%A4%A7%E5%85%AC%E9%96%8B%EF%BC%882026%E7%89%88%EF%BC%89/">2026 AI 日語學習工具整理</a>）。開語音前先貼一段系統規則：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">請扮演 JLPT N2 聽力考官，我們進行 5 題「課題理解」與「即時應答」模擬。</span><br><span class="line">規則如下：</span><br><span class="line">1. 每題用接近真實考場的自然語速，全片全日文念出題目與男女對話，對話中請刻意安排至少一次意見修正或轉折（如 やっぱり、ただ、でも）。</span><br><span class="line">2. 念完後先停下來等我用日文或中文回答選項，不要直接公布答案。</span><br><span class="line">3. 我回答完再告訴我對錯，並把剛剛對話裡我漏聽的關鍵句慢速重念一次。</span><br></pre></td></tr></table></figure>
+
+<p>除了 AI 互動練習，這裡補充一個很多考生直到考場才後悔的細節：<strong>JLPT 聽解全程都是教室喇叭公放，不是戴耳機考</strong>。這最後三天，請務必拔掉降噪耳機，改用手機或筆電喇叭開中等音量播放模擬題聽力，甚至可以稍微把設備放遠一點，讓耳朵提前適應空間回音和冷氣背景音，考場上才不會因為音質落差而漏聽關鍵助詞。</p>
+<hr>
+<aside class="article-ad article-ad--article" aria-label="廣告"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="倒數-7-天直接照跑的衝刺節奏（11-x2F-30-～-12-x2F-6）"><a href="#倒數-7-天直接照跑的衝刺節奏（11-x2F-30-～-12-x2F-6）" class="headerlink" title="倒數 7 天直接照跑的衝刺節奏（11&#x2F;30 ～ 12&#x2F;6）"></a>倒數 7 天直接照跑的衝刺節奏（11&#x2F;30 ～ 12&#x2F;6）</h2><p>最後一週最怕每天想讀什麼就亂翻什麼。照下面這張節奏表跑，把力氣花在刀口上：</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右捲動" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">日期</th>
+<th align="left">當天核心任務</th>
+<th align="left">建議時長與重點</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>11&#x2F;30（一）</strong></td>
+<td align="left">寫一回完整計時模擬題</td>
+<td align="left">抓出目前最弱的分項，確認離低標 19&#x2F;38 分有多遠</td>
+</tr>
+<tr>
+<td align="left"><strong>12&#x2F;01（二）</strong></td>
+<td align="left">用 AI 做言語知識錯題體檢</td>
+<td align="left">把近義文法、副詞呼應、常錯漢字讀音整理成一頁速查表</td>
+</tr>
+<tr>
+<td align="left"><strong>12&#x2F;02（三）</strong></td>
+<td align="left">讀解計時＋AI 錯誤選項拆解</td>
+<td align="left">練短文與中文抓轉折詞，強迫自己不逐字翻譯</td>
+</tr>
+<tr>
+<td align="left"><strong>12&#x2F;03（四）</strong></td>
+<td align="left">聽力公放練習＋語音模式特訓</td>
+<td align="left">拔掉耳機用喇叭放音，專練即時應答與最後一句反轉題</td>
+</tr>
+<tr>
+<td align="left"><strong>12&#x2F;04（五）</strong></td>
+<td align="left">最後一回全真配速模擬</td>
+<td align="left">盡量挑與正式考相同時段（N1&#x2F;N2 上午、N3–N5 下午）讓大腦習慣</td>
+</tr>
+<tr>
+<td align="left"><strong>12&#x2F;05（六）</strong></td>
+<td align="left">只看錯題速查表＋整備考場用品</td>
+<td align="left">不再刷整份新題；確認考場交通、印好准考證，提早睡覺</td>
+</tr>
+<tr>
+<td align="left"><strong>12&#x2F;06（日）</strong></td>
+<td align="left">考前 15 分鐘暖耳後進場</td>
+<td align="left">通勤時聽一段熟悉語速的日文讓耳朵熱機，不帶焦慮進試場</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="2026-年-12-月-6-日台灣考場急救包與違規紅線"><a href="#2026-年-12-月-6-日台灣考場急救包與違規紅線" class="headerlink" title="2026 年 12 月 6 日台灣考場急救包與違規紅線"></a>2026 年 12 月 6 日台灣考場急救包與違規紅線</h2><p>台灣考區由語言訓練測驗中心（LTTC）主辦，分設台北、桃園、台中、高雄四大考區；<strong>上午場為 N1、N2，下午場為 N3、N4、N5</strong>，確切報到與入場時間請務必再次核對個人准考證或至 <a target="_blank" rel="noopener" href="https://www.jlpt.tw/">台灣 JLPT 官網</a> 查詢。</p>
+<p>出門前一天晚上請直接對著這張清單收進透明筆袋：</p>
+<ul>
+<li><strong>紙本准考證</strong>：自行上網列印的紙本（建議多印一張放包包備用）。</li>
+<li><strong>有效身分證件正本</strong>：國民身分證正本，或有效期限內的駕照、護照、中華民國居留證、入出境許可證正本。<strong>絕對不接受翻拍照片、截圖或影本</strong>，忘記帶會非常麻煩。</li>
+<li><strong>2B 或 HB 黑色鉛筆數支＋乾淨橡皮擦</strong>：畫卡建議帶兩支以上傳統木頭鉛筆或粗芯畫卡筆，畫得快也比較不容易斷芯；桌面除了准考證、證件、鉛筆、橡皮擦與合規手錶外，其餘物品都要收進包包放講台前。</li>
+<li><strong>一般非智慧型手錶</strong>：不是每間教室都有時鐘，帶一只安靜、無報時聲響的傳統指針錶掌控配速非常關鍵。<strong>嚴禁配戴 Apple Watch 等任何具通訊或連網功能的智慧手錶</strong>。</li>
+<li><strong>手機徹底關機檢查</strong>：進試場放包包前，務必<strong>完全關機</strong>（不只是靜音，還要確認鬧鐘不會在關機或待機狀態響起）。考場內只要電子設備發出聲響或隨身攜帶被查獲，該節會直接以違規不計分處理，千萬別讓半年努力毀在一個鬧鐘上。</li>
+</ul>
+<p>最後提醒一句：考前一天晚上把該帶的東西擺在玄關、睡滿七小時，專注力帶來的分數遠比熬夜硬塞 50 個冷門單字高得多。祝大家 12 月 6 日都能順利過關，考完想輕鬆換換腦袋、補一點現代網路日文語感的話，也可以順手看看這篇 <a href="/2026/11/23/2026-%E6%97%A5%E6%9C%AC%E6%B5%81%E8%A1%8C%E8%AA%9E%E5%A4%A7%E8%B3%9E%E5%85%A5%E5%9C%8D%E8%A7%A3%E6%9E%90%EF%BC%9A%E3%83%89%E3%83%91%E3%82%AC%E3%82%AD%E3%80%81%E3%82%B9%E3%83%9E%E3%83%9B%E8%BE%B2%E5%A0%B4%E8%88%87-AI-%E6%99%82%E4%BB%A3%E7%9A%84%E7%B6%B2%E8%B7%AF%E6%97%A5%E6%96%87/">2026 日本流行語大賞入圍解析</a>。</p>
+
+      
+    </div>
+    
+      <aside class="article-ad article-ad--bottom" aria-label="廣告"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="3935576155" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+    
+    <footer>
+      
+        
+  
+  <div class="categories">
+    <a href="/categories/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/">日語學習</a>
+  </div>
+
+        
+  
+  <div class="tags">
+    <a href="/tags/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/">日語學習</a>, <a href="/tags/AI/">AI</a>, <a href="/tags/Claude/">Claude</a>, <a href="/tags/ChatGPT/">ChatGPT</a>
+  </div>
+
+        
+<div class="article-share">
+  <div class="article-share-title">分享文章</div>
+  <div class="article-share-buttons">
+    <!-- 通用：複製連結 -->
+    <button type="button" class="share-btn share-btn-copy" data-action="copy-link" title="複製連結" aria-label="複製連結">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      <span>複製連結</span>
+    </button>
+
+    
+      <!-- 繁體中文（台灣/港澳）：Threads、LINE、Facebook、X -->
+      <a href="https://www.threads.net/intent/post?text=2026%20%E5%B9%B4%2012%20%E6%9C%88%20JLPT%20%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8%20AI%20%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85%20https%3A%2F%2Fblog.6yuwei.com%2F2026%2F11%2F29%2F2026-%25E5%25B9%25B4-12-%25E6%259C%2588-JLPT-%25E8%2580%2583%25E5%2589%258D%25E6%259C%2580%25E5%25BE%258C%25E4%25B8%2580%25E9%2580%25B1%25E8%25A1%259D%25E5%2588%25BA%25E6%2594%25BB%25E7%2595%25A5%25EF%25BC%259A%25E7%2594%25A8-AI-%25E6%258A%2593%25E9%258C%25AF%25E9%25A1%258C%25E7%259B%25B2%25E9%25BB%259E%25E3%2580%2581%25E7%25B7%25B4%25E8%2581%25BD%25E5%258A%259B%25E8%2588%2587%25E8%2580%2583%25E5%25A0%25B4%25E6%2580%25A5%25E6%2595%2591%25E5%258C%2585%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-threads" title="Share on Threads" aria-label="Share on Threads">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M12.186 24C5.467 24 0 18.533 0 11.814 0 5.094 5.467 0 12.186 0c6.72 0 12.187 5.094 12.187 11.814 0 4.636-2.617 8.356-6.84 9.718-.518.167-1.077-.123-1.244-.641-.167-.518.123-1.077.641-1.244 3.51-1.132 5.688-4.225 5.688-8.1 0-5.656-4.597-10.059-10.432-10.059-5.835 0-10.432 4.403-10.432 10.059 0 5.655 4.597 10.058 10.432 10.058 3.57 0 6.643-1.636 8.225-4.379.288-.498.92-.667 1.418-.38.498.288.667.92.38 1.418-1.92 3.329-5.654 5.318-10.023 5.318zm.134-7.487c-2.454 0-4.444-1.99-4.444-4.444s1.99-4.444 4.444-4.444c2.454 0 4.444 1.99 4.444 4.444 0 .484-.393.877-.877.877s-.877-.393-.877-.877c0-1.483-1.208-2.69-2.69-2.69-1.483 0-2.69 1.207-2.69 2.69s1.207 2.69 2.69 2.69c.484 0 .877.393.877.877s-.393.877-.877.877z"/>
+        </svg>
+        <span>Threads</span>
+      </a>
+      <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F11%2F29%2F2026-%25E5%25B9%25B4-12-%25E6%259C%2588-JLPT-%25E8%2580%2583%25E5%2589%258D%25E6%259C%2580%25E5%25BE%258C%25E4%25B8%2580%25E9%2580%25B1%25E8%25A1%259D%25E5%2588%25BA%25E6%2594%25BB%25E7%2595%25A5%25EF%25BC%259A%25E7%2594%25A8-AI-%25E6%258A%2593%25E9%258C%25AF%25E9%25A1%258C%25E7%259B%25B2%25E9%25BB%259E%25E3%2580%2581%25E7%25B7%25B4%25E8%2581%25BD%25E5%258A%259B%25E8%2588%2587%25E8%2580%2583%25E5%25A0%25B4%25E6%2580%25A5%25E6%2595%2591%25E5%258C%2585%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-line" title="Share on LINE" aria-label="Share on LINE">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33v-2.95c0-.349.28-.63.628-.63.349 0 .627.281.627.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+        </svg>
+        <span>LINE</span>
+      </a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F11%2F29%2F2026-%25E5%25B9%25B4-12-%25E6%259C%2588-JLPT-%25E8%2580%2583%25E5%2589%258D%25E6%259C%2580%25E5%25BE%258C%25E4%25B8%2580%25E9%2580%25B1%25E8%25A1%259D%25E5%2588%25BA%25E6%2594%25BB%25E7%2595%25A5%25EF%25BC%259A%25E7%2594%25A8-AI-%25E6%258A%2593%25E9%258C%25AF%25E9%25A1%258C%25E7%259B%25B2%25E9%25BB%259E%25E3%2580%2581%25E7%25B7%25B4%25E8%2581%25BD%25E5%258A%259B%25E8%2588%2587%25E8%2580%2583%25E5%25A0%25B4%25E6%2580%25A5%25E6%2595%2591%25E5%258C%2585%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-facebook" title="Share on Facebook" aria-label="Share on Facebook">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+      <a href="https://twitter.com/intent/tweet?text=2026%20%E5%B9%B4%2012%20%E6%9C%88%20JLPT%20%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8%20AI%20%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85&url=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F11%2F29%2F2026-%25E5%25B9%25B4-12-%25E6%259C%2588-JLPT-%25E8%2580%2583%25E5%2589%258D%25E6%259C%2580%25E5%25BE%258C%25E4%25B8%2580%25E9%2580%25B1%25E8%25A1%259D%25E5%2588%25BA%25E6%2594%25BB%25E7%2595%25A5%25EF%25BC%259A%25E7%2594%25A8-AI-%25E6%258A%2593%25E9%258C%25AF%25E9%25A1%258C%25E7%259B%25B2%25E9%25BB%259E%25E3%2580%2581%25E7%25B7%25B4%25E8%2581%25BD%25E5%258A%259B%25E8%2588%2587%25E8%2580%2583%25E5%25A0%25B4%25E6%2580%25A5%25E6%2595%2591%25E5%258C%2585%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-twitter" title="Share on X" aria-label="Share on X">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>X</span>
+      </a>
+    
+
+    <!-- 原生分享（行動裝置自動啟用） -->
+    <button type="button" class="share-btn share-btn-native" data-action="native-share" data-title="2026 年 12 月 JLPT 考前最後一週衝刺攻略：用 AI 抓錯題盲點、練聽力與考場急救包" data-url="https://blog.6yuwei.com/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/" title="分享文章" aria-label="分享文章" style="display: none;">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span>分享文章...</span>
+    </button>
+  </div>
+</div>
+      
+      <div class="clearfix"></div>
+    </footer>
+    
+      
+
+<div class="related-posts" data-rel-source="/2026/11/29/2026-%E5%B9%B4-12-%E6%9C%88-JLPT-%E8%80%83%E5%89%8D%E6%9C%80%E5%BE%8C%E4%B8%80%E9%80%B1%E8%A1%9D%E5%88%BA%E6%94%BB%E7%95%A5%EF%BC%9A%E7%94%A8-AI-%E6%8A%93%E9%8C%AF%E9%A1%8C%E7%9B%B2%E9%BB%9E%E3%80%81%E7%B7%B4%E8%81%BD%E5%8A%9B%E8%88%87%E8%80%83%E5%A0%B4%E6%80%A5%E6%95%91%E5%8C%85/">
+  <h3 class="related-posts-title">相關文章</h3>
+  <div class="related-posts-grid">
+    
+      <div class="related-post-card">
+        <a href="/2026/08/17/ChatGPT-%E8%AA%9E%E9%9F%B3%E6%A8%A1%E5%BC%8F%E5%AD%B8%E6%97%A5%E8%AA%9E%E5%AF%A6%E6%88%B0%EF%BC%9A%E5%BE%9E%E6%83%85%E5%A2%83%E8%A8%AD%E5%AE%9A%E5%88%B0%E5%8D%B3%E6%99%82%E7%B3%BE%E9%8C%AF%E7%9A%84%E9%AB%98%E6%95%88%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/" class="related-post-link"
+           data-rel-title="ChatGPT 語音模式學日語實戰：從情境設定到即時糾錯的高效使用技巧"
+           data-rel-path="/2026/08/17/ChatGPT-%E8%AA%9E%E9%9F%B3%E6%A8%A1%E5%BC%8F%E5%AD%B8%E6%97%A5%E8%AA%9E%E5%AF%A6%E6%88%B0%EF%BC%9A%E5%BE%9E%E6%83%85%E5%A2%83%E8%A8%AD%E5%AE%9A%E5%88%B0%E5%8D%B3%E6%99%82%E7%B3%BE%E9%8C%AF%E7%9A%84%E9%AB%98%E6%95%88%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/"
+           data-rel-tag="日語學習"
+           data-rel-position="1">
+          <div class="related-post-cover">
+            
+              <img src="/2026/08/17/ChatGPT-%E8%AA%9E%E9%9F%B3%E6%A8%A1%E5%BC%8F%E5%AD%B8%E6%97%A5%E8%AA%9E%E5%AF%A6%E6%88%B0%EF%BC%9A%E5%BE%9E%E6%83%85%E5%A2%83%E8%A8%AD%E5%AE%9A%E5%88%B0%E5%8D%B3%E6%99%82%E7%B3%BE%E9%8C%AF%E7%9A%84%E9%AB%98%E6%95%88%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/cover.jpg?v=9f36353a" alt="ChatGPT 語音模式學日語實戰：從情境設定到即時糾錯的高效使用技巧" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">日語學習</span>
+            
+            <h4 class="related-post-item-title">ChatGPT 語音模式學日語實戰：從情境設定到即時糾錯的高效使用技巧</h4>
+            
+              <time class="related-post-date">2026-08-17</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/2026/06/18/claude-codex-quota-guide/" class="related-post-link"
+           data-rel-title="Codex 5 小時限制與額度查詢：重置時間、用完怎麼辦"
+           data-rel-path="/2026/06/18/claude-codex-quota-guide/"
+           data-rel-tag="AI"
+           data-rel-position="2">
+          <div class="related-post-cover">
+            
+              <img src="/2026/06/18/claude-codex-quota-guide/cover.webp?v=fa6a9f8f" alt="Codex 5 小時限制與額度查詢：重置時間、用完怎麼辦" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Codex 5 小時限制與額度查詢：重置時間、用完怎麼辦</h4>
+            
+              <time class="related-post-date">2026-06-18</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/2026/09/17/how-to-buy-ai-subscriptions-best-value/" class="related-post-link"
+           data-rel-title="AI 訂閱怎麼買最划算？同樣 20 美元差 26 倍，用即時排行榜算清楚再下手"
+           data-rel-path="/2026/09/17/how-to-buy-ai-subscriptions-best-value/"
+           data-rel-tag="AI"
+           data-rel-position="3">
+          <div class="related-post-cover">
+            
+              <img src="/2026/09/17/how-to-buy-ai-subscriptions-best-value/cover.jpg?v=dd6c20f9" alt="AI 訂閱怎麼買最划算？同樣 20 美元差 26 倍，用即時排行榜算清楚再下手" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">AI 訂閱怎麼買最划算？同樣 20 美元差 26 倍，用即時排行榜算清楚再下手</h4>
+            
+              <time class="related-post-date">2026-09-17</time>
+            
+          </div>
+        </a>
+      </div>
+    
+  </div>
+</div>
+
+
+    
+  </div>
+</article>
+
+
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+
+  <div class="search">
+  <button type="button" class="search-trigger" aria-label="搜尋">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">搜尋</span>
+    <kbd class="search-trigger__kbd" data-kbd-shortcut>&#8984;K</kbd>
+  </button>
+</div>
+
+  
+    <aside class="widget site-ad site-ad--sidebar" aria-label="廣告"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="6279943553" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  
+
+  
+<div class="widget tag category-summary">
+  <h3 class="title">分類</h3>
+  <ul class="entry">
+  
+    <li><a href="/categories/AI/">AI</a><small>9</small></li>
+  
+    <li><a href="/categories/AI-%E5%B7%A5%E5%85%B7/">AI 工具</a><small>5</small></li>
+  
+    <li><a href="/categories/AI-%E7%A7%91%E6%8A%80/">AI 科技</a><small>41</small></li>
+  
+    <li><a href="/categories/%E4%BC%BA%E6%9C%8D%E5%99%A8%E8%88%87%E6%9E%B6%E7%AB%99/">伺服器與架站</a><small>2</small></li>
+  
+    <li><a href="/categories/%E5%89%8D%E7%AB%AF%E9%96%8B%E7%99%BC/">前端開發</a><small>11</small></li>
+  
+    <li><a href="/categories/AI/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/">效率工具</a><small>1</small></li>
+  
+    <li><a href="/categories/%E6%97%A5%E6%9C%AC%E6%97%85%E9%81%8A/">日本旅遊</a><small>1</small></li>
+  
+    <li><a href="/categories/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/">日語學習</a><small>8</small></li>
+  
+    <li><a href="/categories/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC/">獨立開發</a><small>4</small></li>
+  
+    <li><a href="/categories/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC%E8%80%85/">獨立開發者</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%8E%A9%E5%85%B7%E8%88%87%E6%A1%8C%E9%81%8A/">玩具與桌遊</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB/">生活</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB%E6%B6%88%E8%B2%BB/">生活消費</a><small>2</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB%E9%9A%A8%E7%AD%86/">生活隨筆</a><small>4</small></li>
+  
+    <li><a href="/categories/%E7%94%A2%E5%93%81%E9%81%8B%E7%87%9F/">產品運營</a><small>1</small></li>
+  
+    <li><a href="/categories/%E8%A7%80%E9%BB%9E%E8%88%87%E6%80%9D%E7%B6%AD/">觀點與思維</a><small>1</small></li>
+  
+    <li><a href="/categories/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/">資訊安全</a><small>3</small></li>
+  
+    <li><a href="/categories/%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B/">軟體工程</a><small>2</small></li>
+  
+    <li><a href="/categories/%E9%81%8A%E6%88%B2%E6%94%BB%E7%95%A5/">遊戲攻略</a><small>1</small></li>
+  
+    <li><a href="/categories/%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC/">遊戲開發</a><small>9</small></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/categories/">查看所有分類</a>
+</div>
+
+
+  
+
+  
+<div class="widget tag tag-summary">
+  <h3 class="title">常用標籤</h3>
+  <ul class="entry tag-summary__list">
+  
+    <li><a href="/tags/AI/"><span>AI</span><small>62</small></a></li>
+  
+    <li><a href="/tags/Claude/"><span>Claude</span><small>19</small></a></li>
+  
+    <li><a href="/tags/AI-Agent/"><span>AI Agent</span><small>18</small></a></li>
+  
+    <li><a href="/tags/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC%E8%80%85/"><span>獨立開發者</span><small>16</small></a></li>
+  
+    <li><a href="/tags/Codex/"><span>Codex</span><small>16</small></a></li>
+  
+    <li><a href="/tags/OpenAI/"><span>OpenAI</span><small>14</small></a></li>
+  
+    <li><a href="/tags/%E5%89%8D%E7%AB%AF%E9%96%8B%E7%99%BC/"><span>前端開發</span><small>13</small></a></li>
+  
+    <li><a href="/tags/%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7/"><span>開發工具</span><small>13</small></a></li>
+  
+    <li><a href="/tags/Claude-Code/"><span>Claude Code</span><small>12</small></a></li>
+  
+    <li><a href="/tags/JavaScript/"><span>JavaScript</span><small>10</small></a></li>
+  
+    <li><a href="/tags/ChatGPT/"><span>ChatGPT</span><small>9</small></a></li>
+  
+    <li><a href="/tags/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/"><span>日語學習</span><small>8</small></a></li>
+  
+    <li><a href="/tags/%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC/"><span>遊戲開發</span><small>8</small></a></li>
+  
+    <li><a href="/tags/Anthropic/"><span>Anthropic</span><small>7</small></a></li>
+  
+    <li><a href="/tags/%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B/"><span>軟體工程</span><small>6</small></a></li>
+  
+    <li><a href="/tags/LLM/"><span>LLM</span><small>6</small></a></li>
+  
+    <li><a href="/tags/Artificial-Analysis/"><span>Artificial Analysis</span><small>5</small></a></li>
+  
+    <li><a href="/tags/%E6%97%A5%E6%9C%AC/"><span>日本</span><small>3</small></a></li>
+  
+    <li><a href="/tags/%E5%8F%B0%E7%81%A3/"><span>台灣</span><small>3</small></a></li>
+  
+    <li><a href="/tags/AI-%E7%B9%AA%E5%9C%96/"><span>AI 繪圖</span><small>3</small></a></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/tags/">查看所有標籤</a>
+</div>
+
+
+  
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="alignleft">
+  
+  &copy; 2026 <a class="copyright" target="_blank" rel="noopener" href="https://6yuwei.com">6yuwei</a>
+  
+</div>
+
+<div class="alignright"><a class="rss-link" href="/rss.xml">RSS 訂閱</a></div>
+
+<div class="clearfix"></div>
+</footer>
+  <script>window.BLOG_I18N = {"copyCode":"複製","codeCopied":"已複製","toastCodeCopied":"已複製程式碼至剪貼簿","copyLinkLabel":"複製連結","linkCopied":"已複製文章連結","headingCopied":"已複製章節連結","tocTitle":"目次","searchLoading":"載入中...","searchEmpty":"輸入關鍵字開始搜尋...","searchNoResults":"找不到符合「%s」的相關文章","tableScrollLabel":"表格，可左右捲動","tableScrollHint":"左右滑動查看完整表格；鍵盤可使用方向鍵。"};</script>
+<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="search-modal__backdrop" data-action="close-search"></div>
+  <div class="search-modal__card">
+    <header class="search-modal__header">
+      <span class="search-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-modal__input"
+        placeholder="搜尋文章標題、標籤或關鍵字..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-autocomplete="list"
+        aria-controls="search-results"
+      >
+      <button type="button" class="search-modal__close" data-action="close-search" aria-label="Close">
+        <kbd class="search-modal__kbd-esc">ESC</kbd>
+      </button>
+    </header>
+    <div id="search-results" class="search-modal__body" role="listbox">
+      <div class="search-modal__empty-hint">輸入關鍵字開始搜尋...</div>
+    </div>
+    <footer class="search-modal__footer">
+      <div class="search-modal__shortcuts">
+        <span class="search-modal__shortcut"><kbd>↑</kbd><kbd>↓</kbd></span>
+        <span class="search-modal__shortcut"><kbd>↵</kbd></span>
+        <span class="search-modal__shortcut"><kbd>ESC</kbd></span>
+      </div>
+      <div class="search-modal__hint-text">按 ESC 關閉，↑↓ 選擇，Enter 開啟</div>
+    </footer>
+  </div>
+</div>
+<div id="blog-toast" class="blog-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/js/custom.js?v=260923-2"></script>
+
+
+<script defer src="/js/jquery-3.4.1.min.js"></script>
+<script defer src="/js/jquery.imagesloaded.min.js"></script>
+<script defer src="/js/gallery.js?v=260526-1"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+<script defer src="/fancybox/jquery.fancybox.pack.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  if (window.jQuery && jQuery.fn.fancybox) {
+    jQuery('.fancybox').fancybox();
+  }
+});
+</script>
+
+
+<script>
+(function(){
+  function initMermaid(){
+    var els = document.querySelectorAll('.mermaid');
+    if (!els || !els.length) return;
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+    script.crossOrigin = 'anonymous';
+    script.onload = function(){
+      if (!window.mermaid) return;
+
+      // 初始化 Mermaid
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: 'Noto Sans TC, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          fontSize: '15px',
+          primaryColor: '#f0f9ff',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#0284c7',
+          lineColor: '#334155',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#ffffff',
+          edgeLabelBackground: '#ffffff',
+          clusterBkg: '#f8fafc',
+          clusterBorder: '#94a3b8',
+          nodeBorder: '#0284c7',
+          mainBkg: '#f0f9ff'
+        },
+        flowchart: {
+          useMaxWidth: false,
+          htmlLabels: true,
+          curve: 'basis',
+          nodeSpacing: 25,
+          rankSpacing: 35
+        }
+      });
+
+      // 執行渲染
+      window.mermaid.run({
+        querySelector: '.mermaid'
+      }).then(function(){
+        // 渲染完成後掛載外層卡片與純按鈕縮放工具列
+        els.forEach(function(el){
+          var svg = el.querySelector('svg');
+          if (!svg) return;
+
+          var box = document.createElement('div');
+          box.className = 'mermaid-box';
+
+          var header = document.createElement('div');
+          header.className = 'mermaid-header';
+          header.innerHTML = `
+            <span class="mermaid-title">架構流程圖</span>
+            <div class="mermaid-tools">
+              <span class="zoom-level">100%</span>
+              <button class="mermaid-btn btn-zoom-in" title="放大">＋ 放大</button>
+              <button class="mermaid-btn btn-zoom-out" title="縮小">－ 縮小</button>
+              <button class="mermaid-btn btn-reset" title="重置">↺ 重置</button>
+            </div>
+          `;
+
+          var viewport = document.createElement('div');
+          viewport.className = 'mermaid-viewport';
+
+          el.parentNode.insertBefore(box, el);
+          viewport.appendChild(el);
+          box.appendChild(header);
+          box.appendChild(viewport);
+
+          var currentScale = 1.0;
+          var zoomLevelText = header.querySelector('.zoom-level');
+
+          function applyScale(newScale){
+            currentScale = Math.min(Math.max(newScale, 0.75), 2.5);
+            svg.style.transform = 'scale(' + currentScale + ')';
+            svg.style.transformOrigin = 'top center';
+            svg.style.transition = 'transform 0.15s ease';
+            zoomLevelText.textContent = Math.round(currentScale * 100) + '%';
+          }
+
+          header.querySelector('.btn-zoom-in').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale + 0.25);
+          });
+          header.querySelector('.btn-zoom-out').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale - 0.25);
+          });
+          header.querySelector('.btn-reset').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(1.0);
+          });
+        });
+      }).catch(function(err){
+        console.error('Mermaid render error:', err);
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMermaid);
+  } else {
+    initMermaid();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function initCharts(){
+    if (!document.querySelector('.blog-chart')) return;
+    var script = document.createElement('script');
+    script.src = '/js/blog-charts.js?v=261126-1';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCharts);
+  } else {
+    initCharts();
+  }
+})();
+</script>
+
+</body>
+</html>
