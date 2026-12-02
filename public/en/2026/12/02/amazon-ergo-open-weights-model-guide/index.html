@@ -1,0 +1,956 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks | 6yuwei</title>
+  
+  <meta name="author" content="6yuwei">
+  <meta name="description" content="Amazon Ergo explained: 1.1T/55B open-weights MoE, 1M context, 2,200 tok/s Trainium3SR decode, DeepSWE coding benchmarks, $0.03 cache pricing, and license rules.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/">
+  
+  <link rel="alternate" hreflang="zh-TW" href="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://blog.6yuwei.com/zh-cn/2026/12/02/amazon-ergo-open-weights-model-guide/">
+  
+  <link rel="alternate" hreflang="en" href="https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/">
+  
+
+  <meta property="og:title" content="Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks"/>
+  <meta property="og:description" content="Amazon Ergo explained: 1.1T/55B open-weights MoE, 1M context, 2,200 tok/s Trainium3SR decode, DeepSWE coding benchmarks, $0.03 cache pricing, and license rules."/>
+  <meta property="og:site_name" content="6yuwei"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/"/>
+  <meta property="og:locale" content="en_US"/>
+  
+  <meta property="og:locale:alternate" content="zh_TW"/>
+  
+  <meta property="og:locale:alternate" content="zh_CN"/>
+  
+  <meta property="og:image" content="https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/cover.jpg?v=f9f991d2" />
+  <meta property="og:image:alt" content="Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks" />
+  
+  <meta property="article:published_time" content="2026-12-02T02:00:00.000Z" />
+  <meta property="article:modified_time" content="2026-12-02T02:00:00.000Z" />
+  <meta property="article:section" content="AI Tools" />
+  
+  <meta property="article:tag" content="AI" />
+  
+  <meta property="article:tag" content="AI Agent" />
+  
+  <meta property="article:tag" content="Developer Tools" />
+  
+  <meta property="article:tag" content="LLM" />
+  
+  <meta property="article:tag" content="Software Engineering" />
+  
+  <meta property="article:tag" content="Indie Developer" />
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks">
+  <meta name="twitter:description" content="Amazon Ergo explained: 1.1T/55B open-weights MoE, 1M context, 2,200 tok/s Trainium3SR decode, DeepSWE coding benchmarks, $0.03 cache pricing, and license rules.">
+  <meta name="twitter:image" content="https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/cover.jpg?v=f9f991d2">
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":"https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/","url":"https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/","headline":"Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR & Coding Benchmarks","description":"Amazon Ergo explained: 1.1T/55B open-weights MoE, 1M context, 2,200 tok/s Trainium3SR decode, DeepSWE coding benchmarks, $0.03 cache pricing, and license rules.","datePublished":"2026-12-02T02:00:00.000Z","dateModified":"2026-12-02T02:00:00.000Z","inLanguage":"en","articleSection":"AI Tools","keywords":"AI, AI Agent, Developer Tools, LLM, Software Engineering, Indie Developer","author":[{"@type":"Person","name":"6yuwei","url":"https://blog.6yuwei.com/en/"}],"publisher":{"@type":"Organization","name":"6yuwei","url":"https://blog.6yuwei.com/en/","logo":{"@type":"ImageObject","url":"https://blog.6yuwei.com/img/logo.png","width":596,"height":230}},"image":["https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/cover.jpg"]}</script>
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://blog.6yuwei.com/en/"},{"@type":"ListItem","position":2,"name":"AI Tools","item":"https://blog.6yuwei.com/en/categories/AI-Tools/"},{"@type":"ListItem","position":3,"name":"Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR & Coding Benchmarks","item":"https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/"}]}</script>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  </noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  </noscript>
+
+  <script>
+  (function(){
+    var callbacks = [];
+    var loaded = false;
+    window.loadBlogThirdParty = function(callback){
+      if (loaded) {
+        callback();
+      } else {
+        callbacks.push(callback);
+      }
+    };
+    function flush(){
+      if (loaded) return;
+      loaded = true;
+      callbacks.splice(0).forEach(function(callback){ callback(); });
+    }
+    function schedule(timeout){
+      if (loaded) return;
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(flush, { timeout: timeout });
+      } else {
+        setTimeout(flush, Math.min(timeout, 1000));
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ schedule(1200); }, { once: true });
+    } else {
+      schedule(1200);
+    }
+    window.addEventListener('load', function(){ schedule(300); }, { once: true });
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(eventName){
+      window.addEventListener(eventName, flush, { once: true, passive: true });
+    });
+  }());
+  </script>
+
+  <script>
+  // Real ads only on the production host, so hexo server and other local previews never inflate AdSense.
+  if (location.hostname === 'blog.6yuwei.com') loadBlogThirdParty(function(){
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3389697259947664';
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+  });
+  </script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://blog.6yuwei.com/favicon-32x32.png?v=20260817">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://blog.6yuwei.com/favicon-192x192.png?v=20260817">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://blog.6yuwei.com/apple-touch-icon.png?v=20260817">
+  <link rel="shortcut icon" href="https://blog.6yuwei.com/favicon.png?v=20260817">
+  
+    <link rel="alternate" href="/en/rss.xml" title="6yuwei" type="application/rss+xml">
+  
+  <link rel="stylesheet" href="/en/css/style.css?v=bf31fc8e0c">
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+<!-- Google tag (gtag.js) - GA4 -->
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-HW6MDZLN6Z');
+	loadBlogThirdParty(function(){
+		var script = document.createElement('script');
+		script.async = true;
+		script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HW6MDZLN6Z';
+		document.head.appendChild(script);
+	});
+</script>
+
+
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft">
+  <div class="logo">
+    <a href="/en/">
+      <img src="/en/img/logo.svg" alt="6yuwei" width="298" height="115">
+    </a>
+  </div>
+</div>
+<div class="header-search">
+  <button type="button" class="search-trigger header-search__trigger" aria-label="Search">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">Search</span>
+  </button>
+</div>
+
+<div class="language-switcher">
+  <details class="language-switcher__menu">
+    <summary aria-label="Switch language">
+      <span class="language-switcher__globe" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21M12 3C9.6 5.5 8.4 8.5 8.4 12S9.6 18.5 12 21"></path>
+        </svg>
+      </span>
+      <span class="language-switcher__current">English</span>
+      <span class="language-switcher__chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="language-switcher__panel">
+      <a
+        href="/2026/12/02/Amazon-Ergo-深入淺出解析/"
+        lang="zh-TW"
+        hreflang="zh-TW"
+        class="language-switcher__option "
+        
+      >
+        <span>Traditional Chinese</span>
+        <span class="language-switcher__code" aria-hidden="true">TC</span>
+      </a>
+      <a
+        href="/zh-cn/2026/12/02/amazon-ergo-open-weights-model-guide/"
+        lang="zh-CN"
+        hreflang="zh-CN"
+        class="language-switcher__option "
+        
+      >
+        <span>Simplified Chinese</span>
+        <span class="language-switcher__code" aria-hidden="true">SC</span>
+      </a>
+      <a
+        href="/en/2026/12/02/amazon-ergo-open-weights-model-guide/"
+        lang="en"
+        hreflang="en"
+        class="language-switcher__option is-active"
+        aria-current="page"
+      >
+        <span>English</span>
+        <span class="language-switcher__code" aria-hidden="true">EN</span>
+      </a>
+    </div>
+  </details>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/en/">Home</a></li>
+    
+      <li><a href="/en/archives">Archives</a></li>
+    
+      <li><a href="/en/ai-dev-map/">Dev Map</a></li>
+    
+    <li><a href="https://iraiya.com" target="_blank" rel="noopener">Products</a></li>
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div class="mobile-search inner">
+    <button type="button" class="search-trigger mobile-search__trigger" aria-label="Search">
+      <span class="search-trigger__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <span class="search-trigger__label">Search</span>
+    </button>
+  </div>
+  <div id="content" class="inner">
+    
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="post-amazon-ergo-open-weights-model-guide" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon" style="display: none"></div>
+        <time class="dt-published" datetime="2026-12-02T02:00:00.000Z"><a href="/en/2026/12/02/amazon-ergo-open-weights-model-guide/">2026-12-02</a></time>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks</h1>
+  
+
+    </header>
+    
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p class="post-cover-frame"><img src="/en/2026/12/02/amazon-ergo-open-weights-model-guide/cover-card-720.jpg?v=38f30e5e" alt="Modern flat editorial vector illustration on a deep navy background showing a luminous modular polyhedron neural cube with amber-orange and electric-cyan data streams flowing into a sleek microchip wafer and geometric code brackets, representing Amazon Ergo and Trainium3SR hardware acceleration" width="1280" height="720" decoding="async" class="auto-layout-image post-cover-image" srcset="/en/2026/12/02/amazon-ergo-open-weights-model-guide/cover-card-480.jpg?v=ee8062cd 480w, /en/2026/12/02/amazon-ergo-open-weights-model-guide/cover-card-720.jpg?v=38f30e5e 720w, /en/2026/12/02/amazon-ergo-open-weights-model-guide/cover-card-960.jpg?v=5e3a8ced 960w, /en/2026/12/02/amazon-ergo-open-weights-model-guide/cover.jpg?v=f9f991d2 1280w" sizes="(max-width: 820px) calc(100vw - 40px), 711px"></p>
+<p>On December 1, 2026, at <strong>AWS re:Invent 2026</strong>, Amazon dropped a release that immediately grabbed the attention of software engineers everywhere: <strong>Amazon Ergo</strong>, the company’s first frontier <strong>open-weights foundation model</strong> built by <strong>Amazon Frontier Model Research (FMR)</strong>. If you dismiss it as just another cloud provider’s me-too LLM, you will miss what actually makes this launch dangerous.</p>
+<p>In one plain sentence, here is what <strong>Amazon Ergo</strong> really is: <strong>it is not a generalist chatbot built for creative writing; it is a purpose-built engine for enterprise coding agents and long-horizon software workflows, combining a 1.1-trillion-parameter open-weights model, custom SRAM decode silicon, and 97%-off cached input pricing.</strong> In this guide, we skip the academic jargon and walk cleanly through how the architecture works, why Trainium3SR hits 2,200 output tokens per second, where Ergo wins and loses in real coding benchmarks, and what license traps to check before shipping it to production.</p>
+<span id="more"></span>
+
+<h2 id="Amazon-Ergo-at-a-Glance-Specs-and-Strategic-Positioning"><a href="#Amazon-Ergo-at-a-Glance-Specs-and-Strategic-Positioning" class="headerlink" title="Amazon Ergo at a Glance: Specs and Strategic Positioning"></a>Amazon Ergo at a Glance: Specs and Strategic Positioning</h2><p>Until now, AWS’s in-house foundation model story mostly revolved around the budget-friendly <strong>Amazon Nova</strong> family, while serious coding workloads still flowed to Anthropic or OpenAI. <strong>Amazon Ergo</strong> flips that script. Amazon has released full open-weights checkpoints on <a target="_blank" rel="noopener" href="https://huggingface.co/Amazon-FMR/Ergo">Hugging Face (Amazon-FMR&#x2F;Ergo)</a> alongside managed enterprise inference on <a target="_blank" rel="noopener" href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a>.</p>
+<p>Here are the verified launch specs in one place:</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">Specification</th>
+<th align="left">Amazon Ergo Details</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Team &amp; Focus</strong></td>
+<td align="left">Amazon Frontier Model Research (FMR); built for software engineering and agentic loops</td>
+</tr>
+<tr>
+<td align="left"><strong>Architecture</strong></td>
+<td align="left">Mixture-of-Experts (MoE) Transformer, 64 layers (1 initial Dense + 63 MoE layers)</td>
+</tr>
+<tr>
+<td align="left"><strong>Parameter Count</strong></td>
+<td align="left"><strong>1.1 trillion total parameters</strong>, <strong>55 billion active parameters</strong> per token</td>
+</tr>
+<tr>
+<td align="left"><strong>Context &amp; Output</strong></td>
+<td align="left">Native <strong>1M token (1,048,576)</strong> context window; up to <strong>131,072</strong> output tokens</td>
+</tr>
+<tr>
+<td align="left"><strong>Bedrock Speed</strong></td>
+<td align="left">Standard (Trainium3): <strong>&gt;400 output tok&#x2F;s</strong>; Turbo Preview (Trainium3SR): up to <strong>2,200 tok&#x2F;s</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Bedrock Pricing</strong></td>
+<td align="left"><strong>$1.00 &#x2F; 1M input</strong>, <strong>$0.03 &#x2F; 1M cached input</strong>, <strong>$3.00 &#x2F; 1M output</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Open-Weights Checkpoints</strong></td>
+<td align="left">MXFP4 (<del>626 GB), MXFP8 (</del>1.17 TB), BF16 (~2.22 TB), plus 3B draft model</td>
+</tr>
+<tr>
+<td align="left"><strong>License</strong></td>
+<td align="left"><strong>Amazon Ergo Open-Weights License</strong> (free for internal&#x2F;product use; $20M MaaS revenue cap)</td>
+</tr>
+</tbody></table></div>
+<p>Two things jump off the page right away: <strong>flagship-scale capacity (1.1T parameters, 1M context) paired with ultra-fast throughput and tiny cached-context bills</strong>. That combination comes from two deliberate engineering choices.</p>
+<h2 id="Inside-the-Architecture-How-1-1T-Parameters-Run-at-55B-Compute-Cost"><a href="#Inside-the-Architecture-How-1-1T-Parameters-Run-at-55B-Compute-Cost" class="headerlink" title="Inside the Architecture: How 1.1T Parameters Run at 55B Compute Cost"></a>Inside the Architecture: How 1.1T Parameters Run at 55B Compute Cost</h2><p>When developers hear “1.1 trillion parameters,” the instinctive reaction is that inference must crawl.</p>
+<p>An easy way to picture <strong>Amazon Ergo</strong> is a <strong>major teaching hospital</strong>. On paper, the hospital employs <strong>256 top specialists</strong> (routed experts) plus <strong>1 always-on chief generalist</strong> (the shared expert). When a single patient chart (one token) arrives, the triage desk (the MoE router) does not summon all 257 doctors into one room. Instead, it instantly pulls in the <strong>8 most relevant specialists</strong> plus the shared generalist.</p>
+<p>Under the hood, Ergo pairs three smart design decisions to keep latency and memory in check:</p>
+<ol>
+<li><strong>Highly Sparse MoE (8 of 256 Routed + 1 Shared Expert)</strong>: Across 64 transformer layers (1 dense layer followed by 63 MoE layers), each routed expert uses a non-gated <strong>ReLU-squared</strong> activation with per-expert output RMSNorm. You get the broad knowledge capacity of 1.1T parameters while paying compute on only <strong>55B parameters (~5%)</strong> per token.</li>
+<li><strong>Hybrid Sliding-Window Attention for Native 1M Context</strong>: Running full global attention across 1 million tokens on every layer would blow up KV cache memory. Ergo uses <strong>Grouped-Query Attention (GQA: 64 query heads, 8 KV heads)</strong> and splits its 64 layers into <strong>48 local sliding-window layers</strong> interleaved with <strong>16 global attention layers</strong>, preserving cross-file reasoning across giant repositories without crushing memory.</li>
+<li><strong>Companion 3B Speculative Decoding Model</strong>: Amazon also released <code>Amazon-FMR/Ergo-dspark</code>, a lightweight 3B draft network designed to speculate upcoming token sequences that the main model verifies in parallel, squeezing even more throughput out of long coding generations.</li>
+</ol>
+<pre class="mermaid">
+flowchart TD
+    classDef plan fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a;
+    classDef gate fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef dev fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764;
+    classDef test fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+    classDef done fill:#059669,stroke:#047857,stroke-width:2px,color:#ffffff;
+
+    In(["1. Task & Codebase Input<br>Up to 1M Native Context"]):::plan
+    Prefill["2. Prefill on Trainium3<br>Compute-heavy prompt ingestion & KV Cache build"]:::dev
+    Attn["3. Hybrid Attention Stack<br>48 Local Sliding-Window + 16 Global Layers"]:::dev
+    Router["4. MoE Routing Gate<br>Activates 8 of 256 Experts + 1 Shared Expert<br>55B Active Parameters per Token"]:::gate
+    Decode["5. Decode on Trainium3SR<br>Weights resident on-chip in ultra-fast SRAM"]:::test
+    Out(["6. High-Speed Code & Tool Output<br>400+ tok/s Standard | 2,200 tok/s Turbo Preview"]):::done
+
+    In --> Prefill
+    Prefill --> Attn
+    Attn --> Router
+    Router --> Decode
+    Decode --> Out
+</pre>
+
+<aside class="article-ad article-ad--article" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">Advertisement</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="How-Does-It-Hit-2-200-Tokens-x2F-sec-Trainium3SR-Disaggregated-Decode-Explained"><a href="#How-Does-It-Hit-2-200-Tokens-x2F-sec-Trainium3SR-Disaggregated-Decode-Explained" class="headerlink" title="How Does It Hit 2,200 Tokens&#x2F;sec? Trainium3SR Disaggregated Decode Explained"></a>How Does It Hit 2,200 Tokens&#x2F;sec? Trainium3SR Disaggregated Decode Explained</h2><p>For systems engineers, the real headline at re:Invent was how <strong>Amazon Ergo</strong> was co-designed with AWS’s custom <strong>Trainium3</strong> and <strong>Trainium3SR</strong> silicon stack. Standard GPUs typically output 80–150 tokens&#x2F;sec on a 55B-active MoE model. Ergo already runs above <strong>400 output tokens&#x2F;sec</strong> on standard <strong>Trainium3</strong>—and jumps roughly 5x to <strong>2,200 tokens&#x2F;sec</strong> in <strong>Turbo mode (limited preview)</strong>.</p>
+<p>To understand why, remember that LLM inference has two completely different bottlenecks:</p>
+<ul>
+<li><strong>Prefill (Reading the Exam)</strong>: Ingesting your entire repo context and building the KV cache happens in parallel. It is <strong>compute-bound</strong>.</li>
+<li><strong>Decode (Writing the Answer)</strong>: Generating output happens one token at a time. For every single token emitted, the chip has to stream the active model weights out of external High-Bandwidth Memory (HBM). Most of the compute cores sit idle waiting for memory transfers—the infamous <strong>Memory Wall</strong>.</li>
+</ul>
+<p>Instead of forcing one chip to compromise on both workloads, AWS built <strong>Disaggregated Prefill and Decode</strong>:</p>
+<ul>
+<li><strong>Trainium3</strong> (3nm) handles the compute-heavy <strong>prefill</strong> stage.</li>
+<li><strong>Trainium3SR</strong>, a dedicated companion chip packed with massive on-chip <strong>SRAM</strong>, takes over <strong>decode</strong>. Keeping weights permanently resident in on-chip SRAM bypasses external HBM latency altogether.</li>
+</ul>
+<p>If you are just chatting with an AI, 100 tok&#x2F;s versus 2,200 tok&#x2F;s barely matters—humans cannot read that fast anyway. But in an <strong>autonomous coding agent loop</strong> (editing 15 files, running tests, parsing stack traces, patching errors across 25 tool turns), shrinking a 3-minute wait down to 15 seconds completely changes how developers interact with AI.</p>
+<h2 id="Honest-Benchmark-Breakdown-Where-Amazon-Ergo-Wins-and-Where-It-Trails"><a href="#Honest-Benchmark-Breakdown-Where-Amazon-Ergo-Wins-and-Where-It-Trails" class="headerlink" title="Honest Benchmark Breakdown: Where Amazon Ergo Wins and Where It Trails"></a>Honest Benchmark Breakdown: Where Amazon Ergo Wins and Where It Trails</h2><p>Launch announcements always spotlight flattering bars. Putting public and internal evaluations side by side against the top international open-weights rival (<strong>Kimi K3.1 Pro</strong>) and leading closed flagships (<strong>Claude Opus 5.5</strong>—see our earlier <a href="/en/2026/09/23/claude-opus-5-5-launch-benchmarks-pricing/">Claude Opus 5.5 benchmark and pricing review</a>—and <strong>GPT-6 Astra</strong>) gives a much clearer picture:</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:840px"><table>
+<thead>
+<tr>
+<th align="left">Benchmark</th>
+<th align="left">What It Tests</th>
+<th align="center">Amazon Ergo (Open)</th>
+<th align="center">Kimi K3.1 Pro (Open)</th>
+<th align="center">Claude Opus 5.5 (Closed)</th>
+<th align="center">GPT-6 Astra (Closed)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>DeepSWE</strong> (Public)</td>
+<td align="left">Real-world software issue resolution (pass@1)</td>
+<td align="center"><strong>74.2%</strong></td>
+<td align="center"><strong>77.9%</strong></td>
+<td align="center">71.3%</td>
+<td align="center">71.2%</td>
+</tr>
+<tr>
+<td align="left"><strong>FrontierSWE v2</strong> (Public)</td>
+<td align="left">Hard multi-file repository engineering</td>
+<td align="center"><strong>31.5%</strong></td>
+<td align="center">29.3%</td>
+<td align="center">62.3%</td>
+<td align="center"><strong>65.5%</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Terminal-Bench 4.0</strong> (Public)</td>
+<td align="left">CLI execution, DevOps, system debugging</td>
+<td align="center">46.2%</td>
+<td align="center">63.3%</td>
+<td align="center"><strong>65.2%</strong></td>
+<td align="center">58.3%</td>
+</tr>
+<tr>
+<td align="left"><strong>FMR-Bench AI SWE</strong> (Internal)</td>
+<td align="left">Enterprise coding &amp; chip design tasks</td>
+<td align="center"><strong>65.4%</strong></td>
+<td align="center">58.6%</td>
+<td align="center"><strong>85.3%</strong></td>
+<td align="center">80.8%</td>
+</tr>
+</tbody></table></div>
+<p>Three practical takeaways stand out immediately:</p>
+<ol>
+<li><strong>Undisputed #1 U.S. Open-Weights Coding Model</strong>: If enterprise compliance or data-sovereignty policies restrict your team to U.S.-origin open-weights models, <strong>Amazon Ergo</strong> sits comfortably at the top. It even edges past Claude Opus 5.5 and GPT-6 Astra on <strong>DeepSWE (74.2%)</strong>, and leads all open-weights models—including Kimi K3.1 Pro and GLM 5.3—on <strong>FrontierSWE v2 (31.5%)</strong>.</li>
+<li><strong>Clear Weakness on Heavy Terminal&#x2F;DevOps Workloads</strong>: On <strong>Terminal-Bench 4.0</strong>, Ergo’s <strong>46.2%</strong> trails Kimi K3.1 Pro (63.3%) and Claude Opus 5.5 (65.2%) by a wide margin (and similarly trails on Terminal-Bench Science 0.1 at 21.3% vs. 35.7%). If your agents spend all day exploring Linux shells and complex Ops pipelines, test carefully before switching.</li>
+<li><strong>Closed Flagships Still Hold the Ceiling—But Ergo Redefines the Pareto Frontier</strong>: On ultra-hard multi-file architecture problems (<strong>FrontierSWE v2</strong>), closed giants still double open-weights scores (~62–65% vs. 31.5%). Yet as we discussed in our <a href="/en/2026/08/17/artificial-analysis-definitive-guide-llm-selection/">Artificial Analysis model selection guide</a>, real engineering budgets live on the quality-speed-cost curve. Delivering 74%-tier everyday bug-fixing at a fraction of flagship cost and multiple times the speed is what makes always-on coding agents financially viable.</li>
+</ol>
+<h2 id="Pricing-and-License-Fine-Print-Check-These-Two-Details-First"><a href="#Pricing-and-License-Fine-Print-Check-These-Two-Details-First" class="headerlink" title="Pricing and License Fine Print: Check These Two Details First"></a>Pricing and License Fine Print: Check These Two Details First</h2><h3 id="1-The-0-03-Cached-Input-Pricing-Weapon"><a href="#1-The-0-03-Cached-Input-Pricing-Weapon" class="headerlink" title="1. The $0.03 Cached Input Pricing Weapon"></a>1. The $0.03 Cached Input Pricing Weapon</h3><p>On <strong>Amazon Bedrock</strong>, Ergo’s pricing is squarely aimed at multi-turn agent loops:</p>
+<ul>
+<li><strong>Input</strong>: <strong>$1.00 per 1M tokens</strong></li>
+<li><strong>Cached Input</strong>: <strong>$0.03 per 1M tokens</strong> (97% discount)</li>
+<li><strong>Output</strong>: <strong>$3.00 per 1M tokens</strong></li>
+</ul>
+<p>In modern coding harnesses like <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>OpenCode</strong>, or <strong>Kiro</strong>, the bulk of your spend is never the few hundred lines of generated code—it is resending massive system prompts, repository context, and conversation history on every single turn. Dropping cached reads to <strong>$0.03&#x2F;M</strong> cuts real-world agent session costs dramatically.</p>
+<h3 id="2-It-Is-Open-Weights-Not-Apache-2-0"><a href="#2-It-Is-Open-Weights-Not-Apache-2-0" class="headerlink" title="2. It Is Open-Weights, Not Apache 2.0"></a>2. It Is Open-Weights, Not Apache 2.0</h3><p>Before your legal team rubber-stamps self-hosting, note the exact boundaries of the <strong>Amazon Ergo Open-Weights License</strong>:</p>
+<ul>
+<li><strong>Free for Internal &amp; Product Commercial Use</strong>: You can run, modify, fine-tune, and embed Ergo inside your own commercial applications or internal tools at zero licensing fee.</li>
+<li><strong>$20M MaaS Revenue Cap</strong>: If you operate a <strong>Model-as-a-Service business</strong> (exposing hosted API endpoints where third parties control inputs and receive outputs) and your aggregate gross revenue exceeds <strong>$20,000,000 USD</strong> over a consecutive 12-month period, you must sign a separate commercial agreement with Amazon.</li>
+<li><strong>Safety Clauses</strong>: Intentionally stripping safety guardrails or reverse-engineering the training dataset is explicitly prohibited.</li>
+</ul>
+<p>In practice, 99% of product companies, startups, and indie developers will never hit that clause—it exists specifically to stop rival API clouds from reselling raw Ergo endpoints at scale.</p>
+<aside class="article-ad article-ad--article" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">Advertisement</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="How-to-Try-Amazon-Ergo-Today-Bedrock-API-vs-Self-Hosting"><a href="#How-to-Try-Amazon-Ergo-Today-Bedrock-API-vs-Self-Hosting" class="headerlink" title="How to Try Amazon Ergo Today: Bedrock API vs. Self-Hosting"></a>How to Try Amazon Ergo Today: Bedrock API vs. Self-Hosting</h2><p>You have three practical ways to start using <strong>Amazon Ergo</strong>:</p>
+<h3 id="Option-1-Amazon-Bedrock-Fastest-Setup-Enterprise-Protections"><a href="#Option-1-Amazon-Bedrock-Fastest-Setup-Enterprise-Protections" class="headerlink" title="Option 1: Amazon Bedrock (Fastest Setup, Enterprise Protections)"></a>Option 1: Amazon Bedrock (Fastest Setup, Enterprise Protections)</h3><p>Calling Ergo on Bedrock automatically gives you <strong>zero data retention</strong>, <strong>zero operator access</strong>, and <strong>AWS IP indemnity</strong>. One quick gotcha: <strong>there is no unversioned <code>amazon.ergo</code> model ID</strong>. You must use the versioned Cross-Region Inference Profile IDs:</p>
+<ul>
+<li>US Cross-Region Profile: <code>us.amazon.ergo-1.0</code></li>
+<li>Global Cross-Region Profile: <code>global.amazon.ergo-1.0</code></li>
+</ul>
+<p>A minimal Python <code>boto3</code> call using the unified <code>converse</code> API looks like this:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> boto3</span><br><span class="line"></span><br><span class="line">client = boto3.client(<span class="string">&quot;bedrock-runtime&quot;</span>, region_name=<span class="string">&quot;us-east-1&quot;</span>)</span><br><span class="line"></span><br><span class="line">response = client.converse(</span><br><span class="line">    modelId=<span class="string">&quot;us.amazon.ergo-1.0&quot;</span>,</span><br><span class="line">    messages=[</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>,</span><br><span class="line">            <span class="string">&quot;content&quot;</span>: [&#123;<span class="string">&quot;text&quot;</span>: <span class="string">&quot;Review this TypeScript function for memory leaks and propose a clean refactor.&quot;</span>&#125;],</span><br><span class="line">        &#125;</span><br><span class="line">    ],</span><br><span class="line">    inferenceConfig=&#123;<span class="string">&quot;maxTokens&quot;</span>: <span class="number">2048</span>, <span class="string">&quot;temperature&quot;</span>: <span class="number">0.2</span>&#125;,</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(response[<span class="string">&quot;output&quot;</span>][<span class="string">&quot;message&quot;</span>][<span class="string">&quot;content&quot;</span>][<span class="number">0</span>][<span class="string">&quot;text&quot;</span>])</span><br></pre></td></tr></table></figure>
+
+<h3 id="Option-2-Plug-Into-Your-Existing-Coding-Agent-Harness"><a href="#Option-2-Plug-Into-Your-Existing-Coding-Agent-Harness" class="headerlink" title="Option 2: Plug Into Your Existing Coding Agent Harness"></a>Option 2: Plug Into Your Existing Coding Agent Harness</h3><p>Amazon built Ergo to slot smoothly into modern agent workflows including <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>OpenCode</strong>, and <strong>Kiro</strong>. If you are still deciding on your day-to-day AI editor stack or subscription budget, check out our <a href="/en/2026/05/06/claude-code-vs-codex-vs-cursor/">Claude Code vs Codex vs Cursor comparison</a> and <a href="/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/">Command Code pricing analysis</a>.</p>
+<h3 id="Option-3-Self-Host-or-Fine-Tune-from-Hugging-Face"><a href="#Option-3-Self-Host-or-Fine-Tune-from-Hugging-Face" class="headerlink" title="Option 3: Self-Host or Fine-Tune from Hugging Face"></a>Option 3: Self-Host or Fine-Tune from Hugging Face</h3><p>Teams needing strict air-gapped or private-VPC deployment can pull checkpoints straight from <a target="_blank" rel="noopener" href="https://huggingface.co/Amazon-FMR/Ergo">Amazon-FMR&#x2F;Ergo on Hugging Face</a>, with day-one support in <strong>vLLM</strong> and <strong>SGLang</strong>, plus turnkey fine-tuning recipes on <strong>Amazon SageMaker AI</strong>. Three precision tiers are available:</p>
+<ul>
+<li><strong>MXFP4 (<code>Amazon-FMR/Ergo</code>)</strong>: ~<strong>626 GB</strong> (routed experts quantized to MXFP4; best balance for self-hosted inference)</li>
+<li><strong>MXFP8 (<code>Amazon-FMR/Ergo-mxfp8</code>)</strong>: ~<strong>1.17 TB</strong></li>
+<li><strong>BF16 (<code>Amazon-FMR/Ergo-bf16</code>)</strong>: ~<strong>2.22 TB</strong> (full precision for research and heavy fine-tuning)</li>
+</ul>
+<p>Clearly, this is multi-GPU cluster territory rather than a local desktop experiment—for indie developers and lean teams, <strong>Bedrock pay-as-you-go</strong> is far cheaper than renting dedicated hardware.</p>
+<h2 id="Practical-Routing-Advice-Who-Should-Switch-Now"><a href="#Practical-Routing-Advice-Who-Should-Switch-Now" class="headerlink" title="Practical Routing Advice: Who Should Switch Now?"></a>Practical Routing Advice: Who Should Switch Now?</h2><p>Rather than doing an all-or-nothing migration, the smartest move is tiered model routing:</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">Team &#x2F; Workload</th>
+<th align="left">Recommended Strategy</th>
+<th align="left">Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Compliance-heavy enterprise engineering</strong></td>
+<td align="left"><strong>Adopt &amp; pilot immediately</strong></td>
+<td align="left">U.S. open-weights pedigree plus Bedrock zero-retention and IP indemnity clears security review fast</td>
+</tr>
+<tr>
+<td align="left"><strong>High-volume coding agents, CI fixes &amp; PR reviews</strong></td>
+<td align="left"><strong>Use as primary execution engine</strong></td>
+<td align="left">400–2,200 tok&#x2F;s speed and $0.03 cached input slash both wall-clock wait time and monthly bills</td>
+</tr>
+<tr>
+<td align="left"><strong>Zero-to-one complex repo architecture</strong></td>
+<td align="left"><strong>Plan with closed flagship, execute with Ergo</strong></td>
+<td align="left">Claude Opus 5.5 and GPT-6 Astra still lead FrontierSWE v2; let them write specs and let Ergo grind implementation</td>
+</tr>
+<tr>
+<td align="left"><strong>Heavy Linux &#x2F; DevOps terminal automation</strong></td>
+<td align="left"><strong>Benchmark before migrating</strong></td>
+<td align="left">Terminal-Bench 4.0 (46.2%) lags behind top rivals; validate on your real shell scripts first</td>
+</tr>
+</tbody></table></div>
+<p>The bigger takeaway from <strong>Amazon Ergo</strong> is how clearly the AI battleground has shifted at the end of 2026. Winning enterprise developers is no longer just about eking out two extra points on a leaderboard—it is about <strong>co-designing sparse models, custom SRAM decode silicon, and aggressive cache pricing so autonomous coding agents feel instantaneous and stay within budget</strong>. Even if Claude or GPT stays your top-tier architect, adding <code>us.amazon.ergo-1.0</code> to your routing stack for high-frequency, context-heavy coding loops is well worth testing today.</p>
+
+      
+    </div>
+    
+      <aside class="article-ad article-ad--bottom" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="3935576155" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">Advertisement</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+    
+    <footer>
+      
+        
+  
+  <div class="categories">
+    <a href="/en/categories/AI-Tools/">AI Tools</a>
+  </div>
+
+        
+  
+  <div class="tags">
+    <a href="/en/tags/AI/">AI</a>, <a href="/en/tags/AI-Agent/">AI Agent</a>, <a href="/en/tags/Developer-Tools/">Developer Tools</a>, <a href="/en/tags/LLM/">LLM</a>, <a href="/en/tags/Software-Engineering/">Software Engineering</a>, <a href="/en/tags/Indie-Developer/">Indie Developer</a>
+  </div>
+
+        
+<div class="article-share">
+  <div class="article-share-title">Share</div>
+  <div class="article-share-buttons">
+    <!-- 通用：複製連結 -->
+    <button type="button" class="share-btn share-btn-copy" data-action="copy-link" title="Copy Link" aria-label="Copy Link">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      <span>Copy Link</span>
+    </button>
+
+    
+      <!-- 英文（全球開發者生態）：X、LinkedIn、Reddit、Hacker News、Facebook -->
+      <a href="https://twitter.com/intent/tweet?text=Amazon%20Ergo%20Explained%3A%201.1T%20Open-Weights%20MoE%2C%202%2C200%20tok%2Fs%20Trainium3SR%20%26%20Coding%20Benchmarks&url=https%3A%2F%2Fblog.6yuwei.com%2Fen%2F2026%2F12%2F02%2Famazon-ergo-open-weights-model-guide%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-twitter" title="Share on X" aria-label="Share on X">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>X</span>
+      </a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fblog.6yuwei.com%2Fen%2F2026%2F12%2F02%2Famazon-ergo-open-weights-model-guide%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63 1.63-.73 1.63-1.63-.73-1.63-1.63-1.63z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://reddit.com/submit?url=https%3A%2F%2Fblog.6yuwei.com%2Fen%2F2026%2F12%2F02%2Famazon-ergo-open-weights-model-guide%2F&title=Amazon%20Ergo%20Explained%3A%201.1T%20Open-Weights%20MoE%2C%202%2C200%20tok%2Fs%20Trainium3SR%20%26%20Coding%20Benchmarks" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-reddit" title="Share on Reddit" aria-label="Share on Reddit">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"/>
+        </svg>
+        <span>Reddit</span>
+      </a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fblog.6yuwei.com%2Fen%2F2026%2F12%2F02%2Famazon-ergo-open-weights-model-guide%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-facebook" title="Share on Facebook" aria-label="Share on Facebook">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+    
+
+    <!-- 原生分享（行動裝置自動啟用） -->
+    <button type="button" class="share-btn share-btn-native" data-action="native-share" data-title="Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks" data-url="https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/" title="Share" aria-label="Share" style="display: none;">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span>Share...</span>
+    </button>
+  </div>
+</div>
+      
+      <div class="clearfix"></div>
+    </footer>
+    
+      
+
+<div class="related-posts" data-rel-source="/en/2026/12/02/amazon-ergo-open-weights-model-guide/">
+  <h3 class="related-posts-title">Related Posts</h3>
+  <div class="related-posts-grid">
+    
+      <div class="related-post-card">
+        <a href="/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/" class="related-post-link"
+           data-rel-title="Command Code Pricing Breakdown: Go vs GOAT vs MOAT Value Analysis"
+           data-rel-path="/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/"
+           data-rel-tag="AI"
+           data-rel-position="1">
+          <div class="related-post-cover">
+            
+              <img src="/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/cover.jpg?v=6f9265cc" alt="Command Code Pricing Breakdown: Go vs GOAT vs MOAT Value Analysis" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Command Code Pricing Breakdown: Go vs GOAT vs MOAT Value Analysis</h4>
+            
+              <time class="related-post-date">2026-11-26</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/en/2026/09/04/open-source-ai-image-generation-pipeline-comfyui-guide/" class="related-post-link"
+           data-rel-title="Beyond Random Prompting: The Definitive Guide to Deterministic AI Image Generation with ComfyUI, LoRA, and ControlNet"
+           data-rel-path="/en/2026/09/04/open-source-ai-image-generation-pipeline-comfyui-guide/"
+           data-rel-tag="AI"
+           data-rel-position="2">
+          <div class="related-post-cover">
+            
+              <img src="/en/2026/09/04/open-source-ai-image-generation-pipeline-comfyui-guide/cover.jpg?v=b2985914" alt="Beyond Random Prompting: The Definitive Guide to Deterministic AI Image Generation with ComfyUI, LoRA, and ControlNet" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Beyond Random Prompting: The Definitive Guide to Deterministic AI Image Generation with ComfyUI, LoRA, and ControlNet</h4>
+            
+              <time class="related-post-date">2026-09-04</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/en/2026/08/21/gcp-300-credit-opencode-gemini/" class="related-post-link"
+           data-rel-title="Run Gemini in OpenCode Using GCP $300 Free Credit (Vertex AI)"
+           data-rel-path="/en/2026/08/21/gcp-300-credit-opencode-gemini/"
+           data-rel-tag="AI"
+           data-rel-position="3">
+          <div class="related-post-cover">
+            
+              <img src="/en/2026/08/21/gcp-300-credit-opencode-gemini/cover.jpg?v=4690a881" alt="Run Gemini in OpenCode Using GCP $300 Free Credit (Vertex AI)" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Run Gemini in OpenCode Using GCP $300 Free Credit (Vertex AI)</h4>
+            
+              <time class="related-post-date">2026-08-21</time>
+            
+          </div>
+        </a>
+      </div>
+    
+  </div>
+</div>
+
+
+    
+  </div>
+</article>
+
+
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+
+  <div class="search">
+  <button type="button" class="search-trigger" aria-label="Search">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">Search</span>
+    <kbd class="search-trigger__kbd" data-kbd-shortcut>&#8984;K</kbd>
+  </button>
+</div>
+
+  
+    <aside class="widget site-ad site-ad--sidebar" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="6279943553" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">Advertisement</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  
+
+  
+<div class="widget tag category-summary">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/en/categories/AI/">AI</a><small>10</small></li>
+  
+    <li><a href="/en/categories/AI-Technology/">AI Technology</a><small>7</small></li>
+  
+    <li><a href="/en/categories/AI-Tools/">AI Tools</a><small>21</small></li>
+  
+    <li><a href="/en/categories/Cybersecurity/">Cybersecurity</a><small>2</small></li>
+  
+    <li><a href="/en/categories/Frontend-Development/">Frontend Development</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Game-Development/">Game Development</a><small>6</small></li>
+  
+    <li><a href="/en/categories/Gaming-Guides/">Gaming Guides</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Independent-Development/">Independent Development</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Indie-Development/">Indie Development</a><small>3</small></li>
+  
+    <li><a href="/en/categories/Indie-Hacker/">Indie Hacker</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Information-Security/">Information Security</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Japan-Travel/">Japan Travel</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Japanese-Learning/">Japanese Learning</a><small>3</small></li>
+  
+    <li><a href="/en/categories/Life/">Life</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Servers-Hosting/">Servers &amp; Hosting</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Shopping/">Shopping</a><small>2</small></li>
+  
+    <li><a href="/en/categories/Software-Engineering/">Software Engineering</a><small>4</small></li>
+  
+    <li><a href="/en/categories/Toys-and-Games/">Toys and Games</a><small>1</small></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/en/categories/">View all categories</a>
+</div>
+
+
+  
+
+  
+<div class="widget tag tag-summary">
+  <h3 class="title">Popular tags</h3>
+  <ul class="entry tag-summary__list">
+  
+    <li><a href="/en/tags/AI/"><span>AI</span><small>38</small></a></li>
+  
+    <li><a href="/en/tags/Claude/"><span>Claude</span><small>12</small></a></li>
+  
+    <li><a href="/en/tags/Claude-Code/"><span>Claude Code</span><small>11</small></a></li>
+  
+    <li><a href="/en/tags/Developer-Tools/"><span>Developer Tools</span><small>11</small></a></li>
+  
+    <li><a href="/en/tags/AI-Agent/"><span>AI Agent</span><small>10</small></a></li>
+  
+    <li><a href="/en/tags/Codex/"><span>Codex</span><small>10</small></a></li>
+  
+    <li><a href="/en/tags/Indie-Developer/"><span>Indie Developer</span><small>9</small></a></li>
+  
+    <li><a href="/en/tags/ChatGPT/"><span>ChatGPT</span><small>8</small></a></li>
+  
+    <li><a href="/en/tags/Anthropic/"><span>Anthropic</span><small>7</small></a></li>
+  
+    <li><a href="/en/tags/OpenAI/"><span>OpenAI</span><small>6</small></a></li>
+  
+    <li><a href="/en/tags/Artificial-Analysis/"><span>Artificial Analysis</span><small>5</small></a></li>
+  
+    <li><a href="/en/tags/Game-Development/"><span>Game Development</span><small>5</small></a></li>
+  
+    <li><a href="/en/tags/LLM/"><span>LLM</span><small>5</small></a></li>
+  
+    <li><a href="/en/tags/Software-Engineering/"><span>Software Engineering</span><small>5</small></a></li>
+  
+    <li><a href="/en/tags/Taiwan/"><span>Taiwan</span><small>4</small></a></li>
+  
+    <li><a href="/en/tags/AI-Agents/"><span>AI Agents</span><small>3</small></a></li>
+  
+    <li><a href="/en/tags/AI-Image-Generation/"><span>AI Image Generation</span><small>3</small></a></li>
+  
+    <li><a href="/en/tags/Japanese-Learning/"><span>Japanese Learning</span><small>3</small></a></li>
+  
+    <li><a href="/en/tags/JavaScript/"><span>JavaScript</span><small>3</small></a></li>
+  
+    <li><a href="/en/tags/AI-Coding/"><span>AI Coding</span><small>2</small></a></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/en/tags/">View all tags</a>
+</div>
+
+
+  
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="alignleft">
+  
+  &copy; 2026 <a class="copyright" target="_blank" rel="noopener" href="https://6yuwei.com">6yuwei</a>
+  
+</div>
+
+<div class="alignright"><a class="rss-link" href="/en/rss.xml">Subscribe via RSS</a></div>
+
+<div class="clearfix"></div>
+</footer>
+  <script>window.BLOG_I18N = {"copyCode":"Copy","codeCopied":"Copied","toastCodeCopied":"Code copied to clipboard","copyLinkLabel":"Copy Link","linkCopied":"Article link copied","headingCopied":"Section link copied","tocTitle":"Table of Contents","searchLoading":"Loading...","searchEmpty":"Type keywords to start searching...","searchNoResults":"No articles matching \"%s\"","tableScrollLabel":"Table, scroll horizontally for more columns","tableScrollHint":"Scroll horizontally to view the full table. You can also use the arrow keys."};</script>
+<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="search-modal__backdrop" data-action="close-search"></div>
+  <div class="search-modal__card">
+    <header class="search-modal__header">
+      <span class="search-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-modal__input"
+        placeholder="Search articles, tags, or keywords..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-autocomplete="list"
+        aria-controls="search-results"
+      >
+      <button type="button" class="search-modal__close" data-action="close-search" aria-label="Close">
+        <kbd class="search-modal__kbd-esc">ESC</kbd>
+      </button>
+    </header>
+    <div id="search-results" class="search-modal__body" role="listbox">
+      <div class="search-modal__empty-hint">Type keywords to start searching...</div>
+    </div>
+    <footer class="search-modal__footer">
+      <div class="search-modal__shortcuts">
+        <span class="search-modal__shortcut"><kbd>↑</kbd><kbd>↓</kbd></span>
+        <span class="search-modal__shortcut"><kbd>↵</kbd></span>
+        <span class="search-modal__shortcut"><kbd>ESC</kbd></span>
+      </div>
+      <div class="search-modal__hint-text">ESC to close, ↑↓ to navigate, Enter to open</div>
+    </footer>
+  </div>
+</div>
+<div id="blog-toast" class="blog-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/en/js/custom.js?v=260923-2"></script>
+
+
+<script defer src="/en/js/jquery-3.4.1.min.js"></script>
+<script defer src="/en/js/jquery.imagesloaded.min.js"></script>
+<script defer src="/en/js/gallery.js?v=260526-1"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+<script defer src="/en/fancybox/jquery.fancybox.pack.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  if (window.jQuery && jQuery.fn.fancybox) {
+    jQuery('.fancybox').fancybox();
+  }
+});
+</script>
+
+
+<script>
+(function(){
+  function initMermaid(){
+    var els = document.querySelectorAll('.mermaid');
+    if (!els || !els.length) return;
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+    script.crossOrigin = 'anonymous';
+    script.onload = function(){
+      if (!window.mermaid) return;
+
+      // 初始化 Mermaid
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: 'Noto Sans TC, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          fontSize: '15px',
+          primaryColor: '#f0f9ff',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#0284c7',
+          lineColor: '#334155',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#ffffff',
+          edgeLabelBackground: '#ffffff',
+          clusterBkg: '#f8fafc',
+          clusterBorder: '#94a3b8',
+          nodeBorder: '#0284c7',
+          mainBkg: '#f0f9ff'
+        },
+        flowchart: {
+          useMaxWidth: false,
+          htmlLabels: true,
+          curve: 'basis',
+          nodeSpacing: 25,
+          rankSpacing: 35
+        }
+      });
+
+      // 執行渲染
+      window.mermaid.run({
+        querySelector: '.mermaid'
+      }).then(function(){
+        // 渲染完成後掛載外層卡片與純按鈕縮放工具列
+        els.forEach(function(el){
+          var svg = el.querySelector('svg');
+          if (!svg) return;
+
+          var box = document.createElement('div');
+          box.className = 'mermaid-box';
+
+          var header = document.createElement('div');
+          header.className = 'mermaid-header';
+          header.innerHTML = `
+            <span class="mermaid-title">架構流程圖</span>
+            <div class="mermaid-tools">
+              <span class="zoom-level">100%</span>
+              <button class="mermaid-btn btn-zoom-in" title="放大">＋ 放大</button>
+              <button class="mermaid-btn btn-zoom-out" title="縮小">－ 縮小</button>
+              <button class="mermaid-btn btn-reset" title="重置">↺ 重置</button>
+            </div>
+          `;
+
+          var viewport = document.createElement('div');
+          viewport.className = 'mermaid-viewport';
+
+          el.parentNode.insertBefore(box, el);
+          viewport.appendChild(el);
+          box.appendChild(header);
+          box.appendChild(viewport);
+
+          var currentScale = 1.0;
+          var zoomLevelText = header.querySelector('.zoom-level');
+
+          function applyScale(newScale){
+            currentScale = Math.min(Math.max(newScale, 0.75), 2.5);
+            svg.style.transform = 'scale(' + currentScale + ')';
+            svg.style.transformOrigin = 'top center';
+            svg.style.transition = 'transform 0.15s ease';
+            zoomLevelText.textContent = Math.round(currentScale * 100) + '%';
+          }
+
+          header.querySelector('.btn-zoom-in').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale + 0.25);
+          });
+          header.querySelector('.btn-zoom-out').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale - 0.25);
+          });
+          header.querySelector('.btn-reset').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(1.0);
+          });
+        });
+      }).catch(function(err){
+        console.error('Mermaid render error:', err);
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMermaid);
+  } else {
+    initMermaid();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function initCharts(){
+    if (!document.querySelector('.blog-chart')) return;
+    var script = document.createElement('script');
+    script.src = '/en/js/blog-charts.js?v=261126-1';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCharts);
+  } else {
+    initCharts();
+  }
+})();
+</script>
+
+</body>
+</html>

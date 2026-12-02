@@ -1,0 +1,962 @@
+<!DOCTYPE HTML>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Amazon Ergo 上市深入淺出：1.1 兆參數開源權重模型、2,200 Token/s 原理與實測定位全解析 | 6yuwei</title>
+  
+  <meta name="author" content="6yuwei">
+  <meta name="description" content="AWS re:Invent 2026 發表首款開源權重模型 Amazon Ergo！本文深入淺出解析其 1.1 兆參數 MoE 架構、100 萬上下文、DeepSWE 跑分對比、Trainium3SR 每秒 2,200 Token 原理，以及定價與選型建議。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/">
+  
+  <link rel="alternate" hreflang="zh-TW" href="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://blog.6yuwei.com/zh-cn/2026/12/02/amazon-ergo-open-weights-model-guide/">
+  
+  <link rel="alternate" hreflang="en" href="https://blog.6yuwei.com/en/2026/12/02/amazon-ergo-open-weights-model-guide/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/">
+  
+
+  <meta property="og:title" content="Amazon Ergo 上市深入淺出：1.1 兆參數開源權重模型、2,200 Token/s 原理與實測定位全解析"/>
+  <meta property="og:description" content="AWS re:Invent 2026 發表首款開源權重模型 Amazon Ergo！本文深入淺出解析其 1.1 兆參數 MoE 架構、100 萬上下文、DeepSWE 跑分對比、Trainium3SR 每秒 2,200 Token 原理，以及定價與選型建議。"/>
+  <meta property="og:site_name" content="6yuwei"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/"/>
+  <meta property="og:locale" content="zh_TW"/>
+  
+  <meta property="og:locale:alternate" content="zh_CN"/>
+  
+  <meta property="og:locale:alternate" content="en_US"/>
+  
+  <meta property="og:image" content="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/cover.jpg?v=f9f991d2" />
+  <meta property="og:image:alt" content="Amazon Ergo 上市深入淺出：1.1 兆參數開源權重模型、2,200 Token/s 原理與實測定位全解析" />
+  
+  <meta property="article:published_time" content="2026-12-02T02:00:00.000Z" />
+  <meta property="article:modified_time" content="2026-12-02T02:00:00.000Z" />
+  <meta property="article:section" content="AI 科技" />
+  
+  <meta property="article:tag" content="AI" />
+  
+  <meta property="article:tag" content="LLM" />
+  
+  <meta property="article:tag" content="AI Agent" />
+  
+  <meta property="article:tag" content="軟體工程" />
+  
+  <meta property="article:tag" content="獨立開發者" />
+  
+  <meta property="article:tag" content="開發工具" />
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Amazon Ergo 上市深入淺出：1.1 兆參數開源權重模型、2,200 Token/s 原理與實測定位全解析">
+  <meta name="twitter:description" content="AWS re:Invent 2026 發表首款開源權重模型 Amazon Ergo！本文深入淺出解析其 1.1 兆參數 MoE 架構、100 萬上下文、DeepSWE 跑分對比、Trainium3SR 每秒 2,200 Token 原理，以及定價與選型建議。">
+  <meta name="twitter:image" content="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/cover.jpg?v=f9f991d2">
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":"https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/","url":"https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/","headline":"Amazon Ergo 上市深入淺出：1.1 兆參數開源權重模型、2,200 Token/s 原理與實測定位全解析","description":"AWS re:Invent 2026 發表首款開源權重模型 Amazon Ergo！本文深入淺出解析其 1.1 兆參數 MoE 架構、100 萬上下文、DeepSWE 跑分對比、Trainium3SR 每秒 2,200 Token 原理，以及定價與選型建議。","datePublished":"2026-12-02T02:00:00.000Z","dateModified":"2026-12-02T02:00:00.000Z","inLanguage":"zh-TW","articleSection":"AI 科技","keywords":"AI, LLM, AI Agent, 軟體工程, 獨立開發者, 開發工具","author":[{"@type":"Person","name":"6yuwei","url":"https://blog.6yuwei.com/"}],"publisher":{"@type":"Organization","name":"6yuwei","url":"https://blog.6yuwei.com/","logo":{"@type":"ImageObject","url":"https://blog.6yuwei.com/img/logo.png","width":596,"height":230}},"image":["https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/cover.jpg"]}</script>
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.6yuwei.com/"},{"@type":"ListItem","position":2,"name":"AI 科技","item":"https://blog.6yuwei.com/categories/AI-%E7%A7%91%E6%8A%80/"},{"@type":"ListItem","position":3,"name":"Amazon Ergo 上市深入淺出：1.1 兆參數開源權重模型、2,200 Token/s 原理與實測定位全解析","item":"https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/"}]}</script>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  </noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  </noscript>
+
+  <script>
+  (function(){
+    var callbacks = [];
+    var loaded = false;
+    window.loadBlogThirdParty = function(callback){
+      if (loaded) {
+        callback();
+      } else {
+        callbacks.push(callback);
+      }
+    };
+    function flush(){
+      if (loaded) return;
+      loaded = true;
+      callbacks.splice(0).forEach(function(callback){ callback(); });
+    }
+    function schedule(timeout){
+      if (loaded) return;
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(flush, { timeout: timeout });
+      } else {
+        setTimeout(flush, Math.min(timeout, 1000));
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ schedule(1200); }, { once: true });
+    } else {
+      schedule(1200);
+    }
+    window.addEventListener('load', function(){ schedule(300); }, { once: true });
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(eventName){
+      window.addEventListener(eventName, flush, { once: true, passive: true });
+    });
+  }());
+  </script>
+
+  <script>
+  // Real ads only on the production host, so hexo server and other local previews never inflate AdSense.
+  if (location.hostname === 'blog.6yuwei.com') loadBlogThirdParty(function(){
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3389697259947664';
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+  });
+  </script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://blog.6yuwei.com/favicon-32x32.png?v=20260817">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://blog.6yuwei.com/favicon-192x192.png?v=20260817">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://blog.6yuwei.com/apple-touch-icon.png?v=20260817">
+  <link rel="shortcut icon" href="https://blog.6yuwei.com/favicon.png?v=20260817">
+  
+    <link rel="alternate" href="/rss.xml" title="6yuwei" type="application/rss+xml">
+  
+  <link rel="stylesheet" href="/css/style.css?v=bf31fc8e0c">
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+<!-- Google tag (gtag.js) - GA4 -->
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-HW6MDZLN6Z');
+	loadBlogThirdParty(function(){
+		var script = document.createElement('script');
+		script.async = true;
+		script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HW6MDZLN6Z';
+		document.head.appendChild(script);
+	});
+</script>
+
+
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft">
+  <div class="logo">
+    <a href="/">
+      <img src="/img/logo.svg" alt="6yuwei" width="298" height="115">
+    </a>
+  </div>
+</div>
+<div class="header-search">
+  <button type="button" class="search-trigger header-search__trigger" aria-label="搜尋">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">搜尋</span>
+  </button>
+</div>
+
+<div class="language-switcher">
+  <details class="language-switcher__menu">
+    <summary aria-label="切換語言">
+      <span class="language-switcher__globe" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21M12 3C9.6 5.5 8.4 8.5 8.4 12S9.6 18.5 12 21"></path>
+        </svg>
+      </span>
+      <span class="language-switcher__current">中文</span>
+      <span class="language-switcher__chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="language-switcher__panel">
+      <a
+        href="/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/"
+        lang="zh-TW"
+        hreflang="zh-TW"
+        class="language-switcher__option is-active"
+        aria-current="page"
+      >
+        <span>繁體中文</span>
+        <span class="language-switcher__code" aria-hidden="true">TC</span>
+      </a>
+      <a
+        href="/zh-cn/2026/12/02/amazon-ergo-open-weights-model-guide/"
+        lang="zh-CN"
+        hreflang="zh-CN"
+        class="language-switcher__option "
+        
+      >
+        <span>簡體中文</span>
+        <span class="language-switcher__code" aria-hidden="true">SC</span>
+      </a>
+      <a
+        href="/en/2026/12/02/amazon-ergo-open-weights-model-guide/"
+        lang="en"
+        hreflang="en"
+        class="language-switcher__option "
+        
+      >
+        <span>English</span>
+        <span class="language-switcher__code" aria-hidden="true">EN</span>
+      </a>
+    </div>
+  </details>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">首頁</a></li>
+    
+      <li><a href="/archives">彙整</a></li>
+    
+      <li><a href="/ai-dev-map/">開發地圖</a></li>
+    
+    <li><a href="https://iraiya.com" target="_blank" rel="noopener">產品</a></li>
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div class="mobile-search inner">
+    <button type="button" class="search-trigger mobile-search__trigger" aria-label="搜尋">
+      <span class="search-trigger__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <span class="search-trigger__label">搜尋</span>
+    </button>
+  </div>
+  <div id="content" class="inner">
+    
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="post-Amazon-Ergo-深入淺出解析" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon" style="display: none"></div>
+        <time class="dt-published" datetime="2026-12-02T02:00:00.000Z"><a href="/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/">2026-12-02</a></time>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Amazon Ergo 上市深入淺出：1.1 兆參數開源權重模型、2,200 Token/s 原理與實測定位全解析</h1>
+  
+
+    </header>
+    
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p class="post-cover-frame"><img src="/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/cover-card-720.jpg?v=38f30e5e" alt="深藍色現代扁平向量插畫描繪發光的多面體神經網路立方與琥珀橘和電光藍資料流匯入高速晶片與程式碼符號，象徵 Amazon Ergo 開放權重模型與 Trainium3SR 硬體加速架構" width="1280" height="720" decoding="async" class="auto-layout-image post-cover-image" srcset="/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/cover-card-480.jpg?v=ee8062cd 480w, /2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/cover-card-720.jpg?v=38f30e5e 720w, /2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/cover-card-960.jpg?v=5e3a8ced 960w, /2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/cover.jpg?v=f9f991d2 1280w" sizes="(max-width: 820px) calc(100vw - 40px), 711px"></p>
+<p>2026 年 12 月 1 日，亞馬遜在 <strong>AWS re:Invent 2026</strong> 丟出一顆讓開發者圈立刻沸騰的震撼彈：正式發表由 <strong>Amazon Frontier Model Research（FMR）</strong> 團隊打造的首款大型開放權重模型——<strong>Amazon Ergo</strong>。如果你平常只把它當成「又一個大廠自研 LLM」，可能會錯過這次發表真正可怕的地方。</p>
+<p>用一句白話總結 <strong>Amazon Ergo</strong> 的戰略定位：<strong>它不是為了陪你聊天寫詩而生的通用模型，而是亞馬遜拿「1.1 兆參數開源權重 + 自研 SRAM 加速晶片 + 0.3 折快取定價」三拳合體，專門衝著企業級寫程式 Agent（Coding Agent）與長程自動化工作流而來的重型武器。</strong>這篇文章會避開枯燥的論文黑話，從架構設計、每秒 2,200 Token 的硬體黑科技、真實跑分優缺點，一路講到授權紅線與上手方式，帶你一次看懂它到底值不值得馬上切換。</p>
+<span id="more"></span>
+
+<h2 id="一句話看懂-Amazon-Ergo：規格與核心定位總覽"><a href="#一句話看懂-Amazon-Ergo：規格與核心定位總覽" class="headerlink" title="一句話看懂 Amazon Ergo：規格與核心定位總覽"></a>一句話看懂 Amazon Ergo：規格與核心定位總覽</h2><p>過去大家提到 AWS 的自研模型，多半只想到主打輕量便宜的 <strong>Amazon Nova</strong> 系列，真正寫程式還是得掏錢買 Anthropic 或 OpenAI。但這次 <strong>Amazon Ergo</strong> 的野心完全不同——它是亞馬遜首度把前線級（Frontier）模型以開放權重形式放上 <a target="_blank" rel="noopener" href="https://huggingface.co/Amazon-FMR/Ergo">Hugging Face（Amazon-FMR&#x2F;Ergo）</a>，同時在 <a target="_blank" rel="noopener" href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a> 提供託管 API。</p>
+<p>先看最關鍵的一手規格整理，一分鐘抓到全貌：</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右捲動" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">項目</th>
+<th align="left">Amazon Ergo 官方規格與定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>開發團隊與定位</strong></td>
+<td align="left">Amazon Frontier Model Research（FMR），專攻軟體工程與長程 AI Agent</td>
+</tr>
+<tr>
+<td align="left"><strong>模型架構</strong></td>
+<td align="left">Mixture-of-Experts（MoE）Transformer，共 64 層（1 層 Dense + 63 層 MoE）</td>
+</tr>
+<tr>
+<td align="left"><strong>參數量</strong></td>
+<td align="left">總參數 <strong>1.1 兆（1.1T）</strong>，每個 Token 僅啟用 <strong>550 億（55B）</strong> 參數</td>
+</tr>
+<tr>
+<td align="left"><strong>上下文與輸出上限</strong></td>
+<td align="left">原生 <strong>100 萬 Token（1,048,576）</strong> 上下文，單次最長輸出 <strong>131,072 Token</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>推論速度（Bedrock）</strong></td>
+<td align="left">標準版（Trainium3）<strong>超過 400 Token&#x2F;s</strong>；Turbo Preview（Trainium3SR）最高 <strong>2,200 Token&#x2F;s</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>API 定價（Bedrock）</strong></td>
+<td align="left">輸入 <strong>$1.00 &#x2F; 百萬 Token</strong>、快取讀取 <strong>$0.03 &#x2F; 百萬 Token</strong>、輸出 <strong>$3.00 &#x2F; 百萬 Token</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>開放權重版本</strong></td>
+<td align="left">MXFP4（約 626 GB）、MXFP8（約 1.17 TB）、BF16（約 2.22 TB），另附 3B 草稿模型</td>
+</tr>
+<tr>
+<td align="left"><strong>授權條款</strong></td>
+<td align="left"><strong>Amazon Ergo Open-Weights License</strong>（商業自用免費，年營收逾 2,000 萬美元 MaaS 需另簽約）</td>
+</tr>
+</tbody></table></div>
+<p>看到這裡你應該馬上發現兩個亮點：<strong>大得像旗艦（1.1T 參數、1M 上下文），跑起來卻快又便宜（最高 2,200 Token&#x2F;s、快取輸入只要 3 美分）</strong>。這背後靠的不是奇蹟，而是兩個非常扎實的工程決策。</p>
+<h2 id="拆解架構：1-1-兆總參數只啟用-550-億，MoE-怎麼做到又大又快？"><a href="#拆解架構：1-1-兆總參數只啟用-550-億，MoE-怎麼做到又大又快？" class="headerlink" title="拆解架構：1.1 兆總參數只啟用 550 億，MoE 怎麼做到又大又快？"></a>拆解架構：1.1 兆總參數只啟用 550 億，MoE 怎麼做到又大又快？</h2><p>聽到「1.1 兆參數」，很多人的第一反應是：這跑起來豈不是慢到天荒地老？</p>
+<p>要理解 <strong>Amazon Ergo</strong> 為什麼能同時擁有超大容量與輕快體感，可以用<strong>大型醫學中心看診</strong>來想像：這家醫院總共聘了 <strong>256 位各科頂尖專科醫師</strong>（路由專家），另外還有 <strong>1 位全科總醫師</strong>（共享專家）隨時坐鎮。當你拿著一張病歷（一個 Token）走進診間時，系統不會把 257 位醫師全部叫來開大會，而是由分診台（Router）瞬間挑出<strong>最對口的 8 位專科醫師</strong>，加上那位常駐的總醫師一起會診。</p>
+<p>對應回 Ergo 的實際硬體與模型結構，它做了三件很聰明的取捨：</p>
+<ol>
+<li><strong>高稀疏度 MoE（8 &#x2F; 256 路由專家 + 1 共享專家）</strong>：全模型 64 層中，第 1 層是標準 Dense 層，後面 63 層全是 MoE 層。每個專家採用無閘控的 <strong>ReLU 平方（ReLU²）</strong> 激活函數並搭配獨立的輸出 RMSNorm。這樣一來，整個模型塞進了 1.1 兆參數的知識量，但每個字真正動用到的算力只有 <strong>550 億參數（約 5%）</strong>。</li>
+<li><strong>混合滑動視窗注意力，撐住 100 萬 Token 不爆記憶體</strong>：要在 100 萬 Token 的大型程式碼庫裡保持流暢，如果每一層都做全域注意力計算，KV Cache 會直接把記憶體吃光。Ergo 採用 <strong>GQA（Grouped-Query Attention，64 組 Query 頭配 8 組 KV 頭）</strong>，並把 64 層切分成 <strong>48 層區域滑動視窗（Local Sliding Window）</strong> 穿插 <strong>16 層全域注意力（Global Attention）</strong>，既保住跨檔案的長距離推理，又把記憶體壓力壓低數倍。</li>
+<li><strong>自帶 3B 推測解碼搭檔</strong>：亞馬遜還同步釋出了一個只有 30 億參數的伴生草稿模型 <code>Amazon-FMR/Ergo-dspark</code>，搭配推測解碼（Speculative Decoding）先快速草擬多個候選 Token，再讓主模型一次驗證，大幅減少自迴歸生成的等待次數。</li>
+</ol>
+<pre class="mermaid">
+flowchart TD
+    classDef plan fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a;
+    classDef gate fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef dev fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764;
+    classDef test fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d;
+    classDef done fill:#059669,stroke:#047857,stroke-width:2px,color:#ffffff;
+
+    In(["1. 開發者輸入任務與 Repo 上下文<br>最高支援 100 萬 Token"]):::plan
+    Prefill["2. Prefill 階段：Trainium3 晶片<br>高速吞下龐大程式碼並建立 KV Cache"]:::dev
+    Attn["3. 混合注意力層運作<br>48 層區域滑動視窗 + 16 層全域注意力"]:::dev
+    Router["4. MoE 路由分流閘門<br>256 位專家中僅喚醒 8 位 + 1 位共享專家<br>單次啟用 55B 參數"]:::gate
+    Decode["5. Decode 階段：Trainium3SR 接手<br>權重常駐晶片內高速 SRAM 消除記憶體牆"]:::test
+    Out(["6. 極速輸出程式碼與工具呼叫<br>標準 400+ Token/s ｜ Turbo 最高 2,200 Token/s"]):::done
+
+    In --> Prefill
+    Prefill --> Attn
+    Attn --> Router
+    Router --> Decode
+    Decode --> Out
+</pre>
+
+<aside class="article-ad article-ad--article" aria-label="廣告"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="每秒-2-200-Token-是怎麼辦到的？看懂-Trainium3SR-的「算寫分離」"><a href="#每秒-2-200-Token-是怎麼辦到的？看懂-Trainium3SR-的「算寫分離」" class="headerlink" title="每秒 2,200 Token 是怎麼辦到的？看懂 Trainium3SR 的「算寫分離」"></a>每秒 2,200 Token 是怎麼辦到的？看懂 Trainium3SR 的「算寫分離」</h2><p>這次發表最讓硬體工程師眼睛一亮的，其實不只是模型本身，而是 AWS 同步端出來的 <strong>Trainium3SR</strong> 硬體堆疊。很多人納悶：為什麼同樣是 55B 啟用參數，一般 GPU 跑個 80 到 150 Token&#x2F;s 就已經很快，Ergo 在標準版 Trainium3 上能跑 <strong>400+ Token&#x2F;s</strong>，開了 <strong>Turbo 模式（Preview）</strong> 居然能衝到 <strong>2,200 Token&#x2F;s</strong>？</p>
+<p>要看懂這件事，只要把 AI 回答問題拆成考試的兩個階段：</p>
+<ul>
+<li><strong>第一階段 Prefill（讀題目）</strong>：把你丟進去的幾十萬字程式碼一口氣讀完、整理重點筆記（KV Cache）。這一步可以大量平行計算，吃的是<strong>純算力</strong>。</li>
+<li><strong>第二階段 Decode（寫答案）</strong>：一個字、一個字往外吐。麻煩的是，每吐出一個新 Token，晶片都得把龐大的模型權重從外部的高頻寬記憶體（HBM）搬進運算核心讀過一遍。這時候運算單元其實大多數時間在發呆等資料送過來，也就是業界常說的<strong>記憶體牆（Memory Wall）</strong>。</li>
+</ul>
+<p>傳統做法是把讀題目跟寫答案塞在同一顆 GPU 上硬扛，結果兩邊互相拖累。AWS 的解法叫做 <strong>Disaggregated Prefill &amp; Decode（分離式預填充與解碼）</strong>：</p>
+<ul>
+<li>吃算力的 <strong>Prefill</strong> 交給 3 奈米製程的 <strong>Trainium3</strong> 晶片全力消化。</li>
+<li>卡頻寬的 <strong>Decode</strong> 則直接移交給專門設計的伴生晶片 <strong>Trainium3SR</strong>——它把超大量的 <strong>SRAM（靜態隨機存取記憶體）</strong> 直接做在晶片內部，讓模型權重常駐在離運算核心最近的「超快書桌」上，完全繞過外部記憶體的搬運延遲。</li>
+</ul>
+<p>對一般聊天來說，每秒 100 字和每秒 2,200 字差別也許不大，因為人眼根本看不了那麼快。但對於<strong>自主寫程式 Agent</strong>（例如同時改 15 個檔案、跑測試、看報錯、再修 Bug 循環 20 輪）而言，這代表過去要喝杯咖啡等 3 分鐘的 Agent 迴圈，現在不到 15 秒就跑完一輪——開發者的心流不再被打斷，這才是 2,200 Token&#x2F;s 真正的殺傷力。</p>
+<h2 id="跑分實話實說：Amazon-Ergo-到底贏了誰、輸給誰？"><a href="#跑分實話實說：Amazon-Ergo-到底贏了誰、輸給誰？" class="headerlink" title="跑分實話實說：Amazon Ergo 到底贏了誰、輸給誰？"></a>跑分實話實說：Amazon Ergo 到底贏了誰、輸給誰？</h2><p>大廠發表會最愛挑對自己有利的圖表講，身為開發者，我們直接把公開基準測試與內部測試攤在陽光下比較。以下數據綜合自官方模型卡與公開評測報告，直接對照目前最強的國際開源權重對手 <strong>Kimi K3.1 Pro</strong>，以及兩大閉源旗艦 <strong>Claude Opus 5.5</strong>（可參考本站先前的<a href="/2026/09/23/Claude-Opus-5-5-%E4%B8%8A%E7%B7%9A%EF%BC%9AAA-%E7%99%BB%E9%A0%82%E3%80%81%E5%83%B9%E6%A0%BC%E9%99%8D%E5%B9%85%E8%88%87%E5%AE%8C%E6%95%B4%E8%A9%95%E6%B8%AC%E8%A7%A3%E6%9E%90/">Claude Opus 5.5 完整評測解析</a>）與 <strong>GPT-6 Astra</strong>：</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右捲動" tabindex="0" style="--table-min-width:840px"><table>
+<thead>
+<tr>
+<th align="left">基準測試項目</th>
+<th align="left">測試重點</th>
+<th align="center">Amazon Ergo（開源權重）</th>
+<th align="center">Kimi K3.1 Pro（開源權重）</th>
+<th align="center">Claude Opus 5.5（閉源）</th>
+<th align="center">GPT-6 Astra（閉源）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>DeepSWE</strong>（公開）</td>
+<td align="left">真實世界複雜軟體修補（pass@1）</td>
+<td align="center"><strong>74.2%</strong></td>
+<td align="center"><strong>77.9%</strong></td>
+<td align="center">71.3%</td>
+<td align="center">71.2%</td>
+</tr>
+<tr>
+<td align="left"><strong>FrontierSWE v2</strong>（公開）</td>
+<td align="left">高難度多檔案 Repo 級工程任務</td>
+<td align="center"><strong>31.5%</strong></td>
+<td align="center">29.3%</td>
+<td align="center">62.3%</td>
+<td align="center"><strong>65.5%</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>Terminal-Bench 4.0</strong>（公開）</td>
+<td align="left">命令列操作、DevOps 與系統除錯</td>
+<td align="center">46.2%</td>
+<td align="center">63.3%</td>
+<td align="center"><strong>65.2%</strong></td>
+<td align="center">58.3%</td>
+</tr>
+<tr>
+<td align="left"><strong>FMR-Bench AI SWE</strong>（內部）</td>
+<td align="left">企業級開發與晶片設計實務題</td>
+<td align="center"><strong>65.4%</strong></td>
+<td align="center">58.6%</td>
+<td align="center"><strong>85.3%</strong></td>
+<td align="center">80.8%</td>
+</tr>
+</tbody></table></div>
+<p>把這張表橫著看、豎著看，就能得出非常誠實且實用的三個結論：</p>
+<ol>
+<li><strong>美國開源權重第一名，實至名歸</strong>：如果你因為企業合規、資料主權或客戶稽核要求，只能採用美國背景的開放權重模型，<strong>Amazon Ergo</strong> 幾乎毫無懸念把同陣營開源對手甩在身後；在 <strong>DeepSWE</strong> 甚至以 74.2% 反超 Claude Opus 5.5 與 GPT-6 Astra，在 <strong>FrontierSWE v2</strong> 也以 31.5% 拿下所有開放權重模型（含 Kimi K3.1 Pro、GLM 5.3）第一。</li>
+<li><strong>純終端機任務仍有明顯短板</strong>：在需要密集操作 Bash、Linux 系統排查與 DevOps 工具的 <strong>Terminal-Bench 4.0</strong> 上，Ergo 的 <strong>46.2%</strong> 明顯落後 Kimi K3.1 Pro（63.3%）與 Claude Opus 5.5（65.2%），在 Terminal-Bench Science 0.1 也僅拿到 21.3%（對比 Kimi 的 35.7%）。這表示如果你的場景高度依賴複雜的 CLI 環境探索，它還不是無腦首選。</li>
+<li><strong>開源與閉源天花板仍有差距，但性價比邏輯完全不同</strong>：在最硬核的 <strong>FrontierSWE v2</strong> 上，閉源雙雄已經衝破 62%–65%，開源陣營還在 30% 上下苦追。但別忘了，你挑模型從來不該只看單一高分，就像我們在<a href="/2026/08/17/%E9%81%B8%E6%A8%A1%E5%9E%8B%E5%88%A5%E5%86%8D%E6%86%91%E6%84%9F%E8%A6%BA%EF%BC%81Artificial-Analysis-%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97%EF%BC%9A%E5%BE%9E%E5%93%81%E8%B3%AA%E3%80%81%E9%80%9F%E5%BA%A6%E5%88%B0%E6%88%90%E6%9C%AC%EF%BC%8C%E6%83%85%E5%A2%83%E5%8C%96%E6%8C%91%E5%87%BA%E6%9C%80%E9%81%A9%E5%90%88%E4%BD%A0%E7%9A%84-AI/">Artificial Analysis 排行榜指南</a>強調的「帕雷托前沿」——<strong>Amazon Ergo 用閉源旗艦幾分之一的價錢與數倍的速度，換到 74% 級距的日常修 Bug 實力，這才是企業敢大規模鋪開自動化 Agent 的臨界點。</strong></li>
+</ol>
+<h2 id="價格與授權暗藏的關鍵細節：這兩點上線前一定要看"><a href="#價格與授權暗藏的關鍵細節：這兩點上線前一定要看" class="headerlink" title="價格與授權暗藏的關鍵細節：這兩點上線前一定要看"></a>價格與授權暗藏的關鍵細節：這兩點上線前一定要看</h2><p>談完技術與跑分，真正決定團隊能不能導入的，永遠是<strong>帳單</strong>和<strong>法務條款</strong>。</p>
+<h3 id="1-殺手級的-0-3-折快取定價"><a href="#1-殺手級的-0-3-折快取定價" class="headerlink" title="1. 殺手級的 0.3 折快取定價"></a>1. 殺手級的 0.3 折快取定價</h3><p>Amazon Ergo 在 <strong>Amazon Bedrock</strong> 上的定價非常耐人尋味：</p>
+<ul>
+<li><strong>一般輸入（Input）</strong>：**$1.00 &#x2F; 百萬 Token**</li>
+<li><strong>快取讀取（Cached Input）</strong>：**$0.03 &#x2F; 百萬 Token**</li>
+<li><strong>輸出（Output）</strong>：**$3.00 &#x2F; 百萬 Token**</li>
+</ul>
+<p>請把目光鎖定在那個 <strong>$0.03</strong>。一般寫程式 Agent（像是 <strong>Claude Code</strong>、<strong>Codex</strong>、<strong>OpenCode</strong> 或 AWS 自家的 <strong>Kiro</strong>）最燒錢的地方，從來不是它寫出來的幾百行程式碼，而是<strong>每一輪對話都要把龐大的系統提示詞、專案架構、歷史對話重新餵給模型一次</strong>。快取讀取直接砍到原價的 <strong>3%（0.3 折）</strong>，意味著在長對話、多輪重構的真實開發情境下，整體 API 帳單會比帳面單價再掉一個檔次。</p>
+<h3 id="2-看清楚授權紅線：它不是-Apache-2-0"><a href="#2-看清楚授權紅線：它不是-Apache-2-0" class="headerlink" title="2. 看清楚授權紅線：它不是 Apache 2.0"></a>2. 看清楚授權紅線：它不是 Apache 2.0</h3><p>雖然大家習慣把開放權重統稱「開源」，但 <strong>Amazon Ergo</strong> 採用的是客製化的 <strong>Amazon Ergo Open-Weights License</strong>，導入前務必讓法務或團隊主管確認兩條紅線：</p>
+<ul>
+<li><strong>商業自用與產品整合免費</strong>：無論是公司內部使用、用私有資料微調，或是把 Ergo 整合進自家的商業 SaaS 產品裡提供服務，都<strong>完全免費</strong>。</li>
+<li><strong>MaaS 年營收 2,000 萬美元門檻</strong>：如果你的商業模式是 <strong>Model-as-a-Service（單純把模型包裝成公開 API 或託管端點賣給第三方，由外部客戶決定輸入並拿取輸出）</strong>，而且公司與關聯企業在連續 12 個月內的總營收超過 <strong>2,000 萬美元</strong>，就必須另外向 Amazon 取得書面商業授權。</li>
+<li><strong>安全限制</strong>：明文禁止刻意移除安全護欄、繞過安全機制，或對訓練資料集進行逆向工程。</li>
+</ul>
+<p>白話來說，99% 的軟體公司、獨立開發者與新創團隊完全不用擔心撞牆，這條款擺明是防堵大型第三方雲端 API 轉售商白嫖它的權重來搶 Bedrock 生意。</p>
+<aside class="article-ad article-ad--article" aria-label="廣告"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="開發者怎麼馬上動手用？Bedrock-API-與地端自架全選項"><a href="#開發者怎麼馬上動手用？Bedrock-API-與地端自架全選項" class="headerlink" title="開發者怎麼馬上動手用？Bedrock API 與地端自架全選項"></a>開發者怎麼馬上動手用？Bedrock API 與地端自架全選項</h2><p>目前想體驗或導入 <strong>Amazon Ergo</strong>，主要有三條路線，門檻從低到高任你挑：</p>
+<h3 id="路線一：透過-Amazon-Bedrock-呼叫（最快、免管顯卡）"><a href="#路線一：透過-Amazon-Bedrock-呼叫（最快、免管顯卡）" class="headerlink" title="路線一：透過 Amazon Bedrock 呼叫（最快、免管顯卡）"></a>路線一：透過 Amazon Bedrock 呼叫（最快、免管顯卡）</h3><p>已經在用 AWS 的團隊，直接透過 <strong>Cross-Region Inference Profile</strong> 就能呼叫，而且天然享有 Bedrock 的<strong>零資料保留（Zero Data Retention）</strong>、<strong>零營運人員存取</strong>與 <strong>AWS 智慧財產權賠償保護（IP Indemnity）</strong>。</p>
+<p>這邊有個新手很容易踩的小坑：<strong>Bedrock 上沒有不帶版號的 <code>amazon.ergo</code> ID</strong>，一定要帶上 <code>-1.0</code> 後綴與跨區前綴：</p>
+<ul>
+<li>美國跨區推論：<code>us.amazon.ergo-1.0</code></li>
+<li>全球跨區推論：<code>global.amazon.ergo-1.0</code></li>
+</ul>
+<p>用 Python <code>boto3</code> 的統一 <code>converse</code> 介面呼叫，短短幾行就能跑通：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> boto3</span><br><span class="line"></span><br><span class="line">client = boto3.client(<span class="string">&quot;bedrock-runtime&quot;</span>, region_name=<span class="string">&quot;us-east-1&quot;</span>)</span><br><span class="line"></span><br><span class="line">response = client.converse(</span><br><span class="line">    modelId=<span class="string">&quot;us.amazon.ergo-1.0&quot;</span>,</span><br><span class="line">    messages=[</span><br><span class="line">        &#123;</span><br><span class="line">            <span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>,</span><br><span class="line">            <span class="string">&quot;content&quot;</span>: [&#123;<span class="string">&quot;text&quot;</span>: <span class="string">&quot;請幫我檢查這段 TypeScript 程式碼是否有記憶體洩漏風險，並給出重構建議。&quot;</span>&#125;],</span><br><span class="line">        &#125;</span><br><span class="line">    ],</span><br><span class="line">    inferenceConfig=&#123;<span class="string">&quot;maxTokens&quot;</span>: <span class="number">2048</span>, <span class="string">&quot;temperature&quot;</span>: <span class="number">0.2</span>&#125;,</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(response[<span class="string">&quot;output&quot;</span>][<span class="string">&quot;message&quot;</span>][<span class="string">&quot;content&quot;</span>][<span class="number">0</span>][<span class="string">&quot;text&quot;</span>])</span><br></pre></td></tr></table></figure>
+
+<h3 id="路線二：接入既有-AI-寫程式工具"><a href="#路線二：接入既有-AI-寫程式工具" class="headerlink" title="路線二：接入既有 AI 寫程式工具"></a>路線二：接入既有 AI 寫程式工具</h3><p>AWS 在設計 Ergo 時就直接對齊現代 Agent 工具鏈，你可以直接把它接進 <strong>Claude Code</strong>、<strong>Codex</strong>、<strong>OpenCode</strong> 以及 <strong>Kiro</strong> 中當作主力或副手模型。如果你還在煩惱日常開發主力工具怎麼搭配，可以先看本站整理的<a href="/2026/05/06/AI-coding-%E5%B7%A5%E5%85%B7%E6%AF%94%E8%BC%83%EF%BC%9AClaude-Code%E3%80%81Codex%E3%80%81Cursor-%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F/">AI coding 工具比較</a>與<a href="/2026/11/26/Command-Code-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/">Command Code 方案性價比分析</a>。</p>
+<h3 id="路線三：從-Hugging-Face-下載自架或微調"><a href="#路線三：從-Hugging-Face-下載自架或微調" class="headerlink" title="路線三：從 Hugging Face 下載自架或微調"></a>路線三：從 Hugging Face 下載自架或微調</h3><p>需要完全離線或內網部署的企業，可以直接從 <a target="_blank" rel="noopener" href="https://huggingface.co/Amazon-FMR/Ergo">Hugging Face 官方倉庫</a>拉取權重，<strong>vLLM</strong> 與 <strong>SGLang</strong> 均已提供首日（Day-0）推論支援，另外也能在 <strong>Amazon SageMaker AI</strong> 上使用現成配方進行領域微調。官方共提供三種精度版本，硬碟與顯存預算要抓夠：</p>
+<ul>
+<li><strong>MXFP4（<code>Amazon-FMR/Ergo</code>）</strong>：約 <strong>626 GB</strong>（路由專家量化至 MXFP4，其餘維持 BF16&#x2F;FP32，地端部署 CP 值最高）。</li>
+<li><strong>MXFP8（<code>Amazon-FMR/Ergo-mxfp8</code>）</strong>：約 <strong>1.17 TB</strong>（精度與吞吐的折衷方案）。</li>
+<li><strong>BF16（<code>Amazon-FMR/Ergo-bf16</code>）</strong>：約 <strong>2.22 TB</strong>（完整精度權重，主要供研究與深度微調使用）。</li>
+</ul>
+<p>很明顯，這不是家用單張顯卡跑得動的玩具；對獨立開發者或中小團隊來說，直接走 <strong>Bedrock API</strong> 遠比自己租多節點叢集划算得多。</p>
+<h2 id="實務選型建議：誰該現在切換，誰可以先觀望？"><a href="#實務選型建議：誰該現在切換，誰可以先觀望？" class="headerlink" title="實務選型建議：誰該現在切換，誰可以先觀望？"></a>實務選型建議：誰該現在切換，誰可以先觀望？</h2><p>新模型剛上市，最容易犯的錯就是一窩蜂把所有工作流全部換掉。比較成熟的做法是按任務類型分層混搭：</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右捲動" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">使用者角色與情境</th>
+<th align="left">建議策略</th>
+<th align="left">關鍵原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>重視資安與合規的企業團隊</strong></td>
+<td align="left"><strong>強烈建議立即試用</strong></td>
+<td align="left">美國開放權重 + Bedrock 零資料保留與 IP 賠償，法務審查阻力最小</td>
+</tr>
+<tr>
+<td align="left"><strong>高頻率自動化 Coding Agent &#x2F; CI 修補</strong></td>
+<td align="left"><strong>非常適合當主力執行者</strong></td>
+<td align="left">400–2,200 Token&#x2F;s 極速加上 $0.03 快取，大量跑單元測試、PR 審查與重複重構省錢又省時</td>
+</tr>
+<tr>
+<td align="left"><strong>跨檔案高難度系統架構設計</strong></td>
+<td align="left"><strong>維持閉源旗艦規劃 + Ergo 執行</strong></td>
+<td align="left">FrontierSWE v2 仍由 Claude Opus 5.5 與 GPT-6 Astra 領先，讓旗艦寫 Spec、Ergo 衝實作最划算</td>
+</tr>
+<tr>
+<td align="left"><strong>重度 Linux &#x2F; DevOps 終端機維運</strong></td>
+<td align="left"><strong>先觀望或實測再決定</strong></td>
+<td align="left">Terminal-Bench 4.0 分數（46.2%）尚有進步空間，建議先拿自家腳本小規模驗證</td>
+</tr>
+</tbody></table></div>
+<p>總結來說，<strong>Amazon Ergo</strong> 的真正意義，在於它證明了 2026 年底的 AI 戰局已經從「誰的單題跑分多兩分」，正式進入<strong>「誰能把頂尖寫程式能力壓進企業預算、同時用客製化晶片把 Agent 延遲降到近乎即時」</strong>的基礎設施決戰。就算你今天手上的主力依然是 Claude 或 GPT，也非常值得把 <code>us.amazon.ergo-1.0</code> 加進你的模型路由清單裡，把重複性高、上下文肥大、又最考驗耐心的程式碼批次任務交給它跑一輪，你會對這個速度與帳單數字相當有感。</p>
+
+      
+    </div>
+    
+      <aside class="article-ad article-ad--bottom" aria-label="廣告"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="3935576155" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+    
+    <footer>
+      
+        
+  
+  <div class="categories">
+    <a href="/categories/AI-%E7%A7%91%E6%8A%80/">AI 科技</a>
+  </div>
+
+        
+  
+  <div class="tags">
+    <a href="/tags/AI/">AI</a>, <a href="/tags/LLM/">LLM</a>, <a href="/tags/AI-Agent/">AI Agent</a>, <a href="/tags/%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B/">軟體工程</a>, <a href="/tags/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC%E8%80%85/">獨立開發者</a>, <a href="/tags/%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7/">開發工具</a>
+  </div>
+
+        
+<div class="article-share">
+  <div class="article-share-title">分享文章</div>
+  <div class="article-share-buttons">
+    <!-- 通用：複製連結 -->
+    <button type="button" class="share-btn share-btn-copy" data-action="copy-link" title="複製連結" aria-label="複製連結">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      <span>複製連結</span>
+    </button>
+
+    
+      <!-- 繁體中文（台灣/港澳）：Threads、LINE、Facebook、X -->
+      <a href="https://www.threads.net/intent/post?text=Amazon%20Ergo%20%E4%B8%8A%E5%B8%82%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%EF%BC%9A1.1%20%E5%85%86%E5%8F%83%E6%95%B8%E9%96%8B%E6%BA%90%E6%AC%8A%E9%87%8D%E6%A8%A1%E5%9E%8B%E3%80%812%2C200%20Token%2Fs%20%E5%8E%9F%E7%90%86%E8%88%87%E5%AF%A6%E6%B8%AC%E5%AE%9A%E4%BD%8D%E5%85%A8%E8%A7%A3%E6%9E%90%20https%3A%2F%2Fblog.6yuwei.com%2F2026%2F12%2F02%2FAmazon-Ergo-%25E6%25B7%25B1%25E5%2585%25A5%25E6%25B7%25BA%25E5%2587%25BA%25E8%25A7%25A3%25E6%259E%2590%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-threads" title="Share on Threads" aria-label="Share on Threads">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M12.186 24C5.467 24 0 18.533 0 11.814 0 5.094 5.467 0 12.186 0c6.72 0 12.187 5.094 12.187 11.814 0 4.636-2.617 8.356-6.84 9.718-.518.167-1.077-.123-1.244-.641-.167-.518.123-1.077.641-1.244 3.51-1.132 5.688-4.225 5.688-8.1 0-5.656-4.597-10.059-10.432-10.059-5.835 0-10.432 4.403-10.432 10.059 0 5.655 4.597 10.058 10.432 10.058 3.57 0 6.643-1.636 8.225-4.379.288-.498.92-.667 1.418-.38.498.288.667.92.38 1.418-1.92 3.329-5.654 5.318-10.023 5.318zm.134-7.487c-2.454 0-4.444-1.99-4.444-4.444s1.99-4.444 4.444-4.444c2.454 0 4.444 1.99 4.444 4.444 0 .484-.393.877-.877.877s-.877-.393-.877-.877c0-1.483-1.208-2.69-2.69-2.69-1.483 0-2.69 1.207-2.69 2.69s1.207 2.69 2.69 2.69c.484 0 .877.393.877.877s-.393.877-.877.877z"/>
+        </svg>
+        <span>Threads</span>
+      </a>
+      <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F12%2F02%2FAmazon-Ergo-%25E6%25B7%25B1%25E5%2585%25A5%25E6%25B7%25BA%25E5%2587%25BA%25E8%25A7%25A3%25E6%259E%2590%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-line" title="Share on LINE" aria-label="Share on LINE">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33v-2.95c0-.349.28-.63.628-.63.349 0 .627.281.627.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+        </svg>
+        <span>LINE</span>
+      </a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F12%2F02%2FAmazon-Ergo-%25E6%25B7%25B1%25E5%2585%25A5%25E6%25B7%25BA%25E5%2587%25BA%25E8%25A7%25A3%25E6%259E%2590%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-facebook" title="Share on Facebook" aria-label="Share on Facebook">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+      <a href="https://twitter.com/intent/tweet?text=Amazon%20Ergo%20%E4%B8%8A%E5%B8%82%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%EF%BC%9A1.1%20%E5%85%86%E5%8F%83%E6%95%B8%E9%96%8B%E6%BA%90%E6%AC%8A%E9%87%8D%E6%A8%A1%E5%9E%8B%E3%80%812%2C200%20Token%2Fs%20%E5%8E%9F%E7%90%86%E8%88%87%E5%AF%A6%E6%B8%AC%E5%AE%9A%E4%BD%8D%E5%85%A8%E8%A7%A3%E6%9E%90&url=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F12%2F02%2FAmazon-Ergo-%25E6%25B7%25B1%25E5%2585%25A5%25E6%25B7%25BA%25E5%2587%25BA%25E8%25A7%25A3%25E6%259E%2590%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-twitter" title="Share on X" aria-label="Share on X">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>X</span>
+      </a>
+    
+
+    <!-- 原生分享（行動裝置自動啟用） -->
+    <button type="button" class="share-btn share-btn-native" data-action="native-share" data-title="Amazon Ergo 上市深入淺出：1.1 兆參數開源權重模型、2,200 Token/s 原理與實測定位全解析" data-url="https://blog.6yuwei.com/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/" title="分享文章" aria-label="分享文章" style="display: none;">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span>分享文章...</span>
+    </button>
+  </div>
+</div>
+      
+      <div class="clearfix"></div>
+    </footer>
+    
+      
+
+<div class="related-posts" data-rel-source="/2026/12/02/Amazon-Ergo-%E6%B7%B1%E5%85%A5%E6%B7%BA%E5%87%BA%E8%A7%A3%E6%9E%90/">
+  <h3 class="related-posts-title">相關文章</h3>
+  <div class="related-posts-grid">
+    
+      <div class="related-post-card">
+        <a href="/2026/09/03/Gemini-3-8-Flash-%E7%AA%81%E8%A5%B2%E7%99%BB%E5%A0%B4%EF%BC%81%E7%B6%AD%E6%8C%81-3-7-%E6%A5%B5%E4%BD%8E%E8%B2%BB%E7%8E%87%E3%80%81%E9%95%B7%E6%99%82%E7%A8%8B%E4%BB%A3%E7%90%86%E8%BF%B4%E5%9C%88%E8%88%87-DeepSWE-%E9%97%9C%E9%8D%B5%E7%AA%81%E7%A0%B4/" class="related-post-link"
+           data-rel-title="Gemini 3.8 Flash 突襲登場！維持 3.7 極低費率、長時程代理迴圈與 DeepSWE 關鍵突破"
+           data-rel-path="/2026/09/03/Gemini-3-8-Flash-%E7%AA%81%E8%A5%B2%E7%99%BB%E5%A0%B4%EF%BC%81%E7%B6%AD%E6%8C%81-3-7-%E6%A5%B5%E4%BD%8E%E8%B2%BB%E7%8E%87%E3%80%81%E9%95%B7%E6%99%82%E7%A8%8B%E4%BB%A3%E7%90%86%E8%BF%B4%E5%9C%88%E8%88%87-DeepSWE-%E9%97%9C%E9%8D%B5%E7%AA%81%E7%A0%B4/"
+           data-rel-tag="AI"
+           data-rel-position="1">
+          <div class="related-post-cover">
+            
+              <img src="/2026/09/03/Gemini-3-8-Flash-%E7%AA%81%E8%A5%B2%E7%99%BB%E5%A0%B4%EF%BC%81%E7%B6%AD%E6%8C%81-3-7-%E6%A5%B5%E4%BD%8E%E8%B2%BB%E7%8E%87%E3%80%81%E9%95%B7%E6%99%82%E7%A8%8B%E4%BB%A3%E7%90%86%E8%BF%B4%E5%9C%88%E8%88%87-DeepSWE-%E9%97%9C%E9%8D%B5%E7%AA%81%E7%A0%B4/cover.jpg?v=1a81b644" alt="Gemini 3.8 Flash 突襲登場！維持 3.7 極低費率、長時程代理迴圈與 DeepSWE 關鍵突破" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Gemini 3.8 Flash 突襲登場！維持 3.7 極低費率、長時程代理迴圈與 DeepSWE 關鍵突破</h4>
+            
+              <time class="related-post-date">2026-09-03</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/2026/11/26/Command-Code-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/" class="related-post-link"
+           data-rel-title="Command Code 方案性價比分析：Go、GOAT、MOAT 怎麼搭最省錢？"
+           data-rel-path="/2026/11/26/Command-Code-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/"
+           data-rel-tag="AI"
+           data-rel-position="2">
+          <div class="related-post-cover">
+            
+              <img src="/2026/11/26/Command-Code-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/cover.jpg?v=6f9265cc" alt="Command Code 方案性價比分析：Go、GOAT、MOAT 怎麼搭最省錢？" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Command Code 方案性價比分析：Go、GOAT、MOAT 怎麼搭最省錢？</h4>
+            
+              <time class="related-post-date">2026-11-26</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/2026/08/17/%E9%81%B8%E6%A8%A1%E5%9E%8B%E5%88%A5%E5%86%8D%E6%86%91%E6%84%9F%E8%A6%BA%EF%BC%81Artificial-Analysis-%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97%EF%BC%9A%E5%BE%9E%E5%93%81%E8%B3%AA%E3%80%81%E9%80%9F%E5%BA%A6%E5%88%B0%E6%88%90%E6%9C%AC%EF%BC%8C%E6%83%85%E5%A2%83%E5%8C%96%E6%8C%91%E5%87%BA%E6%9C%80%E9%81%A9%E5%90%88%E4%BD%A0%E7%9A%84-AI/" class="related-post-link"
+           data-rel-title="Artificial Analysis 排行榜怎麼看？2026 最新 AI 模型排名、Intelligence Index 與成本指南"
+           data-rel-path="/2026/08/17/%E9%81%B8%E6%A8%A1%E5%9E%8B%E5%88%A5%E5%86%8D%E6%86%91%E6%84%9F%E8%A6%BA%EF%BC%81Artificial-Analysis-%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97%EF%BC%9A%E5%BE%9E%E5%93%81%E8%B3%AA%E3%80%81%E9%80%9F%E5%BA%A6%E5%88%B0%E6%88%90%E6%9C%AC%EF%BC%8C%E6%83%85%E5%A2%83%E5%8C%96%E6%8C%91%E5%87%BA%E6%9C%80%E9%81%A9%E5%90%88%E4%BD%A0%E7%9A%84-AI/"
+           data-rel-tag="AI"
+           data-rel-position="3">
+          <div class="related-post-cover">
+            
+              <img src="/2026/08/17/%E9%81%B8%E6%A8%A1%E5%9E%8B%E5%88%A5%E5%86%8D%E6%86%91%E6%84%9F%E8%A6%BA%EF%BC%81Artificial-Analysis-%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97%EF%BC%9A%E5%BE%9E%E5%93%81%E8%B3%AA%E3%80%81%E9%80%9F%E5%BA%A6%E5%88%B0%E6%88%90%E6%9C%AC%EF%BC%8C%E6%83%85%E5%A2%83%E5%8C%96%E6%8C%91%E5%87%BA%E6%9C%80%E9%81%A9%E5%90%88%E4%BD%A0%E7%9A%84-AI/cover.jpg?v=ebfd126a" alt="Artificial Analysis 排行榜怎麼看？2026 最新 AI 模型排名、Intelligence Index 與成本指南" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Artificial Analysis 排行榜怎麼看？2026 最新 AI 模型排名、Intelligence Index 與成本指南</h4>
+            
+              <time class="related-post-date">2026-08-17</time>
+            
+          </div>
+        </a>
+      </div>
+    
+  </div>
+</div>
+
+
+    
+  </div>
+</article>
+
+
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+
+  <div class="search">
+  <button type="button" class="search-trigger" aria-label="搜尋">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">搜尋</span>
+    <kbd class="search-trigger__kbd" data-kbd-shortcut>&#8984;K</kbd>
+  </button>
+</div>
+
+  
+    <aside class="widget site-ad site-ad--sidebar" aria-label="廣告"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="6279943553" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  
+
+  
+<div class="widget tag category-summary">
+  <h3 class="title">分類</h3>
+  <ul class="entry">
+  
+    <li><a href="/categories/AI/">AI</a><small>9</small></li>
+  
+    <li><a href="/categories/AI-%E5%B7%A5%E5%85%B7/">AI 工具</a><small>5</small></li>
+  
+    <li><a href="/categories/AI-%E7%A7%91%E6%8A%80/">AI 科技</a><small>42</small></li>
+  
+    <li><a href="/categories/%E4%BC%BA%E6%9C%8D%E5%99%A8%E8%88%87%E6%9E%B6%E7%AB%99/">伺服器與架站</a><small>2</small></li>
+  
+    <li><a href="/categories/%E5%89%8D%E7%AB%AF%E9%96%8B%E7%99%BC/">前端開發</a><small>11</small></li>
+  
+    <li><a href="/categories/AI/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/">效率工具</a><small>1</small></li>
+  
+    <li><a href="/categories/%E6%97%A5%E6%9C%AC%E6%97%85%E9%81%8A/">日本旅遊</a><small>1</small></li>
+  
+    <li><a href="/categories/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/">日語學習</a><small>8</small></li>
+  
+    <li><a href="/categories/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC/">獨立開發</a><small>4</small></li>
+  
+    <li><a href="/categories/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC%E8%80%85/">獨立開發者</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%8E%A9%E5%85%B7%E8%88%87%E6%A1%8C%E9%81%8A/">玩具與桌遊</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB/">生活</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB%E6%B6%88%E8%B2%BB/">生活消費</a><small>2</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB%E9%9A%A8%E7%AD%86/">生活隨筆</a><small>4</small></li>
+  
+    <li><a href="/categories/%E7%94%A2%E5%93%81%E9%81%8B%E7%87%9F/">產品運營</a><small>1</small></li>
+  
+    <li><a href="/categories/%E8%A7%80%E9%BB%9E%E8%88%87%E6%80%9D%E7%B6%AD/">觀點與思維</a><small>1</small></li>
+  
+    <li><a href="/categories/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/">資訊安全</a><small>3</small></li>
+  
+    <li><a href="/categories/%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B/">軟體工程</a><small>2</small></li>
+  
+    <li><a href="/categories/%E9%81%8A%E6%88%B2%E6%94%BB%E7%95%A5/">遊戲攻略</a><small>1</small></li>
+  
+    <li><a href="/categories/%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC/">遊戲開發</a><small>9</small></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/categories/">查看所有分類</a>
+</div>
+
+
+  
+
+  
+<div class="widget tag tag-summary">
+  <h3 class="title">常用標籤</h3>
+  <ul class="entry tag-summary__list">
+  
+    <li><a href="/tags/AI/"><span>AI</span><small>63</small></a></li>
+  
+    <li><a href="/tags/AI-Agent/"><span>AI Agent</span><small>19</small></a></li>
+  
+    <li><a href="/tags/Claude/"><span>Claude</span><small>19</small></a></li>
+  
+    <li><a href="/tags/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC%E8%80%85/"><span>獨立開發者</span><small>17</small></a></li>
+  
+    <li><a href="/tags/Codex/"><span>Codex</span><small>16</small></a></li>
+  
+    <li><a href="/tags/%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7/"><span>開發工具</span><small>14</small></a></li>
+  
+    <li><a href="/tags/OpenAI/"><span>OpenAI</span><small>14</small></a></li>
+  
+    <li><a href="/tags/%E5%89%8D%E7%AB%AF%E9%96%8B%E7%99%BC/"><span>前端開發</span><small>13</small></a></li>
+  
+    <li><a href="/tags/Claude-Code/"><span>Claude Code</span><small>12</small></a></li>
+  
+    <li><a href="/tags/JavaScript/"><span>JavaScript</span><small>10</small></a></li>
+  
+    <li><a href="/tags/ChatGPT/"><span>ChatGPT</span><small>9</small></a></li>
+  
+    <li><a href="/tags/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/"><span>日語學習</span><small>8</small></a></li>
+  
+    <li><a href="/tags/%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC/"><span>遊戲開發</span><small>8</small></a></li>
+  
+    <li><a href="/tags/%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B/"><span>軟體工程</span><small>7</small></a></li>
+  
+    <li><a href="/tags/Anthropic/"><span>Anthropic</span><small>7</small></a></li>
+  
+    <li><a href="/tags/LLM/"><span>LLM</span><small>7</small></a></li>
+  
+    <li><a href="/tags/Artificial-Analysis/"><span>Artificial Analysis</span><small>5</small></a></li>
+  
+    <li><a href="/tags/%E6%97%A5%E6%9C%AC/"><span>日本</span><small>3</small></a></li>
+  
+    <li><a href="/tags/%E5%8F%B0%E7%81%A3/"><span>台灣</span><small>3</small></a></li>
+  
+    <li><a href="/tags/AI-%E7%B9%AA%E5%9C%96/"><span>AI 繪圖</span><small>3</small></a></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/tags/">查看所有標籤</a>
+</div>
+
+
+  
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="alignleft">
+  
+  &copy; 2026 <a class="copyright" target="_blank" rel="noopener" href="https://6yuwei.com">6yuwei</a>
+  
+</div>
+
+<div class="alignright"><a class="rss-link" href="/rss.xml">RSS 訂閱</a></div>
+
+<div class="clearfix"></div>
+</footer>
+  <script>window.BLOG_I18N = {"copyCode":"複製","codeCopied":"已複製","toastCodeCopied":"已複製程式碼至剪貼簿","copyLinkLabel":"複製連結","linkCopied":"已複製文章連結","headingCopied":"已複製章節連結","tocTitle":"目次","searchLoading":"載入中...","searchEmpty":"輸入關鍵字開始搜尋...","searchNoResults":"找不到符合「%s」的相關文章","tableScrollLabel":"表格，可左右捲動","tableScrollHint":"左右滑動查看完整表格；鍵盤可使用方向鍵。"};</script>
+<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="search-modal__backdrop" data-action="close-search"></div>
+  <div class="search-modal__card">
+    <header class="search-modal__header">
+      <span class="search-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-modal__input"
+        placeholder="搜尋文章標題、標籤或關鍵字..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-autocomplete="list"
+        aria-controls="search-results"
+      >
+      <button type="button" class="search-modal__close" data-action="close-search" aria-label="Close">
+        <kbd class="search-modal__kbd-esc">ESC</kbd>
+      </button>
+    </header>
+    <div id="search-results" class="search-modal__body" role="listbox">
+      <div class="search-modal__empty-hint">輸入關鍵字開始搜尋...</div>
+    </div>
+    <footer class="search-modal__footer">
+      <div class="search-modal__shortcuts">
+        <span class="search-modal__shortcut"><kbd>↑</kbd><kbd>↓</kbd></span>
+        <span class="search-modal__shortcut"><kbd>↵</kbd></span>
+        <span class="search-modal__shortcut"><kbd>ESC</kbd></span>
+      </div>
+      <div class="search-modal__hint-text">按 ESC 關閉，↑↓ 選擇，Enter 開啟</div>
+    </footer>
+  </div>
+</div>
+<div id="blog-toast" class="blog-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/js/custom.js?v=260923-2"></script>
+
+
+<script defer src="/js/jquery-3.4.1.min.js"></script>
+<script defer src="/js/jquery.imagesloaded.min.js"></script>
+<script defer src="/js/gallery.js?v=260526-1"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+<script defer src="/fancybox/jquery.fancybox.pack.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  if (window.jQuery && jQuery.fn.fancybox) {
+    jQuery('.fancybox').fancybox();
+  }
+});
+</script>
+
+
+<script>
+(function(){
+  function initMermaid(){
+    var els = document.querySelectorAll('.mermaid');
+    if (!els || !els.length) return;
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+    script.crossOrigin = 'anonymous';
+    script.onload = function(){
+      if (!window.mermaid) return;
+
+      // 初始化 Mermaid
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: 'Noto Sans TC, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          fontSize: '15px',
+          primaryColor: '#f0f9ff',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#0284c7',
+          lineColor: '#334155',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#ffffff',
+          edgeLabelBackground: '#ffffff',
+          clusterBkg: '#f8fafc',
+          clusterBorder: '#94a3b8',
+          nodeBorder: '#0284c7',
+          mainBkg: '#f0f9ff'
+        },
+        flowchart: {
+          useMaxWidth: false,
+          htmlLabels: true,
+          curve: 'basis',
+          nodeSpacing: 25,
+          rankSpacing: 35
+        }
+      });
+
+      // 執行渲染
+      window.mermaid.run({
+        querySelector: '.mermaid'
+      }).then(function(){
+        // 渲染完成後掛載外層卡片與純按鈕縮放工具列
+        els.forEach(function(el){
+          var svg = el.querySelector('svg');
+          if (!svg) return;
+
+          var box = document.createElement('div');
+          box.className = 'mermaid-box';
+
+          var header = document.createElement('div');
+          header.className = 'mermaid-header';
+          header.innerHTML = `
+            <span class="mermaid-title">架構流程圖</span>
+            <div class="mermaid-tools">
+              <span class="zoom-level">100%</span>
+              <button class="mermaid-btn btn-zoom-in" title="放大">＋ 放大</button>
+              <button class="mermaid-btn btn-zoom-out" title="縮小">－ 縮小</button>
+              <button class="mermaid-btn btn-reset" title="重置">↺ 重置</button>
+            </div>
+          `;
+
+          var viewport = document.createElement('div');
+          viewport.className = 'mermaid-viewport';
+
+          el.parentNode.insertBefore(box, el);
+          viewport.appendChild(el);
+          box.appendChild(header);
+          box.appendChild(viewport);
+
+          var currentScale = 1.0;
+          var zoomLevelText = header.querySelector('.zoom-level');
+
+          function applyScale(newScale){
+            currentScale = Math.min(Math.max(newScale, 0.75), 2.5);
+            svg.style.transform = 'scale(' + currentScale + ')';
+            svg.style.transformOrigin = 'top center';
+            svg.style.transition = 'transform 0.15s ease';
+            zoomLevelText.textContent = Math.round(currentScale * 100) + '%';
+          }
+
+          header.querySelector('.btn-zoom-in').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale + 0.25);
+          });
+          header.querySelector('.btn-zoom-out').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale - 0.25);
+          });
+          header.querySelector('.btn-reset').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(1.0);
+          });
+        });
+      }).catch(function(err){
+        console.error('Mermaid render error:', err);
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMermaid);
+  } else {
+    initMermaid();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function initCharts(){
+    if (!document.querySelector('.blog-chart')) return;
+    var script = document.createElement('script');
+    script.src = '/js/blog-charts.js?v=261126-1';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCharts);
+  } else {
+    initCharts();
+  }
+})();
+</script>
+
+</body>
+</html>
