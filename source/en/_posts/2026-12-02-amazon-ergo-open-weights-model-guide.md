@@ -2,7 +2,7 @@
 title: "Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR & Coding Benchmarks"
 date: 2026-12-02 10:00:00
 updated: 2026-12-02 10:00:00
-description: "Amazon Ergo explained: 1.1T/55B open-weights MoE, 1M context, 2,200 tok/s Trainium3SR decode, DeepSWE coding benchmarks, $0.03 cache pricing, and license rules."
+description: "Amazon Ergo explained: 1.1T/55B MoE, 1M context, 2,200 tok/s Trainium3SR decode, DeepSWE coding benchmarks, $0.03 cache pricing, and license."
 permalink: 2026/12/02/amazon-ergo-open-weights-model-guide/
 translation_key: amazon-ergo-open-weights-model-guide
 translations:

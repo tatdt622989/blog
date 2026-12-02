@@ -92,15 +92,6 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/08/21/gcp-300-credit-opencode-gemini/</loc>
-
-    <lastmod>2026-11-24</lastmod>
-
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/08/17/artificial-analysis-definitive-guide-llm-selection/</loc>
 
     <lastmod>2026-11-24</lastmod>
@@ -110,7 +101,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/google-cloud-300-free-trial-guide/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/08/21/gcp-300-credit-opencode-gemini/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -120,6 +111,15 @@
 
   <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/claude-banked-reset-guide/</loc>
+
+    <lastmod>2026-11-24</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/google-cloud-300-free-trial-guide/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -344,7 +344,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/10/07/ai-app-planning-prd-mvp-guide/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/10/07/ai-game-planning-gdd-prototype-guide/</loc>
 
     <lastmod>2026-10-06</lastmod>
 
@@ -353,7 +353,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/10/07/ai-game-planning-gdd-prototype-guide/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/10/07/ai-app-planning-prd-mvp-guide/</loc>
 
     <lastmod>2026-10-06</lastmod>
 
