@@ -1,7 +1,7 @@
 ---
 title: "Custom Card Pack Generator: 5-Step Visual Guide to Making 3D AI Holo Cards"
 date: 2026-12-03 21:40:00
-updated: 2026-12-04 00:05:00
+updated: 2026-12-04 00:42:00
 description: "Visual 5-step guide to Custom Card Pack: copy an AI prompt, paste JSON from ChatGPT/Gemini/Claude, pick a style, tear 3D holo packs, and share."
 permalink: 2026/12/03/custom-card-pack-generator-guide/
 translation_key: custom-card-pack-generator-guide
@@ -78,10 +78,24 @@ Under **3. Share with Friends**, set an optional per-friend pull cap (never limi
 | Card Artwork | Emoji, 1–2 characters, or [Lucide](https://lucide.dev/icons) / [Tabler](https://tabler.io/icons) icons (no photo uploads) |
 | Cost & Source | Free, no login; open source on [GitHub](https://github.com/tatdt622989/tool.6yuwei.com) |
 
-You can also check out another free browser tool on the same site: **[BEYBLADE X Rules & Free Online Scorer Guide](/en/2026/10/30/beyblade-x-rules-scoring-3on3/)**.
-
 ## Try Making Your First Pack
 
 **[Open Custom Card Pack Free and Build Your 3D Holo Pack in 3 Minutes](https://tool.6yuwei.com/custom-card-pack/)**
+
+## About Tool 6yuwei and More Free Interactive Tools
+
+Custom Card Pack is part of **[Tool 6yuwei (tool.6yuwei.com)](https://tool.6yuwei.com/)**, my collection of 125 free browser-first utilities. Everything runs locally in your browser with no signup, supports install-to-home-screen PWA mode, and is fully open source on [GitHub](https://github.com/tatdt622989/tool.6yuwei.com).
+
+If you host group games, raffles, or friend hangouts, here are more free interactive tools on the same site worth trying:
+
+- **[YouTuber Gacha](https://tool.6yuwei.com/youtuber-gacha/)**: Built on the same 3D foil pack engine—tear packs to collect Taiwanese YouTube creators in 1-card or 10-pull mode.
+- **[Ichiban Kuji Simulator](https://tool.6yuwei.com/ichiban-kuji/)**: Customize A-Prize through Last-One boards with 10-pull support and live odds / buyout math.
+- **[Scratch Card Generator](https://tool.6yuwei.com/scratch-card/)**: Hide surprises, birthday messages, or raffle prizes under a digital scratch card shared via a zero-upload URL.
+- **[Secret Santa / Gift Exchange Picker](https://tool.6yuwei.com/gift-exchange/)**: Guarantees nobody draws themselves, with individual scratch-off links or live group reveals.
+- **[Online Birthday Candles](https://tool.6yuwei.com/birthday-candles/)**: Send a virtual cake link where friends blow into their microphone to extinguish the candles and reveal your message.
+- **[Prize Draw](https://tool.6yuwei.com/prize-draw/)** and **[Spin Wheel](https://tool.6yuwei.com/spin-wheel/)**: Instant projector-friendly raffle draws and random pickers for events or lunch decisions.
+- **[BEYBLADE X Scorer](https://tool.6yuwei.com/beyblade-x-scorer/)**: Full-screen match scoreboard with 3on3 rotation and win-rate stats (full guide: **[BEYBLADE X Rules & Free Online Scorer Guide](/en/2026/10/30/beyblade-x-rules-scoring-3on3/)**).
+
+You can also browse our companion guides for **[Taiwan 2027 Holiday Calendar & Leave Guide](/en/2026/10/30/taiwan-2027-holidays-leave-guide/)**, **[Japan 2026 Tax-Free Refund Guide](/en/2026/11/05/japan-tax-free-refund-method-guide-2026/)**, or explore all **[Party & Raffle Tools](https://tool.6yuwei.com/category/party/)**.
 
 *Features and screenshots verified on December 4, 2026.*
