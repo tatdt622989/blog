@@ -1,0 +1,840 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <title>自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽 | 6yuwei</title>
+  
+  <meta name="author" content="6yuwei">
+  <meta name="description" content="免费开源在线工具“自定义卡包”快速上手教程：复制提示词给 ChatGPT、Gemini 或 Claude 生成卡片 JSON，贴回即可撕 3D 卡包、翻闪卡、设每人限抽次数并用链接或加密短链分享，免注册免写代码。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/">
+  
+  <link rel="alternate" hreflang="zh-TW" href="https://blog.6yuwei.com/2026/12/03/%E8%87%AA%E8%A8%82%E6%8A%BD%E5%8D%A1%E5%8D%A1%E5%8C%85%E7%94%A2%E7%94%9F%E5%99%A8%E5%AE%8C%E6%95%B4%E4%BB%8B%E7%B4%B9/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/">
+  
+  <link rel="alternate" hreflang="en" href="https://blog.6yuwei.com/en/2026/12/03/custom-card-pack-generator-guide/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://blog.6yuwei.com/2026/12/03/%E8%87%AA%E8%A8%82%E6%8A%BD%E5%8D%A1%E5%8D%A1%E5%8C%85%E7%94%A2%E7%94%9F%E5%99%A8%E5%AE%8C%E6%95%B4%E4%BB%8B%E7%B4%B9/">
+  
+
+  <meta property="og:title" content="自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽"/>
+  <meta property="og:description" content="免费开源在线工具“自定义卡包”快速上手教程：复制提示词给 ChatGPT、Gemini 或 Claude 生成卡片 JSON，贴回即可撕 3D 卡包、翻闪卡、设每人限抽次数并用链接或加密短链分享，免注册免写代码。"/>
+  <meta property="og:site_name" content="6yuwei"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/"/>
+  <meta property="og:locale" content="zh_CN"/>
+  
+  <meta property="og:locale:alternate" content="zh_TW"/>
+  
+  <meta property="og:locale:alternate" content="en_US"/>
+  
+  <meta property="og:image" content="https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/cover.jpg?v=dc74dd2b" />
+  <meta property="og:image:alt" content="自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽" />
+  
+  <meta property="article:published_time" content="2026-12-03T13:40:00.000Z" />
+  <meta property="article:modified_time" content="2026-12-03T13:55:00.000Z" />
+  <meta property="article:section" content="独立开发" />
+  
+  <meta property="article:tag" content="AI" />
+  
+  <meta property="article:tag" content="开发工具" />
+  
+  <meta property="article:tag" content="独立开发者" />
+  
+  <meta property="article:tag" content="前端开发" />
+  
+  <meta property="article:tag" content="免费资源" />
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽">
+  <meta name="twitter:description" content="免费开源在线工具“自定义卡包”快速上手教程：复制提示词给 ChatGPT、Gemini 或 Claude 生成卡片 JSON，贴回即可撕 3D 卡包、翻闪卡、设每人限抽次数并用链接或加密短链分享，免注册免写代码。">
+  <meta name="twitter:image" content="https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/cover.jpg?v=dc74dd2b">
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":"https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/","url":"https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/","headline":"自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽","description":"免费开源在线工具“自定义卡包”快速上手教程：复制提示词给 ChatGPT、Gemini 或 Claude 生成卡片 JSON，贴回即可撕 3D 卡包、翻闪卡、设每人限抽次数并用链接或加密短链分享，免注册免写代码。","datePublished":"2026-12-03T13:40:00.000Z","dateModified":"2026-12-03T13:55:00.000Z","inLanguage":"zh-CN","articleSection":"独立开发","keywords":"AI, 开发工具, 独立开发者, 前端开发, 免费资源","author":[{"@type":"Person","name":"6yuwei","url":"https://blog.6yuwei.com/zh-cn/"}],"publisher":{"@type":"Organization","name":"6yuwei","url":"https://blog.6yuwei.com/zh-cn/","logo":{"@type":"ImageObject","url":"https://blog.6yuwei.com/img/logo.png","width":596,"height":230}},"image":["https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/cover.jpg"]}</script>
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://blog.6yuwei.com/zh-cn/"},{"@type":"ListItem","position":2,"name":"独立开发","item":"https://blog.6yuwei.com/zh-cn/categories/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91/"},{"@type":"ListItem","position":3,"name":"自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽","item":"https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/"}]}</script>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  </noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  </noscript>
+
+  <script>
+  (function(){
+    var callbacks = [];
+    var loaded = false;
+    window.loadBlogThirdParty = function(callback){
+      if (loaded) {
+        callback();
+      } else {
+        callbacks.push(callback);
+      }
+    };
+    function flush(){
+      if (loaded) return;
+      loaded = true;
+      callbacks.splice(0).forEach(function(callback){ callback(); });
+    }
+    function schedule(timeout){
+      if (loaded) return;
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(flush, { timeout: timeout });
+      } else {
+        setTimeout(flush, Math.min(timeout, 1000));
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ schedule(1200); }, { once: true });
+    } else {
+      schedule(1200);
+    }
+    window.addEventListener('load', function(){ schedule(300); }, { once: true });
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(eventName){
+      window.addEventListener(eventName, flush, { once: true, passive: true });
+    });
+  }());
+  </script>
+
+  <script>
+  // Real ads only on the production host, so hexo server and other local previews never inflate AdSense.
+  if (location.hostname === 'blog.6yuwei.com') loadBlogThirdParty(function(){
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3389697259947664';
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+  });
+  </script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://blog.6yuwei.com/favicon-32x32.png?v=20260817">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://blog.6yuwei.com/favicon-192x192.png?v=20260817">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://blog.6yuwei.com/apple-touch-icon.png?v=20260817">
+  <link rel="shortcut icon" href="https://blog.6yuwei.com/favicon.png?v=20260817">
+  
+    <link rel="alternate" href="/zh-cn/rss.xml" title="6yuwei" type="application/rss+xml">
+  
+  <link rel="stylesheet" href="/zh-cn/css/style.css?v=bf31fc8e0c">
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+<!-- Google tag (gtag.js) - GA4 -->
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-HW6MDZLN6Z');
+	loadBlogThirdParty(function(){
+		var script = document.createElement('script');
+		script.async = true;
+		script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HW6MDZLN6Z';
+		document.head.appendChild(script);
+	});
+</script>
+
+
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft">
+  <div class="logo">
+    <a href="/zh-cn/">
+      <img src="/zh-cn/img/logo.svg" alt="6yuwei" width="298" height="115">
+    </a>
+  </div>
+</div>
+<div class="header-search">
+  <button type="button" class="search-trigger header-search__trigger" aria-label="搜索">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">搜索</span>
+  </button>
+</div>
+
+<div class="language-switcher">
+  <details class="language-switcher__menu">
+    <summary aria-label="切换语言">
+      <span class="language-switcher__globe" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21M12 3C9.6 5.5 8.4 8.5 8.4 12S9.6 18.5 12 21"></path>
+        </svg>
+      </span>
+      <span class="language-switcher__current">简体中文</span>
+      <span class="language-switcher__chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="language-switcher__panel">
+      <a
+        href="/2026/12/03/自訂抽卡卡包產生器完整介紹/"
+        lang="zh-TW"
+        hreflang="zh-TW"
+        class="language-switcher__option "
+        
+      >
+        <span>繁体中文</span>
+        <span class="language-switcher__code" aria-hidden="true">TC</span>
+      </a>
+      <a
+        href="/zh-cn/2026/12/03/custom-card-pack-generator-guide/"
+        lang="zh-CN"
+        hreflang="zh-CN"
+        class="language-switcher__option is-active"
+        aria-current="page"
+      >
+        <span>简体中文</span>
+        <span class="language-switcher__code" aria-hidden="true">SC</span>
+      </a>
+      <a
+        href="/en/2026/12/03/custom-card-pack-generator-guide/"
+        lang="en"
+        hreflang="en"
+        class="language-switcher__option "
+        
+      >
+        <span>English</span>
+        <span class="language-switcher__code" aria-hidden="true">EN</span>
+      </a>
+    </div>
+  </details>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/zh-cn/">首页</a></li>
+    
+      <li><a href="/zh-cn/archives">归档</a></li>
+    
+      <li><a href="/zh-cn/ai-dev-map/">开发地图</a></li>
+    
+    <li><a href="https://iraiya.com" target="_blank" rel="noopener">产品</a></li>
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div class="mobile-search inner">
+    <button type="button" class="search-trigger mobile-search__trigger" aria-label="搜索">
+      <span class="search-trigger__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <span class="search-trigger__label">搜索</span>
+    </button>
+  </div>
+  <div id="content" class="inner">
+    
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="post-custom-card-pack-generator-guide" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon" style="display: none"></div>
+        <time class="dt-published" datetime="2026-12-03T13:40:00.000Z"><a href="/zh-cn/2026/12/03/custom-card-pack-generator-guide/">2026-12-03</a></time>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽</h1>
+  
+
+    </header>
+    
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p class="post-cover-frame"><img src="/zh-cn/2026/12/03/custom-card-pack-generator-guide/cover-card-720.jpg?v=16f8262c" alt="深蓝靛色背景的扁平矢量插画，描绘一包顶部撕开的暖橙金属质感卡包，三张散发星芒与镭射反光的紫色、金色与薄荷绿集换式闪卡从中跃出" width="1280" height="720" decoding="async" class="auto-layout-image post-cover-image" srcset="/zh-cn/2026/12/03/custom-card-pack-generator-guide/cover-card-480.jpg?v=22a8a9cd 480w, /zh-cn/2026/12/03/custom-card-pack-generator-guide/cover-card-720.jpg?v=16f8262c 720w, /zh-cn/2026/12/03/custom-card-pack-generator-guide/cover-card-960.jpg?v=2d82b012 960w, /zh-cn/2026/12/03/custom-card-pack-generator-guide/cover.jpg?v=dc74dd2b 1280w" sizes="(max-width: 820px) calc(100vw - 40px), 711px"></p>
+<p><strong><a target="_blank" rel="noopener" href="https://tool.6yuwei.com/custom-card-pack/">自定义卡包（自訂卡包）</a></strong> 是我在 <strong><a target="_blank" rel="noopener" href="https://tool.6yuwei.com/">随手在线工具</a></strong> 上做的免费抽卡生成器：免注册、免 API Key、不用写代码，把页面内置的提示词发给 ChatGPT、Gemini 或 Claude，贴回 JSON 就能做出一套最多 150 张卡的 3D 闪卡包，复制链接丢进群聊就能让朋友直接开抽。</p>
+<p>下面直接看怎么在三分钟内做出你的第一套卡包，以及手改 JSON、换图标和加密短链的用法。</p>
+<span id="more"></span>
+
+<h2 id="5-步做好一套自己的-3D-卡包"><a href="#5-步做好一套自己的-3D-卡包" class="headerlink" title="5 步做好一套自己的 3D 卡包"></a>5 步做好一套自己的 3D 卡包</h2><p>打开 **<a target="_blank" rel="noopener" href="https://tool.6yuwei.com/custom-card-pack/">自定义卡包</a>**，往下滑到 <strong>做一套自己的卡包</strong>，按这 5 步就能完成：</p>
+<ol>
+<li><strong>填主题、选张数、复制提示词</strong>：在 <strong>1. 用 AI 产生卡片</strong> 输入任意主题（例如：公司同事、我家的猫、年会抽奖、午餐吃什么），选好张数（10–150 张），点击 <strong>复制提示词</strong>。想让卡面混用矢量图标，保持勾选下方的 <strong>Lucide、Tabler</strong> 即可。</li>
+<li><strong>发给 AI 生成 JSON</strong>：打开你常用的 <strong>ChatGPT、Gemini 或 Claude</strong>，直接粘贴发送，把返回的整段 JSON 复制下来。</li>
+<li><strong>贴回网页点套用</strong>：粘贴到 <strong>2. 贴上 JSON</strong> 的文本框里，点击 <strong>套用</strong>。AI 前后多余的说明文字、尾逗号、Markdown 转义字符都会自动清洗；字数超长或稀有度拼错也会自动修补并在下方列出明细。</li>
+<li><strong>切换样式（可选）</strong>：在 <strong>卡包与卡面样式</strong> 可实时切换 <strong>经典、星空、漫画、简约、糖果</strong> 5 种外观，外袋和卡面底纹同步更新。不想从零想题目，也可以直接点上方 <strong>台湾夜市小吃、今日运势签、午餐吃什么、派对惩罚游戏、尾牙抽奖、约会任务卡、十二生肖</strong> 7 套内置模板改字。</li>
+<li><strong>设置限抽次数并复制链接</strong>：在 <strong>3. 分享给朋友</strong> 选好每人最多抽几张（<strong>不限、1、3、5、10、30 张</strong>），点击 <strong>复制网址</strong> 发给朋友；卡片较多时点击 <strong>改用短网址</strong>。</li>
+</ol>
+<p><img src="/zh-cn/2026/12/03/custom-card-pack-generator-guide/maker-panel.jpg?v=f4dc7ed2" alt="自定义卡包制作区界面，包含 7 套内置模板、5 种卡包与卡面样式预览、用 AI 产生卡片与贴上 JSON 区域"></p>
+<p><em>制作区从上到下依次为：7 套模板、5 种实时预览样式、AI 提示词生成器与 JSON 粘贴框。</em></p>
+<h2 id="拆卡包、10-连抽与结果分享怎么用"><a href="#拆卡包、10-连抽与结果分享怎么用" class="headerlink" title="拆卡包、10 连抽与结果分享怎么用"></a>拆卡包、10 连抽与结果分享怎么用</h2><p>套用完成后回到页面上方，立刻就能试抽：</p>
+<ul>
+<li><strong>撕开卡包</strong>：往上滑，或沿卡包顶部虚线左右滑动撕开，也可以直接点 <strong>拆卡包</strong>。</li>
+<li><strong>单抽／10 连抽</strong>：切换 <strong>1 张</strong> 或 <strong>10 连抽</strong>；翻开后点击任意卡片放大，在卡面上滑动会随角度呈现闪卡镭射反光。</li>
+<li><strong>一键晒出货</strong>：抽完点击 <strong>分享抽到的卡</strong> 或 <strong>分享 10 连抽结果</strong>，会在本地生成 <strong>1080×1350</strong> 分享图，同时可复制附带 <code>&amp;r=...</code> 的结果链接——朋友点开会先看到你抽中了哪几张，再轮到他拆自己的卡包。</li>
+<li><strong>分享页零广告与限抽规则</strong>：通过分享链接（<code>#p=</code> 或 <code>#s=</code>）打开时页面<strong>自动屏蔽广告</strong>；每人限抽次数只限制点链接进来的朋友，创作者自己测试不受约束。</li>
+</ul>
+<p><img src="/zh-cn/2026/12/03/custom-card-pack-generator-guide/pack-stage.jpg?v=6669879c" alt="随手在线工具自定义卡包 3D 拆包画面，展示台湾夜市小吃 10 张卡包沿着顶部撕裂线打开的瞬间"></p>
+<p><em>沿顶部虚线滑动或点击拆卡包即可撕开 3D 卡包。</em></p>
+<p><img src="/zh-cn/2026/12/03/custom-card-pack-generator-guide/ten-pull-cards.jpg?v=4f422156" alt="自定义卡包 10 连抽翻开结果画面，同时呈现日常、经典与金色传说卡大肠包小肠及分享 10 连抽结果按钮"></p>
+<p><em>10 连抽翻开效果：越稀有的卡片边框和光效越华丽，底部可直接导出结果分享图。</em></p>
+<p><img src="/zh-cn/2026/12/03/custom-card-pack-generator-guide/share-collection.jpg?v=f0b70e9e" alt="自定义卡包分享给朋友与卡片一览图鉴界面，显示压缩卡包网址、改用短网址按钮、每人最多抽设置与已收集卡片进度"></p>
+<p><em>分享区与卡片一览图鉴：每套卡包的收集进度和已抽次数都按卡包分别保存在浏览器本地。</em></p>
+<aside class="article-ad article-ad--article" aria-label="广告"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">广告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="手动微调-JSON：字段格式、掉率与开源图标"><a href="#手动微调-JSON：字段格式、掉率与开源图标" class="headerlink" title="手动微调 JSON：字段格式、掉率与开源图标"></a>手动微调 JSON：字段格式、掉率与开源图标</h2><p>想自己调掉率、加卡片或换图标，直接改 <strong>2. 贴上 JSON</strong> 再点 <strong>套用</strong> 即可（也可点 <strong>下载 JSON</strong> 备份）。</p>
+<h3 id="精简示例"><a href="#精简示例" class="headerlink" title="精简示例"></a>精简示例</h3><figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;title&quot;</span><span class="punctuation">:</span> <span class="string">&quot;办公室猫奴图鉴&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;subtitle&quot;</span><span class="punctuation">:</span> <span class="string">&quot;看看今天谁值班&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;color&quot;</span><span class="punctuation">:</span> <span class="string">&quot;#ff7a3d&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;rarities&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span> <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;SSR&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;weight&quot;</span><span class="punctuation">:</span> <span class="number">5</span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="punctuation">&#123;</span> <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;SR&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;weight&quot;</span><span class="punctuation">:</span> <span class="number">20</span> <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="punctuation">&#123;</span> <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;R&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;weight&quot;</span><span class="punctuation">:</span> <span class="number">75</span> <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;cards&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;键盘睡神橘猫&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;rarity&quot;</span><span class="punctuation">:</span> <span class="string">&quot;SSR&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;emoji&quot;</span><span class="punctuation">:</span> <span class="string">&quot;橘&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;icon&quot;</span><span class="punctuation">:</span> <span class="string">&quot;cat&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;iconColor&quot;</span><span class="punctuation">:</span> <span class="string">&quot;#ffd54a&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;text&quot;</span><span class="punctuation">:</span> <span class="string">&quot;下午三点准时踩上回车键，帮你发出写一半的消息。&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;纸箱鉴定师&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;rarity&quot;</span><span class="punctuation">:</span> <span class="string">&quot;SR&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;emoji&quot;</span><span class="punctuation">:</span> <span class="string">&quot;箱&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;icon&quot;</span><span class="punctuation">:</span> <span class="string">&quot;package&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;iconColor&quot;</span><span class="punctuation">:</span> <span class="string">&quot;#7df3ff&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;text&quot;</span><span class="punctuation">:</span> <span class="string">&quot;新买的猫窝看都不看，快递纸箱五秒入住。&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="punctuation">&#123;</span></span><br><span class="line">      <span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;半夜跑酷选手&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;rarity&quot;</span><span class="punctuation">:</span> <span class="string">&quot;R&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;emoji&quot;</span><span class="punctuation">:</span> <span class="string">&quot;跑&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;icon&quot;</span><span class="punctuation">:</span> <span class="string">&quot;tabler:bolt&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;iconColor&quot;</span><span class="punctuation">:</span> <span class="string">&quot;#ff8fb1&quot;</span><span class="punctuation">,</span></span><br><span class="line">      <span class="attr">&quot;text&quot;</span><span class="punctuation">:</span> <span class="string">&quot;凌晨三点准时百米冲刺，全家闹钟都可以省了。&quot;</span></span><br><span class="line">    <span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="规格与图标速查"><a href="#规格与图标速查" class="headerlink" title="规格与图标速查"></a>规格与图标速查</h3><div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右滚动" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>规格</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>卡片数与稀有度</td>
+<td>3–150 张卡、最多 5 种稀有度</td>
+<td><code>rarities</code> 从最稀有排到最常见，自动匹配闪卡档位与音效</td>
+</tr>
+<tr>
+<td>掉率算法</td>
+<td>先按 <code>weight</code> 抽稀有度，再在该档等概率抽卡</td>
+<td>填相对比例即可，不要求总和必须等于 100</td>
+</tr>
+<tr>
+<td>字数上限</td>
+<td>标题 24、副标 30、卡名 20、描述 60 字</td>
+<td>超长内容自动截断并提示</td>
+</tr>
+<tr>
+<td>卡面图案</td>
+<td>Emoji、1–2 个汉字，或 <a target="_blank" rel="noopener" href="https://lucide.dev/icons">Lucide</a> &#x2F; <a target="_blank" rel="noopener" href="https://tabler.io/icons">Tabler</a> 图标</td>
+<td>点开页面 <strong>找卡面图示</strong> 用英文搜索点击复制；Tabler 加 <code>tabler:</code> 前缀，<code>iconColor</code> 填色值如 <code>#ffd54a</code></td>
+</tr>
+</tbody></table></div>
+<h2 id="普通链接-vs-短链接：数据会传到服务器吗？"><a href="#普通链接-vs-短链接：数据会传到服务器吗？" class="headerlink" title="普通链接 vs. 短链接：数据会传到服务器吗？"></a>普通链接 vs. 短链接：数据会传到服务器吗？</h2><p>普通分享完全不经过后端；只有卡包太大（超过 <strong>6000 字符</strong>，容易在聊天窗口被截断）或想让链接更短时，才需要点 <strong>改用短网址</strong>。整站源码开源在 **<a target="_blank" rel="noopener" href="https://github.com/tatdt622989/tool.6yuwei.com">GitHub（tatdt622989&#x2F;tool.6yuwei.com）</a>**。</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右滚动" tabindex="0" style="--table-min-width:560px"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>链接结构</th>
+<th>原理与隐私</th>
+<th>有效期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通链接</td>
+<td><code>#p=&lt;压缩码&gt;</code></td>
+<td>内置约 2900 常用字码表 + 浏览器原生 <code>deflate-raw</code> 压进 <code>#</code> 后面，<strong>完全不上传服务器</strong></td>
+<td>链接完整即永久有效</td>
+</tr>
+<tr>
+<td>加密短链</td>
+<td><code>#s=&lt;id&gt;.&lt;key&gt;</code></td>
+<td>先在浏览器用 <strong>AES-GCM</strong> 加密再存密文到服务器；<strong>解密密钥只留在 <code>#</code> 后面</strong>（不会发给服务器），服务端无法读取明文</td>
+<td>连续半年无人打开自动删除</td>
+</tr>
+</tbody></table></div>
+<aside class="article-ad article-ad--article" aria-label="广告"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">广告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="收费或需要登录吗？支持其他语言吗？"><a href="#收费或需要登录吗？支持其他语言吗？" class="headerlink" title="收费或需要登录吗？支持其他语言吗？"></a>收费或需要登录吗？支持其他语言吗？</h3><p>完全免费、免登录，AI 部分用你自己的 ChatGPT、Gemini 或 Claude 账号即可；页面另提供 <a target="_blank" rel="noopener" href="https://tool.6yuwei.com/ja/custom-card-pack/">日文版界面</a>。</p>
+<h3 id="可以上传自己的照片当卡面吗？"><a href="#可以上传自己的照片当卡面吗？" class="headerlink" title="可以上传自己的照片当卡面吗？"></a>可以上传自己的照片当卡面吗？</h3><p>目前不支持，目的是让普通卡包可以直接装进链接分享，无需托管图床。卡面可用 Emoji、1–2 个汉字或 Lucide &#x2F; Tabler 矢量图标搭配自定义配色。</p>
+<h3 id="粘贴-AI-返回的-JSON-报错怎么办？"><a href="#粘贴-AI-返回的-JSON-报错怎么办？" class="headerlink" title="粘贴 AI 返回的 JSON 报错怎么办？"></a>粘贴 AI 返回的 JSON 报错怎么办？</h3><p>先确认从第一个 <code>&#123;</code> 到最后一个 <code>&#125;</code> 是否完整复制，并查看框下方的具体提示；若仍报错，让 AI“只输出合法 JSON，不要附带说明文字”再贴一次。</p>
+<h3 id="朋友抽到的记录会同步到我的设备吗？"><a href="#朋友抽到的记录会同步到我的设备吗？" class="headerlink" title="朋友抽到的记录会同步到我的设备吗？"></a>朋友抽到的记录会同步到我的设备吗？</h3><p>不会。每个人的收集图鉴与限抽余量都只保存在各自浏览器本地；自己的卡包源码建议点 <strong>下载 JSON</strong> 备份。如果你也喜欢这类纯前端免费小工具，还可以看看同站另一篇 **<a href="/zh-cn/2026/10/30/beyblade-x-rules-scoring-3on3/">战斗陀螺 X 在线计分器与规则攻略</a>**。</p>
+<h2 id="马上试做一套"><a href="#马上试做一套" class="headerlink" title="马上试做一套"></a>马上试做一套</h2><p><strong><a target="_blank" rel="noopener" href="https://tool.6yuwei.com/custom-card-pack/">打开免费自定义卡包生成器：用 AI 做出你的 3D 闪卡并分享给朋友</a></strong></p>
+<p><em>本文工具功能、规格与截图核对于 2026 年 12 月 3 日。</em></p>
+
+      
+    </div>
+    
+      <aside class="article-ad article-ad--bottom" aria-label="广告"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="3935576155" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">广告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+    
+    <footer>
+      
+        
+  
+  <div class="categories">
+    <a href="/zh-cn/categories/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91/">独立开发</a>
+  </div>
+
+        
+  
+  <div class="tags">
+    <a href="/zh-cn/tags/AI/">AI</a>, <a href="/zh-cn/tags/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/">开发工具</a>, <a href="/zh-cn/tags/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E8%80%85/">独立开发者</a>, <a href="/zh-cn/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/">前端开发</a>, <a href="/zh-cn/tags/%E5%85%8D%E8%B4%B9%E8%B5%84%E6%BA%90/">免费资源</a>
+  </div>
+
+        
+<div class="article-share">
+  <div class="article-share-title">分享文章</div>
+  <div class="article-share-buttons">
+    <!-- 通用：複製連結 -->
+    <button type="button" class="share-btn share-btn-copy" data-action="copy-link" title="复制链接" aria-label="复制链接">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      <span>复制链接</span>
+    </button>
+
+    
+      <!-- 簡體中文（大陸生態）：微信、微博、知乎、X -->
+      <button type="button" class="share-btn share-btn-wechat" data-action="wechat-share" data-title="自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽" data-url="https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/" title="微信分享" aria-label="微信分享">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.858-2.554.432-5.468 3.203-6.42 1.433-.493 2.977-.428 4.354.12-.663-4.757-4.764-8.332-9.362-8.332zm-2.4 4.544a1.272 1.272 0 1 1 0 2.542 1.272 1.272 0 0 1 0-2.542zm5.093 0a1.272 1.272 0 1 1 0 2.542 1.272 1.272 0 0 1 0-2.542zm4.364 4.095c-3.79 0-6.862 2.576-6.862 5.755 0 1.748.922 3.322 2.372 4.387.124.092.193.24.168.394l-.308 1.17c-.015.055-.038.112-.038.168 0 .13.103.233.23.233.048 0 .092-.016.132-.043l1.503-.88c.162-.095.357-.123.566-.077a8.03 8.03 0 0 0 2.237.318c3.79 0 6.863-2.576 6.863-5.755 0-3.179-3.073-5.755-6.863-5.755zm-2.144 3.597a1.004 1.004 0 1 1 0 2.007 1.004 1.004 0 0 1 0-2.007zm4.289 0a1.004 1.004 0 1 1 0 2.007 1.004 1.004 0 0 1 0-2.007z"/>
+        </svg>
+        <span>微信</span>
+      </button>
+      <a href="https://service.weibo.com/share/share.php?url=https%3A%2F%2Fblog.6yuwei.com%2Fzh-cn%2F2026%2F12%2F03%2Fcustom-card-pack-generator-guide%2F&title=%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8A%BD%E5%8D%A1%E5%8D%A1%E5%8C%85%E7%94%9F%E6%88%90%E5%99%A8%E6%95%99%E7%A8%8B%EF%BC%9A%E7%94%A8%20AI%205%20%E6%AD%A5%E5%81%9A%E4%B8%80%E5%A5%97%203D%20%E9%97%AA%E5%8D%A1%EF%BC%8C%E5%8F%91%E9%93%BE%E6%8E%A5%E5%B0%B1%E8%83%BD%E8%AE%A9%E6%9C%8B%E5%8F%8B%E6%8A%BD" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-weibo" title="分享到微博" aria-label="分享到微博">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M10.093 21.011c-4.57 0-8.293-2.616-8.293-5.839 0-3.22 3.723-5.836 8.293-5.836s8.295 2.616 8.295 5.836c0 3.223-3.725 5.839-8.295 5.839zm0-10.428c-3.882 0-7.042 2.062-7.042 4.589 0 2.529 3.16 4.59 7.042 4.59s7.043-2.061 7.043-4.59c0-2.527-3.161-4.589-7.043-4.589zm11.391-4.707c-.426-.14-.707-.035-.625.39.227 1.157-.14 2.146-1.077 2.872-.942.727-2.193.818-3.414.283-.418-.182-.693-.058-.616.368.077.426.377.625.795.808 1.706.744 3.518.59 4.887-.465 1.365-1.055 1.89-2.538 1.55-4.256zm-1.893 1.036c-.23-.075-.382-.019-.338.21.123.626-.076 1.161-.583 1.554-.51.394-1.187.443-1.848.153-.226-.098-.375-.031-.334.2.042.23.204.337.43.436.924.403 1.905.32 2.646-.252.739-.571 1.023-1.374.839-2.301z"/>
+        </svg>
+        <span>微博</span>
+      </a>
+      <a href="https://www.zhihu.com/share?url=https%3A%2F%2Fblog.6yuwei.com%2Fzh-cn%2F2026%2F12%2F03%2Fcustom-card-pack-generator-guide%2F&title=%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8A%BD%E5%8D%A1%E5%8D%A1%E5%8C%85%E7%94%9F%E6%88%90%E5%99%A8%E6%95%99%E7%A8%8B%EF%BC%9A%E7%94%A8%20AI%205%20%E6%AD%A5%E5%81%9A%E4%B8%80%E5%A5%97%203D%20%E9%97%AA%E5%8D%A1%EF%BC%8C%E5%8F%91%E9%93%BE%E6%8E%A5%E5%B0%B1%E8%83%BD%E8%AE%A9%E6%9C%8B%E5%8F%8B%E6%8A%BD" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-zhihu" title="分享到知乎" aria-label="分享到知乎">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M5.72 4.098c.174 0 .348.01.52.03.62.072.932.414.932 1.025v3.424h2.247c.58 0 .87.27.87.81v.83c0 .54-.29.81-.87.81H7.172v3.837c0 1.25-.49 2.227-1.47 2.93-1.11.79-2.61 1.185-4.5 1.185-.36 0-.6-.23-.72-.69-.12-.46.03-.78.45-.96 1.44-.61 2.4-1.28 2.88-2.01.48-.73.72-1.63.72-2.702V10.22H2.392c-.58 0-.87-.27-.87-.81v-.83c0-.54.29-.81.87-.81h2.14V5.153c0-.61.31-.954.93-1.025.08-.01.17-.02.26-.03zm9.14 0c.58 0 .87.29.87.87v10.42c0 .58-.29.87-.87.87h-1.38c-.58 0-.87-.29-.87-.87V4.968c0-.58.29-.87.87-.87zm3.89 0c.58 0 .87.29.87.87v14.16c0 .58-.29.87-.87.87h-1.38c-.58 0-.87-.29-.87-.87V4.968c0-.58.29-.87.87-.87z"/>
+        </svg>
+        <span>知乎</span>
+      </a>
+      <a href="https://twitter.com/intent/tweet?text=%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8A%BD%E5%8D%A1%E5%8D%A1%E5%8C%85%E7%94%9F%E6%88%90%E5%99%A8%E6%95%99%E7%A8%8B%EF%BC%9A%E7%94%A8%20AI%205%20%E6%AD%A5%E5%81%9A%E4%B8%80%E5%A5%97%203D%20%E9%97%AA%E5%8D%A1%EF%BC%8C%E5%8F%91%E9%93%BE%E6%8E%A5%E5%B0%B1%E8%83%BD%E8%AE%A9%E6%9C%8B%E5%8F%8B%E6%8A%BD&url=https%3A%2F%2Fblog.6yuwei.com%2Fzh-cn%2F2026%2F12%2F03%2Fcustom-card-pack-generator-guide%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-twitter" title="Share on X" aria-label="Share on X">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>X</span>
+      </a>
+    
+
+    <!-- 原生分享（行動裝置自動啟用） -->
+    <button type="button" class="share-btn share-btn-native" data-action="native-share" data-title="自定义抽卡卡包生成器教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽" data-url="https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/" title="分享文章" aria-label="分享文章" style="display: none;">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span>分享文章...</span>
+    </button>
+  </div>
+</div>
+      
+      <div class="clearfix"></div>
+    </footer>
+    
+      
+
+<div class="related-posts" data-rel-source="/zh-cn/2026/12/03/custom-card-pack-generator-guide/">
+  <h3 class="related-posts-title">相关文章</h3>
+  <div class="related-posts-grid">
+    
+      <div class="related-post-card">
+        <a href="/zh-cn/2026/08/21/gcp-300-credit-opencode-gemini/" class="related-post-link"
+           data-rel-title="OpenCode 接入 Gemini 实战教程：用 GCP 300 美元赠金跑 Agent Platform"
+           data-rel-path="/zh-cn/2026/08/21/gcp-300-credit-opencode-gemini/"
+           data-rel-tag="AI"
+           data-rel-position="1">
+          <div class="related-post-cover">
+            
+              <img src="/zh-cn/2026/08/21/gcp-300-credit-opencode-gemini/cover.jpg?v=4690a881" alt="OpenCode 接入 Gemini 实战教程：用 GCP 300 美元赠金跑 Agent Platform" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">OpenCode 接入 Gemini 实战教程：用 GCP 300 美元赠金跑 Agent Platform</h4>
+            
+              <time class="related-post-date">2026-08-21</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/zh-cn/2026/09/22/open-source-ai-image-models-selection-guide/" class="related-post-link"
+           data-rel-title="开源 AI 绘图模型选型全指南：按显存设备、画质表现与风格挑出合适模型"
+           data-rel-path="/zh-cn/2026/09/22/open-source-ai-image-models-selection-guide/"
+           data-rel-tag="AI"
+           data-rel-position="2">
+          <div class="related-post-cover">
+            
+              <img src="/zh-cn/2026/09/22/open-source-ai-image-models-selection-guide/cover.jpg?v=d19679ea" alt="开源 AI 绘图模型选型全指南：按显存设备、画质表现与风格挑出合适模型" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">开源 AI 绘图模型选型全指南：按显存设备、画质表现与风格挑出合适模型</h4>
+            
+              <time class="related-post-date">2026-09-22</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/zh-cn/2026/11/26/command-code-go-goat-moat-pricing-analysis/" class="related-post-link"
+           data-rel-title="Command Code 套餐性价比分析：Go、GOAT、MOAT 怎么搭配最省钱？"
+           data-rel-path="/zh-cn/2026/11/26/command-code-go-goat-moat-pricing-analysis/"
+           data-rel-tag="AI"
+           data-rel-position="3">
+          <div class="related-post-cover">
+            
+              <img src="/zh-cn/2026/11/26/command-code-go-goat-moat-pricing-analysis/cover.jpg?v=6f9265cc" alt="Command Code 套餐性价比分析：Go、GOAT、MOAT 怎么搭配最省钱？" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Command Code 套餐性价比分析：Go、GOAT、MOAT 怎么搭配最省钱？</h4>
+            
+              <time class="related-post-date">2026-11-26</time>
+            
+          </div>
+        </a>
+      </div>
+    
+  </div>
+</div>
+
+
+    
+  </div>
+</article>
+
+
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+
+  <div class="search">
+  <button type="button" class="search-trigger" aria-label="搜索">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">搜索</span>
+    <kbd class="search-trigger__kbd" data-kbd-shortcut>&#8984;K</kbd>
+  </button>
+</div>
+
+  
+    <aside class="widget site-ad site-ad--sidebar" aria-label="广告"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="6279943553" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">广告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  
+
+  
+<div class="widget tag category-summary">
+  <h3 class="title">分类</h3>
+  <ul class="entry">
+  
+    <li><a href="/zh-cn/categories/AI/">AI</a><small>9</small></li>
+  
+    <li><a href="/zh-cn/categories/AI-%E5%B7%A5%E5%85%B7/">AI 工具</a><small>6</small></li>
+  
+    <li><a href="/zh-cn/categories/AI-%E7%A7%91%E6%8A%80/">AI 科技</a><small>23</small></li>
+  
+    <li><a href="/zh-cn/categories/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8/">信息安全</a><small>3</small></li>
+  
+    <li><a href="/zh-cn/categories/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/">前端开发</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/AI/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/">效率工具</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/%E6%97%A5%E6%9C%AC%E6%97%85%E6%B8%B8/">日本旅游</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/">日语学习</a><small>3</small></li>
+  
+    <li><a href="/zh-cn/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%B8%8E%E5%BB%BA%E7%AB%99/">服务器与建站</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/">游戏开发</a><small>6</small></li>
+  
+    <li><a href="/zh-cn/categories/%E6%B8%B8%E6%88%8F%E6%94%BB%E7%95%A5/">游戏攻略</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91/">独立开发</a><small>5</small></li>
+  
+    <li><a href="/zh-cn/categories/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E8%80%85/">独立开发者</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/%E7%8E%A9%E5%85%B7%E4%B8%8E%E6%A1%8C%E6%B8%B8/">玩具与桌游</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/%E7%94%9F%E6%B4%BB/">生活</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/%E7%94%9F%E6%B4%BB%E6%B6%88%E8%B4%B9/">生活消费</a><small>2</small></li>
+  
+    <li><a href="/zh-cn/categories/%E8%A7%82%E7%82%B9%E4%B8%8E%E6%80%9D%E7%BB%B4/">观点与思维</a><small>1</small></li>
+  
+    <li><a href="/zh-cn/categories/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/">软件工程</a><small>3</small></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/zh-cn/categories/">查看全部分类</a>
+</div>
+
+
+  
+
+  
+<div class="widget tag tag-summary">
+  <h3 class="title">常用标签</h3>
+  <ul class="entry tag-summary__list">
+  
+    <li><a href="/zh-cn/tags/AI/"><span>AI</span><small>43</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E8%80%85/"><span>独立开发者</span><small>14</small></a></li>
+  
+    <li><a href="/zh-cn/tags/Claude/"><span>Claude</span><small>14</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/"><span>开发工具</span><small>13</small></a></li>
+  
+    <li><a href="/zh-cn/tags/AI-Agent/"><span>AI Agent</span><small>13</small></a></li>
+  
+    <li><a href="/zh-cn/tags/Claude-Code/"><span>Claude Code</span><small>10</small></a></li>
+  
+    <li><a href="/zh-cn/tags/Codex/"><span>Codex</span><small>10</small></a></li>
+  
+    <li><a href="/zh-cn/tags/ChatGPT/"><span>ChatGPT</span><small>8</small></a></li>
+  
+    <li><a href="/zh-cn/tags/Anthropic/"><span>Anthropic</span><small>7</small></a></li>
+  
+    <li><a href="/zh-cn/tags/OpenAI/"><span>OpenAI</span><small>7</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91/"><span>前端开发</span><small>6</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><span>软件工程</span><small>6</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E6%B8%B8%E6%88%8F%E5%BC%80%E5%8F%91/"><span>游戏开发</span><small>5</small></a></li>
+  
+    <li><a href="/zh-cn/tags/Artificial-Analysis/"><span>Artificial Analysis</span><small>5</small></a></li>
+  
+    <li><a href="/zh-cn/tags/LLM/"><span>LLM</span><small>5</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E5%85%8D%E8%B4%B9%E8%B5%84%E6%BA%90/"><span>免费资源</span><small>3</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E6%97%A5%E8%AF%AD%E5%AD%A6%E4%B9%A0/"><span>日语学习</span><small>3</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E5%8F%B0%E6%B9%BE/"><span>台湾</span><small>3</small></a></li>
+  
+    <li><a href="/zh-cn/tags/JavaScript/"><span>JavaScript</span><small>3</small></a></li>
+  
+    <li><a href="/zh-cn/tags/%E5%AE%89%E5%85%A8%E6%BC%8F%E6%B4%9E/"><span>安全漏洞</span><small>2</small></a></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/zh-cn/tags/">查看全部标签</a>
+</div>
+
+
+  
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="alignleft">
+  
+  &copy; 2026 <a class="copyright" target="_blank" rel="noopener" href="https://6yuwei.com">6yuwei</a>
+  
+</div>
+
+<div class="alignright"><a class="rss-link" href="/zh-cn/rss.xml">订阅 RSS</a></div>
+
+<div class="clearfix"></div>
+</footer>
+  <script>window.BLOG_I18N = {"copyCode":"复制","codeCopied":"已复制","toastCodeCopied":"代码已复制到剪贴板","copyLinkLabel":"复制链接","linkCopied":"已复制文章链接","headingCopied":"已复制章节链接","tocTitle":"目录","searchLoading":"加载中...","searchEmpty":"输入关键词开始搜索...","searchNoResults":"找不到符合「%s」的相关文章","tableScrollLabel":"表格，可左右滚动","tableScrollHint":"左右滑动查看完整表格；也可使用键盘方向键。"};</script>
+<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="search-modal__backdrop" data-action="close-search"></div>
+  <div class="search-modal__card">
+    <header class="search-modal__header">
+      <span class="search-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-modal__input"
+        placeholder="搜索文章标题、标签或关键字..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-autocomplete="list"
+        aria-controls="search-results"
+      >
+      <button type="button" class="search-modal__close" data-action="close-search" aria-label="Close">
+        <kbd class="search-modal__kbd-esc">ESC</kbd>
+      </button>
+    </header>
+    <div id="search-results" class="search-modal__body" role="listbox">
+      <div class="search-modal__empty-hint">输入关键词开始搜索...</div>
+    </div>
+    <footer class="search-modal__footer">
+      <div class="search-modal__shortcuts">
+        <span class="search-modal__shortcut"><kbd>↑</kbd><kbd>↓</kbd></span>
+        <span class="search-modal__shortcut"><kbd>↵</kbd></span>
+        <span class="search-modal__shortcut"><kbd>ESC</kbd></span>
+      </div>
+      <div class="search-modal__hint-text">按 ESC 关闭，↑↓ 选择，Enter 打开</div>
+    </footer>
+  </div>
+</div>
+<div id="blog-toast" class="blog-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/zh-cn/js/custom.js?v=260923-2"></script>
+
+
+<script defer src="/zh-cn/js/jquery-3.4.1.min.js"></script>
+<script defer src="/zh-cn/js/jquery.imagesloaded.min.js"></script>
+<script defer src="/zh-cn/js/gallery.js?v=260526-1"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+<script defer src="/zh-cn/fancybox/jquery.fancybox.pack.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  if (window.jQuery && jQuery.fn.fancybox) {
+    jQuery('.fancybox').fancybox();
+  }
+});
+</script>
+
+
+<script>
+(function(){
+  function initMermaid(){
+    var els = document.querySelectorAll('.mermaid');
+    if (!els || !els.length) return;
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+    script.crossOrigin = 'anonymous';
+    script.onload = function(){
+      if (!window.mermaid) return;
+
+      // 初始化 Mermaid
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: 'Noto Sans TC, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          fontSize: '15px',
+          primaryColor: '#f0f9ff',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#0284c7',
+          lineColor: '#334155',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#ffffff',
+          edgeLabelBackground: '#ffffff',
+          clusterBkg: '#f8fafc',
+          clusterBorder: '#94a3b8',
+          nodeBorder: '#0284c7',
+          mainBkg: '#f0f9ff'
+        },
+        flowchart: {
+          useMaxWidth: false,
+          htmlLabels: true,
+          curve: 'basis',
+          nodeSpacing: 25,
+          rankSpacing: 35
+        }
+      });
+
+      // 執行渲染
+      window.mermaid.run({
+        querySelector: '.mermaid'
+      }).then(function(){
+        // 渲染完成後掛載外層卡片與純按鈕縮放工具列
+        els.forEach(function(el){
+          var svg = el.querySelector('svg');
+          if (!svg) return;
+
+          var box = document.createElement('div');
+          box.className = 'mermaid-box';
+
+          var header = document.createElement('div');
+          header.className = 'mermaid-header';
+          header.innerHTML = `
+            <span class="mermaid-title">架構流程圖</span>
+            <div class="mermaid-tools">
+              <span class="zoom-level">100%</span>
+              <button class="mermaid-btn btn-zoom-in" title="放大">＋ 放大</button>
+              <button class="mermaid-btn btn-zoom-out" title="縮小">－ 縮小</button>
+              <button class="mermaid-btn btn-reset" title="重置">↺ 重置</button>
+            </div>
+          `;
+
+          var viewport = document.createElement('div');
+          viewport.className = 'mermaid-viewport';
+
+          el.parentNode.insertBefore(box, el);
+          viewport.appendChild(el);
+          box.appendChild(header);
+          box.appendChild(viewport);
+
+          var currentScale = 1.0;
+          var zoomLevelText = header.querySelector('.zoom-level');
+
+          function applyScale(newScale){
+            currentScale = Math.min(Math.max(newScale, 0.75), 2.5);
+            svg.style.transform = 'scale(' + currentScale + ')';
+            svg.style.transformOrigin = 'top center';
+            svg.style.transition = 'transform 0.15s ease';
+            zoomLevelText.textContent = Math.round(currentScale * 100) + '%';
+          }
+
+          header.querySelector('.btn-zoom-in').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale + 0.25);
+          });
+          header.querySelector('.btn-zoom-out').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale - 0.25);
+          });
+          header.querySelector('.btn-reset').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(1.0);
+          });
+        });
+      }).catch(function(err){
+        console.error('Mermaid render error:', err);
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMermaid);
+  } else {
+    initMermaid();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function initCharts(){
+    if (!document.querySelector('.blog-chart')) return;
+    var script = document.createElement('script');
+    script.src = '/zh-cn/js/blog-charts.js?v=261126-1';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCharts);
+  } else {
+    initCharts();
+  }
+})();
+</script>
+
+</body>
+</html>
