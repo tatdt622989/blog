@@ -1,7 +1,7 @@
 ---
 title: "How to Run a Secret Santa Gift Exchange Without Self-Draws or Spoilers (Free, No Login)"
 date: 2026-12-07 15:20:00
-updated: 2026-12-07 15:20:00
+updated: 2026-12-07 15:48:00
 description: "Organizing a Christmas gift exchange? Pick the right format and budget, avoid self-draws and couple matches, and draw Secret Santa free with no login."
 permalink: 2026/12/07/christmas-gift-exchange-secret-santa-guide/
 translation_key: christmas-gift-exchange-secret-santa-guide
@@ -45,9 +45,9 @@ Locking down two decisions before drawing prevents 80% of gift-exchange awkwardn
 
 ## Why Paper Slips Keep Failing—and How to Draw Fairly in 1 Minute
 
-Once a group grows past a handful of people, the probability that a random draw has **zero self-matches drops to roughly 37%**—so nearly two out of three paper draws have to be redone.
+Once a group grows past a handful of people, the probability that a random draw has **zero self-matches drops to roughly 37%**, so nearly two out of three paper draws have to be redone.
 
-Open **[Gift Exchange Picker](https://tool.6yuwei.com/gift-exchange/)** (free, no signup, names stay strictly in your browser) and finish in three quick steps:
+Open [**Gift Exchange Picker**](https://tool.6yuwei.com/gift-exchange/) (free, no signup, names stay strictly in your browser) and finish in three quick steps:
 
 ![Gift Exchange Picker interface showing the participant list box, three draw modes, exclusion pair controls, and optional event notes](gift-exchange.jpg)
 
@@ -62,22 +62,22 @@ Open **[Gift Exchange Picker](https://tool.6yuwei.com/gift-exchange/)** (free, n
 
 - **Finalize the headcount before drawing**: Adding a latecomer after sending links means redrawing and re-sending everyone's link.
 - **Send individual links via private DM**: Each link encodes the match inside the URL `#` fragment (never sent to a server), so anyone holding the link can view it—send privately and skip addresses or phone numbers.
-- **Hide a bonus surprise on gift tags**: Giving a voucher or dinner treat? Use **[Scratch Card Generator](https://tool.6yuwei.com/scratch-card/)** to print a **QR Code** right onto the gift tag or send a spoiler-free scratch link.
+- **Hide a bonus surprise on gift tags**: Giving a voucher or dinner treat? Use [**Scratch Card Generator**](https://tool.6yuwei.com/scratch-card/) to print a **QR Code** right onto the gift tag or send a spoiler-free scratch link.
 
 ![Scratch Card Generator interface showing preset themes, custom message input, and gold and silver scratch layer styles](scratch-card.jpg)
 
 ## Start Your Draw Now
 
-**[Open Free Gift Exchange Picker: Zero Self-Draws, Exclusions & Private Scratch Links](https://tool.6yuwei.com/gift-exchange/)**
+[**Open Free Gift Exchange Picker: Zero Self-Draws, Exclusions & Private Scratch Links**](https://tool.6yuwei.com/gift-exchange/)
 
 ## More Free Holiday & Year-End Party Tools
 
-Both tools live on **[Tool 6yuwei (tool.6yuwei.com)](https://tool.6yuwei.com/)**—free, zero login, browser-only processing, and open source on [GitHub](https://github.com/tatdt622989/tool.6yuwei.com). Planning an office raffle or Lunar New Year gathering next? These companion tools work right out of the browser:
+Both tools live on [**Tool 6yuwei (tool.6yuwei.com)**](https://tool.6yuwei.com/)—free, zero login, browser-only processing, and open source on [GitHub](https://github.com/tatdt622989/tool.6yuwei.com). Planning an office raffle or Lunar New Year gathering next? These companion tools work right out of the browser:
 
-- **[Year-End Prize Draw](https://tool.6yuwei.com/prize-draw/)**: Big-screen raffle for up to 10,000 names with no repeat winners, absent-winner redraws, live bonus prizes, and CSV export.
-- **[Online Bingo Caller](https://tool.6yuwei.com/bingo/)**: Voice callouts, printable unique numbered cards, and 1-second card ID verification.
-- **[Lucky Red Envelope Splitter](https://tool.6yuwei.com/lucky-red-envelope/)**: Split a cash pool with round bill steps and minimum floors (no payment handling).
-- **[Custom 3D Card Pack Generator](/en/2026/12/03/custom-card-pack-generator-guide/)**: Build tearable AI 3D holo card packs for your team in 5 steps.
-- **[Seating Chart Generator](https://tool.6yuwei.com/seating-chart/)** and **[Split Bill Calculator](https://tool.6yuwei.com/split-bill/)**: Randomize banquet round tables and split group checks with service charges or treated guests.
+- [**Year-End Prize Draw**](https://tool.6yuwei.com/prize-draw/): Big-screen raffle for up to 10,000 names with no repeat winners, absent-winner redraws, live bonus prizes, and CSV export.
+- [**Online Bingo Caller**](https://tool.6yuwei.com/bingo/): Voice callouts, printable unique numbered cards, and 1-second card ID verification.
+- [**Lucky Red Envelope Splitter**](https://tool.6yuwei.com/lucky-red-envelope/): Split a cash pool with round bill steps and minimum floors (no payment handling).
+- [**Custom 3D Card Pack Generator**](/en/2026/12/03/custom-card-pack-generator-guide/): Build tearable AI 3D holo card packs for your team in 5 steps.
+- [**Seating Chart Generator**](https://tool.6yuwei.com/seating-chart/) and [**Split Bill Calculator**](https://tool.6yuwei.com/split-bill/): Randomize banquet round tables and split group checks with service charges or treated guests.
 
 *Features and screenshots verified on December 7, 2026.*

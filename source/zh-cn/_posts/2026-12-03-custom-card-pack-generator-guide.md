@@ -1,7 +1,7 @@
 ---
 title: "自定义抽卡卡包生成器图文教程：用 AI 5 步做一套 3D 闪卡，发链接就能让朋友抽"
 date: 2026-12-03 21:40:00
-updated: 2026-12-04 00:42:00
+updated: 2026-12-07 15:48:00
 description: "免费开源“自定义卡包”一步步图文教程：填主题复制提示词、贴给 ChatGPT／Gemini／Claude 拿 JSON、贴回点套用、选 5 种样式，3 分钟做好 3D 闪卡包并用链接或加密短链分享给朋友抽。"
 permalink: 2026/12/03/custom-card-pack-generator-guide/
 translation_key: custom-card-pack-generator-guide
@@ -20,7 +20,7 @@ tags:
 
 ![深蓝靛色背景的扁平矢量插画，描绘一包顶部撕开的暖橙金属质感卡包，三张散发星芒与镭射反光的紫色、金色与薄荷绿集换式闪卡从中跃出](cover.jpg)
 
-**[自定义卡包（自訂卡包）](https://tool.6yuwei.com/custom-card-pack/)** 是 **[随手在线工具](https://tool.6yuwei.com/)** 的免费抽卡生成器，免登录、免写代码，3 分钟就能做出一套 3D 闪卡包丢进群聊让朋友抽。
+[**自定义卡包（自訂卡包）**](https://tool.6yuwei.com/custom-card-pack/) 是 [**随手在线工具**](https://tool.6yuwei.com/) 的免费抽卡生成器，免登录、免写代码，3 分钟就能做出一套 3D 闪卡包丢进群聊让朋友抽。
 
 照着下面 5 步看图操作即可完成。
 
@@ -28,7 +28,7 @@ tags:
 
 ## 步骤 1：填主题、选张数，点“复制提示词”
 
-打开 **[自定义卡包](https://tool.6yuwei.com/custom-card-pack/)** 往下滑到 **1. 用 AI 产生卡片**，填好主题和张数（10–150 张），点 **复制提示词**。
+打开 [**自定义卡包**](https://tool.6yuwei.com/custom-card-pack/) 往下滑到 **1. 用 AI 产生卡片**，填好主题和张数（10–150 张），点 **复制提示词**。
 
 ![自定义卡包步骤 1 画面：输入卡包主题办公室猫奴图鉴、选择 20 张并点击复制提示词按钮](step1-prompt.jpg)
 
@@ -80,22 +80,22 @@ tags:
 
 ## 马上动手做一套
 
-**[打开免费自定义卡包生成器，3 分钟做出你的 3D 闪卡包](https://tool.6yuwei.com/custom-card-pack/)**
+[**打开免费自定义卡包生成器，3 分钟做出你的 3D 闪卡包**](https://tool.6yuwei.com/custom-card-pack/)
 
 ## 关于“随手在线工具”与更多免费互动工具
 
-这个自定义卡包是我做在 **[随手在线工具（tool.6yuwei.com）](https://tool.6yuwei.com/)** 里的小工具之一。整站收录了 125 个打开浏览器就能用的免费工具，免安装、免注册、支持添加到手机桌面当 App，所有计算都在本地完成且代码完全开源在 [GitHub](https://github.com/tatdt622989/tool.6yuwei.com)。
+这个自定义卡包是我做在 [**随手在线工具（tool.6yuwei.com）**](https://tool.6yuwei.com/) 里的小工具之一。整站收录了 125 个打开浏览器就能用的免费工具，免安装、免注册、支持添加到手机桌面当 App，所有计算都在本地完成且代码完全开源在 [GitHub](https://github.com/tatdt622989/tool.6yuwei.com)。
 
 如果你平时需要办活动、玩聚会游戏或找顺手的小工具，同站这几个免费工具也可以直接用：
 
-- **[YouTuber 抽卡](https://tool.6yuwei.com/youtuber-gacha/)**：同一套 3D 拆卡包与闪卡引擎打造的台湾 YouTuber 图鉴抽卡，支持单抽、10 连抽和分类抽卡。
-- **[一番赏抽奖模拟器](https://tool.6yuwei.com/ichiban-kuji/)**：自定义 A 赏到最后赏签板、支持 10 连抽，并实时计算下一抽中大奖概率与包台成本。
-- **[刮刮卡生成器](https://tool.6yuwei.com/scratch-card/)**：把表白、生日惊喜或奖项藏进在线刮刮卡，发链接让对方手动刮开，内容不上传服务器。
-- **[交换礼物抽签](https://tool.6yuwei.com/gift-exchange/)**：输入名单保证不抽到自己，支持发链接各自刮开或现场轮流拆盒。
-- **[在线吹蜡烛](https://tool.6yuwei.com/birthday-candles/)**：给远方朋友做在线生日蛋糕，对着麦克风吹灭蜡烛才会弹出祝福与彩带。
-- **[年会抽奖程序](https://tool.6yuwei.com/prize-draw/)** 与 **[转盘抽奖](https://tool.6yuwei.com/spin-wheel/)**：大屏投屏抽奖、决定午餐或活动抽人都能打开网页立刻用。
-- **[战斗陀螺 X 计分器](https://tool.6yuwei.com/beyblade-x-scorer/)**：全屏场边计分、3on3 自动切陀螺与胜率统计（详细教程：[战斗陀螺 X 规则与在线计分器攻略](/zh-cn/2026/10/30/beyblade-x-rules-scoring-3on3/)）。
+- [**YouTuber 抽卡**](https://tool.6yuwei.com/youtuber-gacha/)：同一套 3D 拆卡包与闪卡引擎打造的台湾 YouTuber 图鉴抽卡，支持单抽、10 连抽和分类抽卡。
+- [**一番赏抽奖模拟器**](https://tool.6yuwei.com/ichiban-kuji/)：自定义 A 赏到最后赏签板、支持 10 连抽，并实时计算下一抽中大奖概率与包台成本。
+- [**刮刮卡生成器**](https://tool.6yuwei.com/scratch-card/)：把表白、生日惊喜或奖项藏进在线刮刮卡，发链接让对方手动刮开，内容不上传服务器。
+- [**交换礼物抽签**](https://tool.6yuwei.com/gift-exchange/)：输入名单保证不抽到自己，支持发链接各自刮开或现场轮流拆盒。
+- [**在线吹蜡烛**](https://tool.6yuwei.com/birthday-candles/)：给远方朋友做在线生日蛋糕，对着麦克风吹灭蜡烛才会弹出祝福与彩带。
+- [**年会抽奖程序**](https://tool.6yuwei.com/prize-draw/) 与 [**转盘抽奖**](https://tool.6yuwei.com/spin-wheel/)：大屏投屏抽奖、决定午餐或活动抽人都能打开网页立刻用。
+- [**战斗陀螺 X 计分器**](https://tool.6yuwei.com/beyblade-x-scorer/)：全屏场边计分、3on3 自动切陀螺与胜率统计（详细教程：[战斗陀螺 X 规则与在线计分器攻略](/zh-cn/2026/10/30/beyblade-x-rules-scoring-3on3/)）。
 
-更多站内搭配工具的实用攻略，也可以顺便看看 **[2027 连假攻略与日历](/zh-cn/2026/10/30/taiwan-2027-holidays-leave-guide/)**、**[日本退税新政攻略与试算](/zh-cn/2026/11/05/japan-tax-free-refund-method-guide-2026/)**，或直接逛逛 **[抽奖与派对工具全分类](https://tool.6yuwei.com/category/party/)**。
+更多站内搭配工具的实用攻略，也可以顺便看看 [**2027 连假攻略与日历**](/zh-cn/2026/10/30/taiwan-2027-holidays-leave-guide/)、[**日本退税新政攻略与试算**](/zh-cn/2026/11/05/japan-tax-free-refund-method-guide-2026/)，或直接逛逛 [**抽奖与派对工具全分类**](https://tool.6yuwei.com/category/party/)。
 
 *本文功能与截图核对于 2026 年 12 月 4 日。*

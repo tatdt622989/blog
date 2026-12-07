@@ -1358,7 +1358,7 @@ article .entry .img-group a {
     width: 100%;
   }
 }
-article .entry a {
+article .entry a.fancybox {
   display: -webkit-inline-box;
   display: -moz-inline-box;
   display: -webkit-inline-flex;
