@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/12/10/cursor-renamed-grok-build-plans-pricing/</loc>
+
+    <lastmod>2026-12-09</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/12/03/custom-card-pack-generator-guide/</loc>
 
     <lastmod>2026-12-07</lastmod>
@@ -92,7 +101,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/10/21/nodejs-october-2026-security-analysis/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/10/21/php-critical-vulnerabilities-japan-shutdowns-2026/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -101,7 +110,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/10/21/php-critical-vulnerabilities-japan-shutdowns-2026/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/10/21/nodejs-october-2026-security-analysis/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -587,7 +596,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/08/26/vibe-coding-pr-review-engineering-shift/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/08/28/grok-bot-cloud-vm-autonomous-agent-guide/</loc>
 
     <lastmod>2026-08-29</lastmod>
 
@@ -605,7 +614,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/08/28/grok-bot-cloud-vm-autonomous-agent-guide/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/08/26/vibe-coding-pr-review-engineering-shift/</loc>
 
     <lastmod>2026-08-29</lastmod>
 
@@ -643,7 +652,7 @@
 
   <url>
     <loc>https://blog.6yuwei.com/zh-cn/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>

@@ -1,0 +1,935 @@
+<!DOCTYPE HTML>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  
+  <title>Cursor 改名 Grok Build：舊方案還能用嗎？新價格、Claude 計費與 OpenAI 模型一次看 | 6yuwei</title>
+  
+  <meta name="author" content="6yuwei">
+  <meta name="description" content="Cursor 已改名 Grok Build。舊的 Pro、Pro+、Ultra 照常可用，新方案改成 The X Subscription，Claude 與 GPT 要另外按 API 牌價付費。整理改名時間線、價格表、該不該切換，以及 Slack 改標 @Build 的細節。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/">
+  
+  <link rel="alternate" hreflang="zh-TW" href="https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://blog.6yuwei.com/zh-cn/2026/12/10/cursor-renamed-grok-build-plans-pricing/">
+  
+  <link rel="alternate" hreflang="en" href="https://blog.6yuwei.com/en/2026/12/10/cursor-renamed-grok-build-plans-pricing/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/">
+  
+
+  <meta property="og:title" content="Cursor 改名 Grok Build：舊方案還能用嗎？新價格、Claude 計費與 OpenAI 模型一次看"/>
+  <meta property="og:description" content="Cursor 已改名 Grok Build。舊的 Pro、Pro+、Ultra 照常可用，新方案改成 The X Subscription，Claude 與 GPT 要另外按 API 牌價付費。整理改名時間線、價格表、該不該切換，以及 Slack 改標 @Build 的細節。"/>
+  <meta property="og:site_name" content="6yuwei"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/"/>
+  <meta property="og:locale" content="zh_TW"/>
+  
+  <meta property="og:locale:alternate" content="zh_CN"/>
+  
+  <meta property="og:locale:alternate" content="en_US"/>
+  
+  <meta property="og:image" content="https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/cover.jpg?v=27acb2e8" />
+  <meta property="og:image:alt" content="Cursor 改名 Grok Build：舊方案還能用嗎？新價格、Claude 計費與 OpenAI 模型一次看" />
+  
+  <meta property="article:published_time" content="2026-12-09T17:30:00.000Z" />
+  <meta property="article:modified_time" content="2026-12-09T17:30:00.000Z" />
+  <meta property="article:section" content="AI 科技" />
+  
+  <meta property="article:tag" content="AI" />
+  
+  <meta property="article:tag" content="Cursor" />
+  
+  <meta property="article:tag" content="AI Agent" />
+  
+  <meta property="article:tag" content="獨立開發者" />
+  
+  <meta property="article:tag" content="開發工具" />
+  
+  <meta property="article:tag" content="Grok" />
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cursor 改名 Grok Build：舊方案還能用嗎？新價格、Claude 計費與 OpenAI 模型一次看">
+  <meta name="twitter:description" content="Cursor 已改名 Grok Build。舊的 Pro、Pro+、Ultra 照常可用，新方案改成 The X Subscription，Claude 與 GPT 要另外按 API 牌價付費。整理改名時間線、價格表、該不該切換，以及 Slack 改標 @Build 的細節。">
+  <meta name="twitter:image" content="https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/cover.jpg?v=27acb2e8">
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":"https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/","url":"https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/","headline":"Cursor 改名 Grok Build：舊方案還能用嗎？新價格、Claude 計費與 OpenAI 模型一次看","description":"Cursor 已改名 Grok Build。舊的 Pro、Pro+、Ultra 照常可用，新方案改成 The X Subscription，Claude 與 GPT 要另外按 API 牌價付費。整理改名時間線、價格表、該不該切換，以及 Slack 改標 @Build 的細節。","datePublished":"2026-12-09T17:30:00.000Z","dateModified":"2026-12-09T17:30:00.000Z","inLanguage":"zh-TW","articleSection":"AI 科技","keywords":"AI, Cursor, AI Agent, 獨立開發者, 開發工具, Grok","author":[{"@type":"Person","name":"6yuwei","url":"https://blog.6yuwei.com/"}],"publisher":{"@type":"Organization","name":"6yuwei","url":"https://blog.6yuwei.com/","logo":{"@type":"ImageObject","url":"https://blog.6yuwei.com/img/logo.png","width":596,"height":230}},"image":["https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/cover.jpg"]}</script>
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://blog.6yuwei.com/"},{"@type":"ListItem","position":2,"name":"AI 科技","item":"https://blog.6yuwei.com/categories/AI-%E7%A7%91%E6%8A%80/"},{"@type":"ListItem","position":3,"name":"Cursor 改名 Grok Build：舊方案還能用嗎？新價格、Claude 計費與 OpenAI 模型一次看","item":"https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/"}]}</script>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  </noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  </noscript>
+
+  <script>
+  (function(){
+    var callbacks = [];
+    var loaded = false;
+    window.loadBlogThirdParty = function(callback){
+      if (loaded) {
+        callback();
+      } else {
+        callbacks.push(callback);
+      }
+    };
+    function flush(){
+      if (loaded) return;
+      loaded = true;
+      callbacks.splice(0).forEach(function(callback){ callback(); });
+    }
+    function schedule(timeout){
+      if (loaded) return;
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(flush, { timeout: timeout });
+      } else {
+        setTimeout(flush, Math.min(timeout, 1000));
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ schedule(1200); }, { once: true });
+    } else {
+      schedule(1200);
+    }
+    window.addEventListener('load', function(){ schedule(300); }, { once: true });
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(eventName){
+      window.addEventListener(eventName, flush, { once: true, passive: true });
+    });
+  }());
+  </script>
+
+  <script>
+  // Real ads only on the production host, so hexo server and other local previews never inflate AdSense.
+  if (location.hostname === 'blog.6yuwei.com') loadBlogThirdParty(function(){
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3389697259947664';
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+  });
+  </script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://blog.6yuwei.com/favicon-32x32.png?v=20260817">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://blog.6yuwei.com/favicon-192x192.png?v=20260817">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://blog.6yuwei.com/apple-touch-icon.png?v=20260817">
+  <link rel="shortcut icon" href="https://blog.6yuwei.com/favicon.png?v=20260817">
+  
+    <link rel="alternate" href="/rss.xml" title="6yuwei" type="application/rss+xml">
+  
+  <link rel="stylesheet" href="/css/style.css?v=6e2a4fa55c">
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+<!-- Google tag (gtag.js) - GA4 -->
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-HW6MDZLN6Z');
+	loadBlogThirdParty(function(){
+		var script = document.createElement('script');
+		script.async = true;
+		script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HW6MDZLN6Z';
+		document.head.appendChild(script);
+	});
+</script>
+
+
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft">
+  <div class="logo">
+    <a href="/">
+      <img src="/img/logo.svg" alt="6yuwei" width="298" height="115">
+    </a>
+  </div>
+</div>
+<div class="header-search">
+  <button type="button" class="search-trigger header-search__trigger" aria-label="搜尋">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">搜尋</span>
+  </button>
+</div>
+
+<div class="language-switcher">
+  <details class="language-switcher__menu">
+    <summary aria-label="切換語言">
+      <span class="language-switcher__globe" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21M12 3C9.6 5.5 8.4 8.5 8.4 12S9.6 18.5 12 21"></path>
+        </svg>
+      </span>
+      <span class="language-switcher__current">中文</span>
+      <span class="language-switcher__chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="language-switcher__panel">
+      <a
+        href="/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/"
+        lang="zh-TW"
+        hreflang="zh-TW"
+        class="language-switcher__option is-active"
+        aria-current="page"
+      >
+        <span>繁體中文</span>
+        <span class="language-switcher__code" aria-hidden="true">TC</span>
+      </a>
+      <a
+        href="/zh-cn/2026/12/10/cursor-renamed-grok-build-plans-pricing/"
+        lang="zh-CN"
+        hreflang="zh-CN"
+        class="language-switcher__option "
+        
+      >
+        <span>簡體中文</span>
+        <span class="language-switcher__code" aria-hidden="true">SC</span>
+      </a>
+      <a
+        href="/en/2026/12/10/cursor-renamed-grok-build-plans-pricing/"
+        lang="en"
+        hreflang="en"
+        class="language-switcher__option "
+        
+      >
+        <span>English</span>
+        <span class="language-switcher__code" aria-hidden="true">EN</span>
+      </a>
+    </div>
+  </details>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/">首頁</a></li>
+    
+      <li><a href="/archives">彙整</a></li>
+    
+      <li><a href="/ai-dev-map/">開發地圖</a></li>
+    
+    <li><a href="https://iraiya.com" target="_blank" rel="noopener">產品</a></li>
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div class="mobile-search inner">
+    <button type="button" class="search-trigger mobile-search__trigger" aria-label="搜尋">
+      <span class="search-trigger__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <span class="search-trigger__label">搜尋</span>
+    </button>
+  </div>
+  <div id="content" class="inner">
+    
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="post-Cursor-改名-Grok-Build" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon" style="display: none"></div>
+        <time class="dt-published" datetime="2026-12-09T17:30:00.000Z"><a href="/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/">2026-12-10</a></time>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">Cursor 改名 Grok Build：舊方案還能用嗎？新價格、Claude 計費與 OpenAI 模型一次看</h1>
+  
+
+    </header>
+    
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p class="post-cover-frame"><img src="/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/cover-card-720.jpg?v=9c988414" alt="深藍色扁平向量插畫：左邊是白色游標箭頭的 App 圖示，經過一道發光的箭頭，變成右邊帶有火箭與終端機提示符號的圖示，象徵 Cursor 改名為 SpaceX 旗下的 Grok Build" width="1280" height="720" decoding="async" class="auto-layout-image post-cover-image" srcset="/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/cover-card-480.jpg?v=e60ec0a6 480w, /2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/cover-card-720.jpg?v=9c988414 720w, /2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/cover-card-960.jpg?v=e934eb8a 960w, /2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/cover.jpg?v=27acb2e8 1280w" sizes="(max-width: 820px) calc(100vw - 40px), 711px"></p>
+<p><strong>Cursor 在 2026 年 11 月 30 日改名 Grok Build。</strong> 如果你本來就有付費方案，現在什麼都不用做：舊的 <strong>Pro</strong>、<strong>Pro+<strong>、</strong>Ultra</strong> 照常可用，Claude 和 GPT 也都還在。真正要小心的是升級按鈕：新方案 <strong>The X Subscription</strong> 不包含 Claude、GPT 這類第三方模型的用量，要另外用預付額度按 API 牌價付錢，而且<strong>一旦切換就回不去</strong>。</p>
+<span id="more"></span>
+
+<h2 id="改了什麼、沒改什麼"><a href="#改了什麼、沒改什麼" class="headerlink" title="改了什麼、沒改什麼"></a>改了什麼、沒改什麼</h2><p><strong>Grok Build</strong> 原本是 xAI 在 2026 年 5 月推出的終端機寫程式工具，本站在 <a href="/2026/08/13/Grok-4-6-%E9%80%B2%E5%85%A5-Grok-Build%EF%BC%9A%E9%95%B7%E6%99%82%E9%96%93%E9%96%8B%E7%99%BC%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%9C%89%E4%BB%80%E9%BA%BC%E6%94%B9%E8%AE%8A%EF%BC%9F/">Grok 4.6 進入 Grok Build</a> 介紹過。SpaceX 買下 Cursor 之後，把兩個產品併成同一個品牌：Cursor 桌面 App 改叫 Grok Build，終端機版的 <strong>grok</strong> 指令則改用 Cursor 原本的 Agent 核心（<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Cursor_(company)">Wikipedia</a>）。</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右捲動" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">項目</th>
+<th align="left">改名後的狀況</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>桌面 App</strong></td>
+<td align="left">名稱從 Cursor 變成 Grok Build，原本的功能都保留</td>
+</tr>
+<tr>
+<td align="left"><strong>終端機工具</strong></td>
+<td align="left">指令是 <strong>grok</strong>，改用 Cursor 的 Agent 核心</td>
+</tr>
+<tr>
+<td align="left"><strong>Agents Window</strong></td>
+<td align="left">整個重寫，目前公開測試中，官方稱反應速度快 3 倍（<a target="_blank" rel="noopener" href="https://letsdatascience.com/blog/cursor-is-now-grok-build-openai-models-on-a-countdown">Let’s Data Science</a>）</td>
+</tr>
+<tr>
+<td align="left"><strong>舊付費方案</strong></td>
+<td align="left">照常使用，不會被強制換掉</td>
+</tr>
+<tr>
+<td align="left"><strong>新用戶</strong></td>
+<td align="left">只能訂 The X Subscription，Grok、Grok Build 和 X 綁成一份</td>
+</tr>
+<tr>
+<td align="left"><strong>Claude、GPT、Gemini</strong></td>
+<td align="left">都還能用；新方案要另外付費</td>
+</tr>
+<tr>
+<td align="left"><strong>Slack、Microsoft Teams</strong></td>
+<td align="left">從 12 月 7 日起改標 <strong>@Build</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>GitHub PR</strong></td>
+<td align="left">仍然標 <strong>@cursor</strong></td>
+</tr>
+</tbody></table></div>
+<h2 id="從收購到改名：八個月的時間線"><a href="#從收購到改名：八個月的時間線" class="headerlink" title="從收購到改名：八個月的時間線"></a>從收購到改名：八個月的時間線</h2><p>這次改名不是突然發生的。從 SpaceX 取得收購權開始，前後經過八個月：</p>
+<ul>
+<li><strong>4 月 21 日</strong>：SpaceX 取得在年底前以 600 億美元收購 Cursor 的權利；如果不買，就改付 100 億美元的合作費用。</li>
+<li><strong>6 月 16 日</strong>：SpaceX 決定收購，全部用股票支付。</li>
+<li><strong>8 月 14 日</strong>：收購完成。Cursor 母公司 Anysphere 的股份換成約 3.89 億股 SpaceX A 類股，以完成前 7 天的均價計算，約值 600 億美元（<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Cursor_(company)">Wikipedia</a>）。<a target="_blank" rel="noopener" href="https://cursor.com/blog">Cursor 官方部落格</a>同一天宣布已正式被 SpaceX 收購。</li>
+<li><strong>8 月 28 日</strong>：OpenAI 宣布打算終止提供模型給 Cursor，預定 11 月 12 日停止。</li>
+<li><strong>11 月 12 日</strong>：OpenAI 暫時延長，沒有給新的截止日。</li>
+<li><strong>11 月 30 日</strong>：Cursor App 改名 Grok Build。</li>
+<li><strong>12 月 2 日</strong>：OpenAI 和 SpaceX 達成新協議，GPT 模型留在 Grok Build。</li>
+<li><strong>12 月 7 日</strong>：Slack 和 Microsoft Teams 改用 <strong>@Build</strong> 呼叫 Agent。</li>
+</ul>
+<aside class="article-ad article-ad--article" aria-label="廣告"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="舊方案還能用嗎？可以，而且不會被強制換"><a href="#舊方案還能用嗎？可以，而且不會被強制換" class="headerlink" title="舊方案還能用嗎？可以，而且不會被強制換"></a>舊方案還能用嗎？可以，而且不會被強制換</h2><p>Grok Build 的說明文件把原本的 Cursor 方案歸為「舊方案」，並寫明這些方案<strong>維持原樣</strong>（<a target="_blank" rel="noopener" href="https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans">官方文件</a>）：</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右捲動" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">舊方案</th>
+<th align="left">月費</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Hobby</strong></td>
+<td align="left">免費</td>
+</tr>
+<tr>
+<td align="left"><strong>Start</strong></td>
+<td align="left">只在印度提供</td>
+</tr>
+<tr>
+<td align="left"><strong>Pro</strong></td>
+<td align="left">20 美元</td>
+</tr>
+<tr>
+<td align="left"><strong>Pro+</strong></td>
+<td align="left">60 美元</td>
+</tr>
+<tr>
+<td align="left"><strong>Ultra</strong></td>
+<td align="left">200 美元</td>
+</tr>
+<tr>
+<td align="left"><strong>Teams Standard</strong></td>
+<td align="left">每人 40 美元</td>
+</tr>
+<tr>
+<td align="left"><strong>Teams Premium</strong></td>
+<td align="left">每人 120 美元</td>
+</tr>
+</tbody></table></div>
+<p>文件同時寫明：切換到 The X Subscription 是<strong>自願的，而且是永久的</strong>。切換時舊方案會取消，剩下的天數按比例退費，但之後不能再回到舊方案。</p>
+<h2 id="新方案-The-X-Subscription-價格"><a href="#新方案-The-X-Subscription-價格" class="headerlink" title="新方案 The X Subscription 價格"></a>新方案 The X Subscription 價格</h2><p>新用戶的方案叫 <strong>The X Subscription</strong>，把 Grok 聊天、Grok Build 和 X 綁在同一份訂閱裡（<a target="_blank" rel="noopener" href="https://docs.grok.com/x-subscription/pricing">官方價格頁</a>）：</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="表格，可左右捲動" tabindex="0" style="--table-min-width:560px"><table>
+<thead>
+<tr>
+<th align="left">方案</th>
+<th align="left">月繳</th>
+<th align="left">年繳</th>
+<th align="left">能不能用 Claude、GPT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Free</strong></td>
+<td align="left">0 美元</td>
+<td align="left">無</td>
+<td align="left">不能</td>
+</tr>
+<tr>
+<td align="left"><strong>Plus</strong></td>
+<td align="left">8 美元</td>
+<td align="left">80 美元</td>
+<td align="left">不能</td>
+</tr>
+<tr>
+<td align="left"><strong>Premium</strong></td>
+<td align="left">30 美元</td>
+<td align="left">300 美元</td>
+<td align="left">可以，另外付費</td>
+</tr>
+<tr>
+<td align="left"><strong>Super</strong></td>
+<td align="left">100 美元</td>
+<td align="left">1,000 美元</td>
+<td align="left">可以，另外付費</td>
+</tr>
+<tr>
+<td align="left"><strong>Ultra</strong></td>
+<td align="left">200 美元</td>
+<td align="left">2,000 美元</td>
+<td align="left">可以，另外付費</td>
+</tr>
+</tbody></table></div>
+<p>團隊方案按人頭計價：Premium 每人 30 美元、Super 每人 100 美元、Ultra 每人 200 美元。Enterprise 另外洽談。</p>
+<h2 id="最大的差別：Claude-和-GPT-要另外付錢"><a href="#最大的差別：Claude-和-GPT-要另外付錢" class="headerlink" title="最大的差別：Claude 和 GPT 要另外付錢"></a>最大的差別：Claude 和 GPT 要另外付錢</h2><p>官方的<a target="_blank" rel="noopener" href="https://docs.grok.com/build/agents-window/models-and-pricing">模型與價格頁</a>寫得很直接：<strong>第三方模型不包含在方案內</strong>。Premium 以上的方案可以用，但要先儲值預付額度，再按 API 牌價扣款；Free 和 Plus 則完全不能用。</p>
+<figure class="blog-chart blog-chart--bar" data-chart-engine="chartjs" data-chart-type="bar" aria-label="Grok Build 第三方模型牌價（每百萬 tokens）"><div class="blog-chart__header"><div class="blog-chart__title">Grok Build 第三方模型牌價（每百萬 tokens）</div><div class="blog-chart__subtitle">新方案從第一次使用就按這個價格從預付額度扣款</div></div><div class="blog-chart__canvas-wrap" style="--chart-height:340px"><canvas class="blog-chart__canvas" role="img" aria-label="Grok Build 第三方模型牌價（每百萬 tokens）"></canvas></div><script type="application/json" class="blog-chart-config">{"type":"bar","title":"Grok Build 第三方模型牌價（每百萬 tokens）","subtitle":"新方案從第一次使用就按這個價格從預付額度扣款","height":340,"yPrefix":"$","yMax":50,"yStep":10,"yLabel":"美元／每百萬 tokens","showBarLabels":true,"legendPosition":"top","labels":["Claude Sonnet 5.5","Claude Opus 5.5","Gemini 3.1 Pro","GPT-6 Sol","GPT-6.2 Astra"],"datasets":[{"label":"輸入","data":[2,4,2,2,8],"color":"#0284c7","labelColor":"#0369a1"},{"label":"輸出","data":[10,20,12,10,40],"color":"#f97316","labelColor":"#c2410c"}]}</script><noscript><p class="blog-chart__fallback">Grok Build 第三方模型牌價（每百萬 tokens）</p></noscript></figure>
+
+<p>團隊和 Enterprise 方案在這個價格之外，每百萬 tokens 還要多付 <strong>0.25 美元</strong>的平台費。</p>
+<p>舉個例子：一個月用 Claude Sonnet 5.5 跑 2,000 萬輸入 tokens 和 200 萬輸出 tokens，以標準單價計算是 40 + 20 &#x3D; <strong>60 美元</strong>，加上 Premium 的 30 美元月費，一個月就是 <strong>90 美元</strong>。Premium 的月費本來就比舊的 Pro 多 10 美元，Claude 的用量又要另外付，所以<strong>主力用 Claude 或 GPT 的人，最好先留在舊方案</strong>。</p>
+<aside class="article-ad article-ad--article" aria-label="廣告"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="OpenAI-模型：差點下架，12-月-2-日又留下來"><a href="#OpenAI-模型：差點下架，12-月-2-日又留下來" class="headerlink" title="OpenAI 模型：差點下架，12 月 2 日又留下來"></a>OpenAI 模型：差點下架，12 月 2 日又留下來</h2><p>收購完成兩週後，OpenAI 在 8 月 28 日宣布打算終止提供模型給 Cursor，預定 11 月 12 日停止，之後的新模型也不會再提供。11 月 12 日當天，OpenAI 改口暫時延長，沒有給新的截止日。</p>
+<p>到了 12 月 2 日，OpenAI 更新同一篇公告：已經和 SpaceX 達成新協議，<strong>GPT 模型會留在 Grok Build</strong>，並擴大開放 Astra 模型給更多開發者與企業（<a target="_blank" rel="noopener" href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/">OpenAI 公告</a>）。OpenAI 表示新協議對模型和輸出的使用方式加了更嚴格的保護，但沒有公布期限和財務條件。</p>
+<p>對用 GPT 寫程式的人來說，短期內不用換工具。不過協議沒有寫期限，重度依賴 GPT 的團隊，還是值得把 Codex 這類備案先準備好。</p>
+<h2 id="要不要換到新方案？用這張圖判斷"><a href="#要不要換到新方案？用這張圖判斷" class="headerlink" title="要不要換到新方案？用這張圖判斷"></a>要不要換到新方案？用這張圖判斷</h2><pre class="mermaid">
+flowchart TD
+    classDef plan fill:#e0f2fe,stroke:#0284c7,stroke-width:2px,color:#0f172a;
+    classDef gate fill:#fef3c7,stroke:#d97706,stroke-width:2px,color:#78350f;
+    classDef review fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#7c2d12;
+    classDef done fill:#059669,stroke:#047857,stroke-width:2px,color:#ffffff;
+
+    Q1["現在有 Cursor 付費方案嗎？"]:::gate
+    Q2["主要用 Claude 或 GPT 寫程式？"]:::gate
+    A1["留在舊方案，先不要切換"]:::done
+    A2["可以考慮 Premium 以上（切換後無法回頭）"]:::review
+    N1["新訂閱只能選 The X Subscription"]:::plan
+    Q3["需要 Claude 或 GPT？"]:::gate
+    A3["至少 Premium 30 美元，再加預付額度"]:::review
+    A4["先用 Plus 8 美元試 Grok 模型"]:::done
+
+    Q1 -->|有| Q2
+    Q2 -->|是| A1
+    Q2 -->|主要用 Grok 模型，也想要 X 與 Grok| A2
+    Q1 -->|沒有| N1
+    N1 --> Q3
+    Q3 -->|需要| A3
+    Q3 -->|不需要| A4
+</pre>
+
+<h2 id="現有用戶現在該做的四件事"><a href="#現有用戶現在該做的四件事" class="headerlink" title="現有用戶現在該做的四件事"></a>現有用戶現在該做的四件事</h2><ol>
+<li><strong>先別按升級</strong>：切換到 The X Subscription 是永久的，舊方案取消後回不去。看到升級提示，先確認自己主要用哪些模型。</li>
+<li><strong>團隊改標 @Build</strong>：從 12 月 7 日起，在 Slack 和 Microsoft Teams 要標 <strong>@Build</strong> 才能叫 Agent 做事；GitHub PR 仍然標 <strong>@cursor</strong>。用量會算在下指令的那個人身上（<a target="_blank" rel="noopener" href="https://cursor.com/changelog/multiplayer-slack">官方更新紀錄</a>）。</li>
+<li><strong>團隊管理員檢查隱私設定</strong>：公司換了母公司，資料政策值得重新確認。Teams 和 Enterprise 可以把 <strong>Privacy Mode</strong> 設成全組織強制開啟；Enterprise 另有美國境內資料存放與 HIPAA BAA。</li>
+<li><strong>留一個備案</strong>：如果你的主力模型是 Claude 或 GPT，可以參考 <a href="/2026/05/06/AI-coding-%E5%B7%A5%E5%85%B7%E6%AF%94%E8%BC%83%EF%BC%9AClaude-Code%E3%80%81Codex%E3%80%81Cursor-%E6%80%8E%E9%BA%BC%E9%81%B8%EF%BC%9F/">Claude Code、Codex、Cursor 比較</a>和 <a href="/2026/09/14/ai-coding-tools-subscription-comparison/">AI 寫程式訂閱比較</a>，先知道換工具要多少錢。</li>
+</ol>
+<p>改名本身對舊用戶的影響很小，App 照開、方案照用。真正改變的是計費方式：新方案內含的用量不包含第三方模型，Claude 和 GPT 變成另外付費的選項。只要不急著按升級，現有用戶可以先觀望，等新方案的實際用量和價格更清楚再決定；想算清楚各家訂閱的實際用量，可以看 <a href="/2026/09/17/how-to-buy-ai-subscriptions-best-value/">AI 訂閱怎麼買最划算</a>。</p>
+
+      
+    </div>
+    
+      <aside class="article-ad article-ad--bottom" aria-label="廣告"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="3935576155" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+    
+    <footer>
+      
+        
+  
+  <div class="categories">
+    <a href="/categories/AI-%E7%A7%91%E6%8A%80/">AI 科技</a>
+  </div>
+
+        
+  
+  <div class="tags">
+    <a href="/tags/AI/">AI</a>, <a href="/tags/Cursor/">Cursor</a>, <a href="/tags/AI-Agent/">AI Agent</a>, <a href="/tags/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC%E8%80%85/">獨立開發者</a>, <a href="/tags/%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7/">開發工具</a>, <a href="/tags/Grok/">Grok</a>
+  </div>
+
+        
+<div class="article-share">
+  <div class="article-share-title">分享文章</div>
+  <div class="article-share-buttons">
+    <!-- 通用：複製連結 -->
+    <button type="button" class="share-btn share-btn-copy" data-action="copy-link" title="複製連結" aria-label="複製連結">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      <span>複製連結</span>
+    </button>
+
+    
+      <!-- 繁體中文（台灣/港澳）：Threads、LINE、Facebook、X -->
+      <a href="https://www.threads.net/intent/post?text=Cursor%20%E6%94%B9%E5%90%8D%20Grok%20Build%EF%BC%9A%E8%88%8A%E6%96%B9%E6%A1%88%E9%82%84%E8%83%BD%E7%94%A8%E5%97%8E%EF%BC%9F%E6%96%B0%E5%83%B9%E6%A0%BC%E3%80%81Claude%20%E8%A8%88%E8%B2%BB%E8%88%87%20OpenAI%20%E6%A8%A1%E5%9E%8B%E4%B8%80%E6%AC%A1%E7%9C%8B%20https%3A%2F%2Fblog.6yuwei.com%2F2026%2F12%2F10%2FCursor-%25E6%2594%25B9%25E5%2590%258D-Grok-Build%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-threads" title="Share on Threads" aria-label="Share on Threads">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M12.186 24C5.467 24 0 18.533 0 11.814 0 5.094 5.467 0 12.186 0c6.72 0 12.187 5.094 12.187 11.814 0 4.636-2.617 8.356-6.84 9.718-.518.167-1.077-.123-1.244-.641-.167-.518.123-1.077.641-1.244 3.51-1.132 5.688-4.225 5.688-8.1 0-5.656-4.597-10.059-10.432-10.059-5.835 0-10.432 4.403-10.432 10.059 0 5.655 4.597 10.058 10.432 10.058 3.57 0 6.643-1.636 8.225-4.379.288-.498.92-.667 1.418-.38.498.288.667.92.38 1.418-1.92 3.329-5.654 5.318-10.023 5.318zm.134-7.487c-2.454 0-4.444-1.99-4.444-4.444s1.99-4.444 4.444-4.444c2.454 0 4.444 1.99 4.444 4.444 0 .484-.393.877-.877.877s-.877-.393-.877-.877c0-1.483-1.208-2.69-2.69-2.69-1.483 0-2.69 1.207-2.69 2.69s1.207 2.69 2.69 2.69c.484 0 .877.393.877.877s-.393.877-.877.877z"/>
+        </svg>
+        <span>Threads</span>
+      </a>
+      <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F12%2F10%2FCursor-%25E6%2594%25B9%25E5%2590%258D-Grok-Build%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-line" title="Share on LINE" aria-label="Share on LINE">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33v-2.95c0-.349.28-.63.628-.63.349 0 .627.281.627.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+        </svg>
+        <span>LINE</span>
+      </a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F12%2F10%2FCursor-%25E6%2594%25B9%25E5%2590%258D-Grok-Build%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-facebook" title="Share on Facebook" aria-label="Share on Facebook">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+      <a href="https://twitter.com/intent/tweet?text=Cursor%20%E6%94%B9%E5%90%8D%20Grok%20Build%EF%BC%9A%E8%88%8A%E6%96%B9%E6%A1%88%E9%82%84%E8%83%BD%E7%94%A8%E5%97%8E%EF%BC%9F%E6%96%B0%E5%83%B9%E6%A0%BC%E3%80%81Claude%20%E8%A8%88%E8%B2%BB%E8%88%87%20OpenAI%20%E6%A8%A1%E5%9E%8B%E4%B8%80%E6%AC%A1%E7%9C%8B&url=https%3A%2F%2Fblog.6yuwei.com%2F2026%2F12%2F10%2FCursor-%25E6%2594%25B9%25E5%2590%258D-Grok-Build%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-twitter" title="Share on X" aria-label="Share on X">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>X</span>
+      </a>
+    
+
+    <!-- 原生分享（行動裝置自動啟用） -->
+    <button type="button" class="share-btn share-btn-native" data-action="native-share" data-title="Cursor 改名 Grok Build：舊方案還能用嗎？新價格、Claude 計費與 OpenAI 模型一次看" data-url="https://blog.6yuwei.com/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/" title="分享文章" aria-label="分享文章" style="display: none;">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span>分享文章...</span>
+    </button>
+  </div>
+</div>
+      
+      <div class="clearfix"></div>
+    </footer>
+    
+      
+
+<div class="related-posts" data-rel-source="/2026/12/10/Cursor-%E6%94%B9%E5%90%8D-Grok-Build/">
+  <h3 class="related-posts-title">相關文章</h3>
+  <div class="related-posts-grid">
+    
+      <div class="related-post-card">
+        <a href="/2026/11/26/Command-Code-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/" class="related-post-link"
+           data-rel-title="Command Code 方案性價比分析：Go、GOAT、MOAT 怎麼搭最省錢？"
+           data-rel-path="/2026/11/26/Command-Code-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/"
+           data-rel-tag="AI"
+           data-rel-position="1">
+          <div class="related-post-cover">
+            
+              <img src="/2026/11/26/Command-Code-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/cover.jpg?v=6f9265cc" alt="Command Code 方案性價比分析：Go、GOAT、MOAT 怎麼搭最省錢？" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Command Code 方案性價比分析：Go、GOAT、MOAT 怎麼搭最省錢？</h4>
+            
+              <time class="related-post-date">2026-11-26</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/2026/08/09/Claude-Code-%E8%B7%A8%E5%B7%A5%E4%BD%9C%E9%9A%8E%E6%AE%B5%E8%A8%8A%E6%81%AF%EF%BC%9A%E8%AE%93%E4%B8%8D%E5%90%8C-Session-%E4%BA%92%E7%9B%B8%E5%82%B3%E8%A9%B1%E7%9A%84%E5%AE%8C%E6%95%B4%E7%94%A8%E6%B3%95/" class="related-post-link"
+           data-rel-title="Claude Code 跨 Session 溝通：/list-agents 列出 Session 並互傳訊息"
+           data-rel-path="/2026/08/09/Claude-Code-%E8%B7%A8%E5%B7%A5%E4%BD%9C%E9%9A%8E%E6%AE%B5%E8%A8%8A%E6%81%AF%EF%BC%9A%E8%AE%93%E4%B8%8D%E5%90%8C-Session-%E4%BA%92%E7%9B%B8%E5%82%B3%E8%A9%B1%E7%9A%84%E5%AE%8C%E6%95%B4%E7%94%A8%E6%B3%95/"
+           data-rel-tag="AI"
+           data-rel-position="2">
+          <div class="related-post-cover">
+            
+              <img src="/2026/08/09/Claude-Code-%E8%B7%A8%E5%B7%A5%E4%BD%9C%E9%9A%8E%E6%AE%B5%E8%A8%8A%E6%81%AF%EF%BC%9A%E8%AE%93%E4%B8%8D%E5%90%8C-Session-%E4%BA%92%E7%9B%B8%E5%82%B3%E8%A9%B1%E7%9A%84%E5%AE%8C%E6%95%B4%E7%94%A8%E6%B3%95/cover.jpg?v=49ab829e" alt="Claude Code 跨 Session 溝通：/list-agents 列出 Session 並互傳訊息" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Claude Code 跨 Session 溝通：/list-agents 列出 Session 並互傳訊息</h4>
+            
+              <time class="related-post-date">2026-08-09</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/2026/08/21/%E7%94%A8-GCP-300-%E7%BE%8E%E9%87%91%E5%85%8D%E8%B2%BB%E9%A1%8D%E5%BA%A6%EF%BC%8C%E5%9C%A8-OpenCode-%E7%88%BD%E7%94%A8-Gemini-%E6%9C%80%E6%96%B0%E6%A8%A1%E5%9E%8B/" class="related-post-link"
+           data-rel-title="OpenCode 串接 Gemini 實作教學：用 GCP 300 美金試用金跑 Agent Platform"
+           data-rel-path="/2026/08/21/%E7%94%A8-GCP-300-%E7%BE%8E%E9%87%91%E5%85%8D%E8%B2%BB%E9%A1%8D%E5%BA%A6%EF%BC%8C%E5%9C%A8-OpenCode-%E7%88%BD%E7%94%A8-Gemini-%E6%9C%80%E6%96%B0%E6%A8%A1%E5%9E%8B/"
+           data-rel-tag="AI"
+           data-rel-position="3">
+          <div class="related-post-cover">
+            
+              <img src="/2026/08/21/%E7%94%A8-GCP-300-%E7%BE%8E%E9%87%91%E5%85%8D%E8%B2%BB%E9%A1%8D%E5%BA%A6%EF%BC%8C%E5%9C%A8-OpenCode-%E7%88%BD%E7%94%A8-Gemini-%E6%9C%80%E6%96%B0%E6%A8%A1%E5%9E%8B/cover.jpg?v=4690a881" alt="OpenCode 串接 Gemini 實作教學：用 GCP 300 美金試用金跑 Agent Platform" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">OpenCode 串接 Gemini 實作教學：用 GCP 300 美金試用金跑 Agent Platform</h4>
+            
+              <time class="related-post-date">2026-08-21</time>
+            
+          </div>
+        </a>
+      </div>
+    
+  </div>
+</div>
+
+
+    
+  </div>
+</article>
+
+
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+
+  <div class="search">
+  <button type="button" class="search-trigger" aria-label="搜尋">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">搜尋</span>
+    <kbd class="search-trigger__kbd" data-kbd-shortcut>&#8984;K</kbd>
+  </button>
+</div>
+
+  
+    <aside class="widget site-ad site-ad--sidebar" aria-label="廣告"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="6279943553" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">廣告</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  
+
+  
+<div class="widget tag category-summary">
+  <h3 class="title">分類</h3>
+  <ul class="entry">
+  
+    <li><a href="/categories/AI/">AI</a><small>9</small></li>
+  
+    <li><a href="/categories/AI-%E5%B7%A5%E5%85%B7/">AI 工具</a><small>5</small></li>
+  
+    <li><a href="/categories/AI-%E7%A7%91%E6%8A%80/">AI 科技</a><small>43</small></li>
+  
+    <li><a href="/categories/%E4%BC%BA%E6%9C%8D%E5%99%A8%E8%88%87%E6%9E%B6%E7%AB%99/">伺服器與架站</a><small>2</small></li>
+  
+    <li><a href="/categories/%E5%89%8D%E7%AB%AF%E9%96%8B%E7%99%BC/">前端開發</a><small>11</small></li>
+  
+    <li><a href="/categories/AI/%E6%95%88%E7%8E%87%E5%B7%A5%E5%85%B7/">效率工具</a><small>1</small></li>
+  
+    <li><a href="/categories/%E6%97%A5%E6%9C%AC%E6%97%85%E9%81%8A/">日本旅遊</a><small>1</small></li>
+  
+    <li><a href="/categories/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/">日語學習</a><small>8</small></li>
+  
+    <li><a href="/categories/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC/">獨立開發</a><small>5</small></li>
+  
+    <li><a href="/categories/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC%E8%80%85/">獨立開發者</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%8E%A9%E5%85%B7%E8%88%87%E6%A1%8C%E9%81%8A/">玩具與桌遊</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB/">生活</a><small>2</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB%E6%B6%88%E8%B2%BB/">生活消費</a><small>2</small></li>
+  
+    <li><a href="/categories/%E7%94%9F%E6%B4%BB%E9%9A%A8%E7%AD%86/">生活隨筆</a><small>4</small></li>
+  
+    <li><a href="/categories/%E7%94%A2%E5%93%81%E9%81%8B%E7%87%9F/">產品運營</a><small>1</small></li>
+  
+    <li><a href="/categories/%E7%A7%91%E6%8A%80%E8%B6%A8%E5%8B%A2/">科技趨勢</a><small>1</small></li>
+  
+    <li><a href="/categories/%E8%A7%80%E9%BB%9E%E8%88%87%E6%80%9D%E7%B6%AD/">觀點與思維</a><small>1</small></li>
+  
+    <li><a href="/categories/%E8%B3%87%E8%A8%8A%E5%AE%89%E5%85%A8/">資訊安全</a><small>3</small></li>
+  
+    <li><a href="/categories/%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B/">軟體工程</a><small>2</small></li>
+  
+    <li><a href="/categories/%E9%81%8A%E6%88%B2%E6%94%BB%E7%95%A5/">遊戲攻略</a><small>1</small></li>
+  
+    <li><a href="/categories/%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC/">遊戲開發</a><small>9</small></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/categories/">查看所有分類</a>
+</div>
+
+
+  
+
+  
+<div class="widget tag tag-summary">
+  <h3 class="title">常用標籤</h3>
+  <ul class="entry tag-summary__list">
+  
+    <li><a href="/tags/AI/"><span>AI</span><small>65</small></a></li>
+  
+    <li><a href="/tags/%E7%8D%A8%E7%AB%8B%E9%96%8B%E7%99%BC%E8%80%85/"><span>獨立開發者</span><small>20</small></a></li>
+  
+    <li><a href="/tags/AI-Agent/"><span>AI Agent</span><small>20</small></a></li>
+  
+    <li><a href="/tags/Claude/"><span>Claude</span><small>19</small></a></li>
+  
+    <li><a href="/tags/%E9%96%8B%E7%99%BC%E5%B7%A5%E5%85%B7/"><span>開發工具</span><small>16</small></a></li>
+  
+    <li><a href="/tags/Codex/"><span>Codex</span><small>16</small></a></li>
+  
+    <li><a href="/tags/%E5%89%8D%E7%AB%AF%E9%96%8B%E7%99%BC/"><span>前端開發</span><small>14</small></a></li>
+  
+    <li><a href="/tags/OpenAI/"><span>OpenAI</span><small>14</small></a></li>
+  
+    <li><a href="/tags/Claude-Code/"><span>Claude Code</span><small>12</small></a></li>
+  
+    <li><a href="/tags/JavaScript/"><span>JavaScript</span><small>10</small></a></li>
+  
+    <li><a href="/tags/ChatGPT/"><span>ChatGPT</span><small>9</small></a></li>
+  
+    <li><a href="/tags/%E6%97%A5%E8%AA%9E%E5%AD%B8%E7%BF%92/"><span>日語學習</span><small>8</small></a></li>
+  
+    <li><a href="/tags/%E9%81%8A%E6%88%B2%E9%96%8B%E7%99%BC/"><span>遊戲開發</span><small>8</small></a></li>
+  
+    <li><a href="/tags/%E8%BB%9F%E9%AB%94%E5%B7%A5%E7%A8%8B/"><span>軟體工程</span><small>7</small></a></li>
+  
+    <li><a href="/tags/Anthropic/"><span>Anthropic</span><small>7</small></a></li>
+  
+    <li><a href="/tags/LLM/"><span>LLM</span><small>7</small></a></li>
+  
+    <li><a href="/tags/Artificial-Analysis/"><span>Artificial Analysis</span><small>5</small></a></li>
+  
+    <li><a href="/tags/%E5%8F%B0%E7%81%A3/"><span>台灣</span><small>4</small></a></li>
+  
+    <li><a href="/tags/%E5%85%8D%E8%B2%BB%E8%B3%87%E6%BA%90/"><span>免費資源</span><small>4</small></a></li>
+  
+    <li><a href="/tags/Cursor/"><span>Cursor</span><small>4</small></a></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/tags/">查看所有標籤</a>
+</div>
+
+
+  
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="alignleft">
+  
+  &copy; 2026 <a class="copyright" target="_blank" rel="noopener" href="https://6yuwei.com">6yuwei</a>
+  
+</div>
+
+<div class="alignright"><a class="rss-link" href="/rss.xml">RSS 訂閱</a></div>
+
+<div class="clearfix"></div>
+</footer>
+  <script>window.BLOG_I18N = {"copyCode":"複製","codeCopied":"已複製","toastCodeCopied":"已複製程式碼至剪貼簿","copyLinkLabel":"複製連結","linkCopied":"已複製文章連結","headingCopied":"已複製章節連結","tocTitle":"目次","searchLoading":"載入中...","searchEmpty":"輸入關鍵字開始搜尋...","searchNoResults":"找不到符合「%s」的相關文章","tableScrollLabel":"表格，可左右捲動","tableScrollHint":"左右滑動查看完整表格；鍵盤可使用方向鍵。"};</script>
+<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="search-modal__backdrop" data-action="close-search"></div>
+  <div class="search-modal__card">
+    <header class="search-modal__header">
+      <span class="search-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-modal__input"
+        placeholder="搜尋文章標題、標籤或關鍵字..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-autocomplete="list"
+        aria-controls="search-results"
+      >
+      <button type="button" class="search-modal__close" data-action="close-search" aria-label="Close">
+        <kbd class="search-modal__kbd-esc">ESC</kbd>
+      </button>
+    </header>
+    <div id="search-results" class="search-modal__body" role="listbox">
+      <div class="search-modal__empty-hint">輸入關鍵字開始搜尋...</div>
+    </div>
+    <footer class="search-modal__footer">
+      <div class="search-modal__shortcuts">
+        <span class="search-modal__shortcut"><kbd>↑</kbd><kbd>↓</kbd></span>
+        <span class="search-modal__shortcut"><kbd>↵</kbd></span>
+        <span class="search-modal__shortcut"><kbd>ESC</kbd></span>
+      </div>
+      <div class="search-modal__hint-text">按 ESC 關閉，↑↓ 選擇，Enter 開啟</div>
+    </footer>
+  </div>
+</div>
+<div id="blog-toast" class="blog-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/js/custom.js?v=260923-2"></script>
+
+
+<script defer src="/js/jquery-3.4.1.min.js"></script>
+<script defer src="/js/jquery.imagesloaded.min.js"></script>
+<script defer src="/js/gallery.js?v=260526-1"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+<script defer src="/fancybox/jquery.fancybox.pack.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  if (window.jQuery && jQuery.fn.fancybox) {
+    jQuery('.fancybox').fancybox();
+  }
+});
+</script>
+
+
+<script>
+(function(){
+  function initMermaid(){
+    var els = document.querySelectorAll('.mermaid');
+    if (!els || !els.length) return;
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+    script.crossOrigin = 'anonymous';
+    script.onload = function(){
+      if (!window.mermaid) return;
+
+      // 初始化 Mermaid
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: 'Noto Sans TC, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          fontSize: '15px',
+          primaryColor: '#f0f9ff',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#0284c7',
+          lineColor: '#334155',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#ffffff',
+          edgeLabelBackground: '#ffffff',
+          clusterBkg: '#f8fafc',
+          clusterBorder: '#94a3b8',
+          nodeBorder: '#0284c7',
+          mainBkg: '#f0f9ff'
+        },
+        flowchart: {
+          useMaxWidth: false,
+          htmlLabels: true,
+          curve: 'basis',
+          nodeSpacing: 25,
+          rankSpacing: 35
+        }
+      });
+
+      // 執行渲染
+      window.mermaid.run({
+        querySelector: '.mermaid'
+      }).then(function(){
+        // 渲染完成後掛載外層卡片與純按鈕縮放工具列
+        els.forEach(function(el){
+          var svg = el.querySelector('svg');
+          if (!svg) return;
+
+          var box = document.createElement('div');
+          box.className = 'mermaid-box';
+
+          var header = document.createElement('div');
+          header.className = 'mermaid-header';
+          header.innerHTML = `
+            <span class="mermaid-title">架構流程圖</span>
+            <div class="mermaid-tools">
+              <span class="zoom-level">100%</span>
+              <button class="mermaid-btn btn-zoom-in" title="放大">＋ 放大</button>
+              <button class="mermaid-btn btn-zoom-out" title="縮小">－ 縮小</button>
+              <button class="mermaid-btn btn-reset" title="重置">↺ 重置</button>
+            </div>
+          `;
+
+          var viewport = document.createElement('div');
+          viewport.className = 'mermaid-viewport';
+
+          el.parentNode.insertBefore(box, el);
+          viewport.appendChild(el);
+          box.appendChild(header);
+          box.appendChild(viewport);
+
+          var currentScale = 1.0;
+          var zoomLevelText = header.querySelector('.zoom-level');
+
+          function applyScale(newScale){
+            currentScale = Math.min(Math.max(newScale, 0.75), 2.5);
+            svg.style.transform = 'scale(' + currentScale + ')';
+            svg.style.transformOrigin = 'top center';
+            svg.style.transition = 'transform 0.15s ease';
+            zoomLevelText.textContent = Math.round(currentScale * 100) + '%';
+          }
+
+          header.querySelector('.btn-zoom-in').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale + 0.25);
+          });
+          header.querySelector('.btn-zoom-out').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale - 0.25);
+          });
+          header.querySelector('.btn-reset').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(1.0);
+          });
+        });
+      }).catch(function(err){
+        console.error('Mermaid render error:', err);
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMermaid);
+  } else {
+    initMermaid();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function initCharts(){
+    if (!document.querySelector('.blog-chart')) return;
+    var script = document.createElement('script');
+    script.src = '/js/blog-charts.js?v=261126-1';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCharts);
+  } else {
+    initCharts();
+  }
+})();
+</script>
+
+</body>
+</html>
