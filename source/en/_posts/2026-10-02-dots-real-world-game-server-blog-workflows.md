@@ -254,4 +254,4 @@ Replace the sample material and deadlines with yours, and add where to put the r
 
 *The call card illustrates the interface, not execution of these 18 scenarios.*
 
-Start with a task whose sources and outputs are easy to check. Once the approach fits your needs, add follow-through or tracking settings. For launch background, see the [OpenAI DevDay 2026 recap](/en/2026/09/30/openai-devday-2026-announcements/).
+Start with a task whose sources and outputs are easy to check. Once the approach fits your needs, add follow-through or tracking settings. For launch background, see the [OpenAI DevDay 2026 recap](/en/2026/09/30/openai-devday-2026-announcements/). To see how Dots compares with Meta Muse and xAI Grok Bot, read [Muse vs Grok Bot vs Dots](/en/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/).

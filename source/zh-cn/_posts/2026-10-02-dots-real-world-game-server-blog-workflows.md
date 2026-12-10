@@ -254,4 +254,4 @@ Dots 可以通过 Codex、已连接的工具和自己的云端电脑处理工作
 
 *通话小卡是界面示意，不是这 18 个场景的执行记录。*
 
-先选一件资料清楚、容易验收的任务，确认方法符合需求后，再接上后续工作或跟踪设置。想了解产品发布背景，可以阅读 [OpenAI DevDay 2026 汇总](/zh-cn/2026/09/30/openai-devday-2026-announcements/)。
+先选一件资料清楚、容易验收的任务，确认方法符合需求后，再接上后续工作或跟踪设置。想了解产品发布背景，可以阅读 [OpenAI DevDay 2026 汇总](/zh-cn/2026/09/30/openai-devday-2026-announcements/)；想了解 Dots 和 Meta Muse、xAI Grok Bot 的区别，见 [三款 AI 智能体对比](/zh-cn/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/)。

@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
+    <loc>https://blog.6yuwei.com/en/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/</loc>
+
+    <lastmod>2026-12-10</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/en/2026/12/10/meta-muse-taiwan-launch-threads-instagram-facebook/</loc>
 
     <lastmod>2026-12-10</lastmod>
@@ -20,7 +29,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/12/03/custom-card-pack-generator-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/12/07/christmas-gift-exchange-secret-santa-guide/</loc>
 
     <lastmod>2026-12-07</lastmod>
 
@@ -29,7 +38,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/12/07/christmas-gift-exchange-secret-santa-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/12/03/custom-card-pack-generator-guide/</loc>
 
     <lastmod>2026-12-07</lastmod>
 
@@ -290,7 +299,16 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2023/11/07/ai-tools-learn-japanese/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/06/18/claude-codex-usage-limits-guide/</loc>
+
+    <lastmod>2026-10-19</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://blog.6yuwei.com/en/2026/08/18/aseprite-extensions-pixel-art-workflow/</loc>
 
     <lastmod>2026-10-19</lastmod>
 
@@ -308,16 +326,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/06/18/claude-codex-usage-limits-guide/</loc>
-
-    <lastmod>2026-10-19</lastmod>
-
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://blog.6yuwei.com/en/2026/08/18/aseprite-extensions-pixel-art-workflow/</loc>
+    <loc>https://blog.6yuwei.com/en/2023/11/07/ai-tools-learn-japanese/</loc>
 
     <lastmod>2026-10-19</lastmod>
 
@@ -389,7 +398,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/10/07/ai-app-planning-prd-mvp-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/10/07/ai-game-planning-gdd-prototype-guide/</loc>
 
     <lastmod>2026-10-06</lastmod>
 
@@ -398,7 +407,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/10/07/ai-game-planning-gdd-prototype-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/10/07/ai-app-planning-prd-mvp-guide/</loc>
 
     <lastmod>2026-10-06</lastmod>
 

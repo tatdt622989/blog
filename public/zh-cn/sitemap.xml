@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/</loc>
+
+    <lastmod>2026-12-10</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/12/10/meta-muse-taiwan-launch-threads-instagram-facebook/</loc>
 
     <lastmod>2026-12-10</lastmod>
@@ -83,7 +92,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/08/09/claude-code-cross-session-messaging/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/05/06/claude-code-vs-codex-vs-cursor/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -92,7 +101,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/05/06/claude-code-vs-codex-vs-cursor/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/08/09/claude-code-cross-session-messaging/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -137,15 +146,6 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/08/17/artificial-analysis-definitive-guide-llm-selection/</loc>
-
-    <lastmod>2026-11-24</lastmod>
-
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/08/21/gcp-300-credit-opencode-gemini/</loc>
 
     <lastmod>2026-11-24</lastmod>
@@ -155,7 +155,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/claude-banked-reset-guide/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/08/17/artificial-analysis-definitive-guide-llm-selection/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -165,6 +165,15 @@
 
   <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/google-cloud-300-free-trial-guide/</loc>
+
+    <lastmod>2026-11-24</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/claude-banked-reset-guide/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -290,7 +299,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2023/11/07/ai-tools-learn-japanese/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2024/06/08/asia-vps-contabo-review/</loc>
 
     <lastmod>2026-10-19</lastmod>
 
@@ -299,7 +308,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2024/06/08/asia-vps-contabo-review/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2023/11/07/ai-tools-learn-japanese/</loc>
 
     <lastmod>2026-10-19</lastmod>
 

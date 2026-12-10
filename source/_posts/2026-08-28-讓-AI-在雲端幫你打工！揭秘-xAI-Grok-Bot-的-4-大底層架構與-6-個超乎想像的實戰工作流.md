@@ -139,6 +139,8 @@ Grok Bot 支援審核提示與 Auto Review 規則，但不能假設所有高風�
 
 ### 相關延伸閱讀
 
+- [Muse、Grok Bot、Dots 怎麼選？三款 AI 代理比較](/2026/12/10/Muse-Grok-Bot-Dots-比較/)
+- [Meta Muse 台灣上架：跟 Threads、IG、Facebook 什麼關係？](/2026/12/10/Meta-Muse-台灣上架/)
 - [Grok 4.6 進入 Grok Build：長時間開發工作流有什麼改變？](/2026/08/13/Grok-4-6-進入-Grok-Build：長時間開發工作流有什麼改變？/)
 - [告別 Vibe Coding！Agentic SDLC 完整架構解析：從狀態機、驗證閘門到熱門開源專案實戰](/2026/08/24/告別-Vibe-Coding！Agentic-SDLC-完整架構解析：從狀態機、驗證閘門到熱門開源專案實戰/)
 - [AI coding 工具比較：Claude Code、Codex、Cursor 怎麼選？](/2026/05/06/AI-coding-工具比較：Claude-Code、Codex、Cursor-怎麼選？/)

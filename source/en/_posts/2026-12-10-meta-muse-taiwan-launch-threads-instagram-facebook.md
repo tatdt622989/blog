@@ -116,7 +116,7 @@ Muse won't post for you, but it can read your Meta accounts and run scheduled ta
 4. **Send social traffic to your site**: ask Muse to rewrite each new blog post into a Threads thread, an Instagram caption, and a Facebook Page post, each with its own hook. Social media brings the reach; the link brings readers back to your site.
 5. **Track products and promotions**: online sellers can have Muse watch prices of similar products on momo or Shopee and notify them when something changes.
 
-If you already draft posts with ChatGPT or Claude, what Muse adds is that **it can see your Meta account content**, so you no longer paste saves or screenshots into it by hand.
+If you already draft posts with ChatGPT or Claude, what Muse adds is that **it can see your Meta account content**, so you no longer paste saves or screenshots into it by hand. xAI's Grok Bot and OpenAI's Dots also work on their own in the cloud; see [Muse vs Grok Bot vs Dots](/en/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/) for pricing, social integration, and which to pick.
 
 ## Privacy: three settings to change before you start
 

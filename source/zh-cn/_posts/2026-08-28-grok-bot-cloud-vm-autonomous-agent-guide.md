@@ -137,6 +137,8 @@ Grok Bot 内置了前置审核提示与 Auto Review 自动化风控规则，但�
 
 ### 推荐延伸阅读
 
+- [Muse、Grok Bot、Dots 怎么选？三款 AI 智能体对比](/zh-cn/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/)
+- [Meta Muse 台湾上线：和 Threads、Instagram、Facebook 是什么关系？](/zh-cn/2026/12/10/meta-muse-taiwan-launch-threads-instagram-facebook/)
 - [Grok 4.6 进入 Grok Build：长时间开发工作流有什么改变？](/2026/08/13/Grok-4-6-進入-Grok-Build：長時間開發工作流有什麼改變？/)
 - [告别 Vibe Coding！Agentic SDLC 完整架构解析：从状态机、验证闸门到热门开源项目实战](/2026/08/24/告別-Vibe-Coding！Agentic-SDLC-完整架構解析：從狀態機、驗證閘門到熱門開源專案實戰/)
 - [AI coding 工具深度横评：Claude Code、Codex、Cursor 怎么选？](/2026/05/06/AI-coding-工具比較：Claude-Code、Codex、Cursor-怎麼選？/)

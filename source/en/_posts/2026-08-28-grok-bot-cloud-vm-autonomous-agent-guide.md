@@ -140,6 +140,8 @@ Mastering this new paradigm is less about writing clever prompts and more about 
 
 ### Related Reading
 
+- [Muse vs Grok Bot vs Dots: Comparing Three AI Agents](/en/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/)
+- [Meta Muse Launches in Taiwan: How It Connects to Threads, Instagram, and Facebook](/en/2026/12/10/meta-muse-taiwan-launch-threads-instagram-facebook/)
 - [Grok 4.6 in Grok Build: How Does It Change Long-Running Development Workflows?](/en/2026/08/13/grok-4-6-in-grok-build-long-running-workflows/)
 - [Building an AI-Powered Game Audio Pipeline: Local Open-Source SFX & Suno BGM Automation](/en/2026/08/27/indie-game-ai-audio-workflow/)
 - [AI Coding Tool Comparison: Claude Code vs. Codex vs. Cursor](/en/2026/05/06/claude-code-vs-codex-vs-cursor/)

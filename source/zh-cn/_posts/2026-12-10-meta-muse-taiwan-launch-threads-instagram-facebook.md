@@ -116,7 +116,7 @@ Muse 不会替你发帖，但它能读取你的 Meta 账号内容，还能在后
 4. **把社媒流量导回网站**：让 Muse 把博客或官网的新文章改写成 Threads 长串、Instagram 配文、Facebook 主页帖子三个版本，每个版本用不同的开头钩子。社媒负责曝光，链接负责把读者带回网站。
 5. **监控商品与活动**：电商卖家可以让 Muse 盯着 momo、虾皮上同类商品的价格，有变化再通知你，省去每天手动查看。
 
-如果你原本就用 ChatGPT 或 Claude 写文案，Muse 多出来的能力是**它能直接看到你的 Meta 账号内容**，不用每次手动粘贴收藏或截图给它。
+如果你原本就用 ChatGPT 或 Claude 写文案，Muse 多出来的能力是**它能直接看到你的 Meta 账号内容**，不用每次手动粘贴收藏或截图给它。同样能在云端自主干活的还有 xAI 的 Grok Bot 和 OpenAI 的 Dots，三者的价格、社媒打通和选型建议见 [Muse、Grok Bot、Dots 对比](/zh-cn/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/)。
 
 ## 隐私设置：上手前先调好三件事
 
