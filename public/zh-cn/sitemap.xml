@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/12/10/meta-muse-taiwan-launch-threads-instagram-facebook/</loc>
+
+    <lastmod>2026-12-10</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/12/10/cursor-renamed-grok-build-plans-pricing/</loc>
 
     <lastmod>2026-12-09</lastmod>
@@ -74,7 +83,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/05/06/claude-code-vs-codex-vs-cursor/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/08/09/claude-code-cross-session-messaging/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -83,7 +92,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/08/09/claude-code-cross-session-messaging/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/05/06/claude-code-vs-codex-vs-cursor/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -596,6 +605,15 @@
   </url>
 
   <url>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/08/26/vibe-coding-pr-review-engineering-shift/</loc>
+
+    <lastmod>2026-08-29</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/08/28/grok-bot-cloud-vm-autonomous-agent-guide/</loc>
 
     <lastmod>2026-08-29</lastmod>
@@ -606,15 +624,6 @@
 
   <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/08/27/indie-game-ai-audio-workflow/</loc>
-
-    <lastmod>2026-08-29</lastmod>
-
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/08/26/vibe-coding-pr-review-engineering-shift/</loc>
 
     <lastmod>2026-08-29</lastmod>
 
@@ -652,7 +661,7 @@
 
   <url>
     <loc>https://blog.6yuwei.com/zh-cn/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
