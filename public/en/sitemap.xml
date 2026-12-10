@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
+    <loc>https://blog.6yuwei.com/en/2026/12/11/claude-duet-taiwan-availability-setup-guide/</loc>
+
+    <lastmod>2026-12-10</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/en/2026/12/10/muse-vs-grok-bot-vs-dots-ai-agent-comparison/</loc>
 
     <lastmod>2026-12-10</lastmod>
@@ -29,7 +38,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/12/07/christmas-gift-exchange-secret-santa-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/12/03/custom-card-pack-generator-guide/</loc>
 
     <lastmod>2026-12-07</lastmod>
 
@@ -38,7 +47,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/12/03/custom-card-pack-generator-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/12/07/christmas-gift-exchange-secret-santa-guide/</loc>
 
     <lastmod>2026-12-07</lastmod>
 
@@ -119,7 +128,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/10/21/nodejs-october-2026-security-analysis/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/10/21/php-critical-vulnerabilities-japan-shutdowns-2026/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -128,7 +137,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/10/21/php-critical-vulnerabilities-japan-shutdowns-2026/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/10/21/nodejs-october-2026-security-analysis/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -164,7 +173,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/10/19/claude-banked-reset-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/10/19/google-cloud-300-free-trial-guide/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -173,7 +182,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/10/19/google-cloud-300-free-trial-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/10/19/claude-banked-reset-guide/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -299,24 +308,6 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/06/18/claude-codex-usage-limits-guide/</loc>
-
-    <lastmod>2026-10-19</lastmod>
-
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://blog.6yuwei.com/en/2026/08/18/aseprite-extensions-pixel-art-workflow/</loc>
-
-    <lastmod>2026-10-19</lastmod>
-
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
     <loc>https://blog.6yuwei.com/en/2024/06/08/asia-vps-contabo-review/</loc>
 
     <lastmod>2026-10-19</lastmod>
@@ -327,6 +318,24 @@
 
   <url>
     <loc>https://blog.6yuwei.com/en/2023/11/07/ai-tools-learn-japanese/</loc>
+
+    <lastmod>2026-10-19</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://blog.6yuwei.com/en/2026/06/18/claude-codex-usage-limits-guide/</loc>
+
+    <lastmod>2026-10-19</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://blog.6yuwei.com/en/2026/08/18/aseprite-extensions-pixel-art-workflow/</loc>
 
     <lastmod>2026-10-19</lastmod>
 
@@ -488,7 +497,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/09/22/open-source-ai-image-models-selection-guide/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/09/23/gpt-6-sol-luna-pricing-aa-review/</loc>
 
     <lastmod>2026-09-23</lastmod>
 
@@ -497,7 +506,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/en/2026/09/23/gpt-6-sol-luna-pricing-aa-review/</loc>
+    <loc>https://blog.6yuwei.com/en/2026/09/22/open-source-ai-image-models-selection-guide/</loc>
 
     <lastmod>2026-09-23</lastmod>
 
@@ -623,6 +632,15 @@
   </url>
 
   <url>
+    <loc>https://blog.6yuwei.com/en/2026/08/27/indie-game-ai-audio-workflow/</loc>
+
+    <lastmod>2026-08-29</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/en/2026/08/26/vibe-coding-pr-review-engineering-shift/</loc>
 
     <lastmod>2026-08-29</lastmod>
@@ -633,15 +651,6 @@
 
   <url>
     <loc>https://blog.6yuwei.com/en/2026/08/28/grok-bot-cloud-vm-autonomous-agent-guide/</loc>
-
-    <lastmod>2026-08-29</lastmod>
-
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://blog.6yuwei.com/en/2026/08/27/indie-game-ai-audio-workflow/</loc>
 
     <lastmod>2026-08-29</lastmod>
 
