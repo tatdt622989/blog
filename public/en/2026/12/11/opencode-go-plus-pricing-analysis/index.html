@@ -1,0 +1,1022 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  
+  <title>OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most? | 6yuwei</title>
+  
+  <meta name="author" content="6yuwei">
+  <meta name="description" content="OpenCode Go $10 vs Go Plus $40 vs pay-as-you-go: shared quota math, 5-hour and weekly caps, model multipliers, and when Go Plus pays off.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/">
+  
+  <link rel="alternate" hreflang="zh-TW" href="https://blog.6yuwei.com/2026/12/11/OpenCode-Go-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/">
+  
+  <link rel="alternate" hreflang="zh-CN" href="https://blog.6yuwei.com/zh-cn/2026/12/11/opencode-go-plus-pricing-analysis/">
+  
+  <link rel="alternate" hreflang="en" href="https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/">
+  
+  <link rel="alternate" hreflang="x-default" href="https://blog.6yuwei.com/2026/12/11/OpenCode-Go-%E6%96%B9%E6%A1%88%E6%80%A7%E5%83%B9%E6%AF%94%E5%88%86%E6%9E%90/">
+  
+
+  <meta property="og:title" content="OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?"/>
+  <meta property="og:description" content="OpenCode Go $10 vs Go Plus $40 vs pay-as-you-go: shared quota math, 5-hour and weekly caps, model multipliers, and when Go Plus pays off."/>
+  <meta property="og:site_name" content="6yuwei"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/"/>
+  <meta property="og:locale" content="en_US"/>
+  
+  <meta property="og:locale:alternate" content="zh_TW"/>
+  
+  <meta property="og:locale:alternate" content="zh_CN"/>
+  
+  <meta property="og:image" content="https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/cover.jpg?v=4587fafb" />
+  <meta property="og:image:alt" content="OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?" />
+  
+  <meta property="article:published_time" content="2026-12-11T10:20:00.000Z" />
+  <meta property="article:modified_time" content="2026-12-11T10:20:00.000Z" />
+  <meta property="article:section" content="AI Tools" />
+  
+  <meta property="article:tag" content="AI" />
+  
+  <meta property="article:tag" content="AI Agent" />
+  
+  <meta property="article:tag" content="Developer Tools" />
+  
+  <meta property="article:tag" content="LLM" />
+  
+  <meta property="article:tag" content="Indie Developer" />
+  
+  <meta property="article:tag" content="OpenCode" />
+  
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?">
+  <meta name="twitter:description" content="OpenCode Go $10 vs Go Plus $40 vs pay-as-you-go: shared quota math, 5-hour and weekly caps, model multipliers, and when Go Plus pays off.">
+  <meta name="twitter:image" content="https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/cover.jpg?v=4587fafb">
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","mainEntityOfPage":"https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/","url":"https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/","headline":"OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?","description":"OpenCode Go $10 vs Go Plus $40 vs pay-as-you-go: shared quota math, 5-hour and weekly caps, model multipliers, and when Go Plus pays off.","datePublished":"2026-12-11T10:20:00.000Z","dateModified":"2026-12-11T10:20:00.000Z","inLanguage":"en","articleSection":"AI Tools","keywords":"AI, AI Agent, Developer Tools, LLM, Indie Developer, OpenCode","author":[{"@type":"Person","name":"6yuwei","url":"https://blog.6yuwei.com/en/"}],"publisher":{"@type":"Organization","name":"6yuwei","url":"https://blog.6yuwei.com/en/","logo":{"@type":"ImageObject","url":"https://blog.6yuwei.com/img/logo.png","width":596,"height":230}},"image":["https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/cover.jpg"]}</script>
+  
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://blog.6yuwei.com/en/"},{"@type":"ListItem","position":2,"name":"AI Tools","item":"https://blog.6yuwei.com/en/categories/AI-Tools/"},{"@type":"ListItem","position":3,"name":"OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?","item":"https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/"}]}</script>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap">
+  </noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  </noscript>
+
+  <script>
+  (function(){
+    var callbacks = [];
+    var loaded = false;
+    window.loadBlogThirdParty = function(callback){
+      if (loaded) {
+        callback();
+      } else {
+        callbacks.push(callback);
+      }
+    };
+    function flush(){
+      if (loaded) return;
+      loaded = true;
+      callbacks.splice(0).forEach(function(callback){ callback(); });
+    }
+    function schedule(timeout){
+      if (loaded) return;
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(flush, { timeout: timeout });
+      } else {
+        setTimeout(flush, Math.min(timeout, 1000));
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ schedule(1200); }, { once: true });
+    } else {
+      schedule(1200);
+    }
+    window.addEventListener('load', function(){ schedule(300); }, { once: true });
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(eventName){
+      window.addEventListener(eventName, flush, { once: true, passive: true });
+    });
+  }());
+  </script>
+
+  <script>
+  // Real ads only on the production host, so hexo server and other local previews never inflate AdSense.
+  if (location.hostname === 'blog.6yuwei.com') loadBlogThirdParty(function(){
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3389697259947664';
+    script.crossOrigin = 'anonymous';
+    document.head.appendChild(script);
+  });
+  </script>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="https://blog.6yuwei.com/favicon-32x32.png?v=20260817">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://blog.6yuwei.com/favicon-192x192.png?v=20260817">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://blog.6yuwei.com/apple-touch-icon.png?v=20260817">
+  <link rel="shortcut icon" href="https://blog.6yuwei.com/favicon.png?v=20260817">
+  
+    <link rel="alternate" href="/en/rss.xml" title="6yuwei" type="application/rss+xml">
+  
+  <link rel="stylesheet" href="/en/css/style.css?v=6e2a4fa55c">
+  <!--[if lt IE 9]><script src="https://cdn.jsdelivr.net/npm/html5shiv@3.7.3/dist/html5shiv.min.js"></script><![endif]-->
+  
+<!-- Google tag (gtag.js) - GA4 -->
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-HW6MDZLN6Z');
+	loadBlogThirdParty(function(){
+		var script = document.createElement('script');
+		script.async = true;
+		script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HW6MDZLN6Z';
+		document.head.appendChild(script);
+	});
+</script>
+
+
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  <header id="header" class="inner"><div class="alignleft">
+  <div class="logo">
+    <a href="/en/">
+      <img src="/en/img/logo.svg" alt="6yuwei" width="298" height="115">
+    </a>
+  </div>
+</div>
+<div class="header-search">
+  <button type="button" class="search-trigger header-search__trigger" aria-label="Search">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">Search</span>
+  </button>
+</div>
+
+<div class="language-switcher">
+  <details class="language-switcher__menu">
+    <summary aria-label="Switch language">
+      <span class="language-switcher__globe" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9S14.4 18.5 12 21M12 3C9.6 5.5 8.4 8.5 8.4 12S9.6 18.5 12 21"></path>
+        </svg>
+      </span>
+      <span class="language-switcher__current">English</span>
+      <span class="language-switcher__chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="language-switcher__panel">
+      <a
+        href="/2026/12/11/OpenCode-Go-方案性價比分析/"
+        lang="zh-TW"
+        hreflang="zh-TW"
+        class="language-switcher__option "
+        
+      >
+        <span>Traditional Chinese</span>
+        <span class="language-switcher__code" aria-hidden="true">TC</span>
+      </a>
+      <a
+        href="/zh-cn/2026/12/11/opencode-go-plus-pricing-analysis/"
+        lang="zh-CN"
+        hreflang="zh-CN"
+        class="language-switcher__option "
+        
+      >
+        <span>Simplified Chinese</span>
+        <span class="language-switcher__code" aria-hidden="true">SC</span>
+      </a>
+      <a
+        href="/en/2026/12/11/opencode-go-plus-pricing-analysis/"
+        lang="en"
+        hreflang="en"
+        class="language-switcher__option is-active"
+        aria-current="page"
+      >
+        <span>English</span>
+        <span class="language-switcher__code" aria-hidden="true">EN</span>
+      </a>
+    </div>
+  </details>
+</div>
+<nav id="main-nav" class="alignright">
+  <ul>
+    
+      <li><a href="/en/">Home</a></li>
+    
+      <li><a href="/en/archives">Archives</a></li>
+    
+      <li><a href="/en/ai-dev-map/">Dev Map</a></li>
+    
+    <li><a href="https://iraiya.com" target="_blank" rel="noopener">Products</a></li>
+  </ul>
+  <div class="clearfix"></div>
+</nav>
+<div class="clearfix"></div>
+</header>
+  <div class="mobile-search inner">
+    <button type="button" class="search-trigger mobile-search__trigger" aria-label="Search">
+      <span class="search-trigger__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <span class="search-trigger__label">Search</span>
+    </button>
+  </div>
+  <div id="content" class="inner">
+    
+    <div id="main-col" class="alignleft"><div id="wrapper"><article id="post-opencode-go-plus-pricing-analysis" class="h-entry post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  
+  <div class="post-content">
+    <header>
+      
+        <div class="icon" style="display: none"></div>
+        <time class="dt-published" datetime="2026-12-11T10:20:00.000Z"><a href="/en/2026/12/11/opencode-go-plus-pricing-analysis/">2026-12-11</a></time>
+      
+      
+  
+    <h1 class="p-name title" itemprop="headline name">OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?</h1>
+  
+
+    </header>
+    
+    <div class="e-content entry" itemprop="articleBody">
+      
+        <p class="post-cover-frame"><img src="/en/2026/12/11/opencode-go-plus-pricing-analysis/cover-card-720.jpg?v=fcbdd59c" alt="Flat vector illustration on a deep navy background: a code editor window on the left, and on the right a short blue and a tall orange plan block topped with gold coins, both feeding a shared usage gauge beside a clock, representing OpenCode Go&#39;s shared quota and time-window limits" width="1600" height="900" decoding="async" class="auto-layout-image post-cover-image" srcset="/en/2026/12/11/opencode-go-plus-pricing-analysis/cover-card-480.jpg?v=43a07584 480w, /en/2026/12/11/opencode-go-plus-pricing-analysis/cover-card-720.jpg?v=fcbdd59c 720w, /en/2026/12/11/opencode-go-plus-pricing-analysis/cover-card-960.jpg?v=a5d5e9e3 960w, /en/2026/12/11/opencode-go-plus-pricing-analysis/cover-card-1280.jpg?v=7999c43a 1280w, /en/2026/12/11/opencode-go-plus-pricing-analysis/cover.jpg?v=4587fafb 1600w" sizes="(max-width: 820px) calc(100vw - 40px), 711px"></p>
+<p><strong>OpenCode Go</strong> costs <strong>$10</strong> a month, but what that buys varies widely. If your main model is a mainstream one like <strong>Kimi K3</strong> or <strong>Gemini 4 Argon</strong>, you get only <strong>$15</strong> of usage. With <strong>DeepSeek V4.1 Flash</strong> you get <strong>$100</strong>, and with <strong>GLM-5.3</strong> a full <strong>$200</strong>. <strong>Go Plus ($40)</strong> costs 4x as much and gives 4x the quota on mainstream models, but only 2x on these cheap ones. Whether to upgrade comes down to which model you use most, and whether your usage on it exceeds the Go cap plus <strong>$28.68</strong>.</p>
+<span id="more"></span>
+
+<h2 id="Plan-Overview-Go-Go-Plus-Go-Teams-and-Console"><a href="#Plan-Overview-Go-Go-Plus-Go-Teams-and-Console" class="headerlink" title="Plan Overview: Go, Go Plus, Go Teams and Console"></a>Plan Overview: Go, Go Plus, Go Teams and Console</h2><div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:700px"><table>
+<thead>
+<tr>
+<th align="left">Plan</th>
+<th align="right">Monthly</th>
+<th align="right">Annual (per month)</th>
+<th align="left">Quota</th>
+<th align="left">When it runs out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Go</strong></td>
+<td align="right">$10</td>
+<td align="right">$108 ($9)</td>
+<td align="left">Each model has its own monthly cap; 30 models share one pool</td>
+<td align="left">Switch to free models, or turn on <strong>Extra Usage</strong> to draw from Console balance</td>
+</tr>
+<tr>
+<td align="left"><strong>Go Plus</strong></td>
+<td align="right">$40</td>
+<td align="right">$432 ($36)</td>
+<td align="left">Same, with 4x Go’s quota on mainstream models</td>
+<td align="left">Same</td>
+</tr>
+<tr>
+<td align="left"><strong>Go Teams</strong></td>
+<td align="right">$20 per seat</td>
+<td align="right">Monthly only</td>
+<td align="left">$5 more quota per seat than Go</td>
+<td align="left">Extra Usage on by default</td>
+</tr>
+<tr>
+<td align="left"><strong>Console pay-as-you-go</strong></td>
+<td align="right">No monthly fee</td>
+<td align="right">—</td>
+<td align="left">Pay for what you top up; also includes flagship Claude, GPT and Gemini models</td>
+<td align="left">Each top-up adds a <strong>4.6% + $0.31</strong> fee</td>
+</tr>
+</tbody></table></div>
+<p>There are also 3-month ($28.50) and 6-month ($55.50) billing options, at 5% and 7.5% off respectively. Whatever the billing period, quota resets monthly: paying for a year up front does not give you 12 months of quota at once.</p>
+<h2 id="How-Quota-Is-Deducted-One-Pool-Three-Caps"><a href="#How-Quota-Is-Deducted-One-Pool-Three-Caps" class="headerlink" title="How Quota Is Deducted: One Pool, Three Caps"></a>How Quota Is Deducted: One Pool, Three Caps</h2><p>Go’s pricing page lists a “monthly cap” for each model, meaning <strong>the most you can spend in a month if you use only that model</strong>. All models draw from the same pool as a percentage: spending $1.50 on a model with a $15 cap uses 10% of the month’s quota, and switching models keeps drawing from that same pool.</p>
+<p>The pool also has two time-based caps:</p>
+<ul>
+<li><strong>Every 5 hours</strong>: up to <strong>20%</strong> of the monthly quota, timed from your first request.</li>
+<li><strong>Weekly</strong>: up to <strong>50%</strong>, resetting every Monday at 00:00 UTC.</li>
+</ul>
+<p>For three common model types, that works out to:</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">Main model</th>
+<th align="right">Go: 5-hour &#x2F; weekly &#x2F; monthly</th>
+<th align="right">Go Plus: 5-hour &#x2F; weekly &#x2F; monthly</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">$15 models such as Kimi K3 and Gemini 4 Argon</td>
+<td align="right">$3 &#x2F; $7.50 &#x2F; $15</td>
+<td align="right">$12 &#x2F; $30 &#x2F; $60</td>
+</tr>
+<tr>
+<td align="left"><strong>DeepSeek V4.1 Flash</strong></td>
+<td align="right">$20 &#x2F; $50 &#x2F; $100</td>
+<td align="right">$40 &#x2F; $100 &#x2F; $200</td>
+</tr>
+<tr>
+<td align="left"><strong>GLM-5.3</strong></td>
+<td align="right">$40 &#x2F; $100 &#x2F; $200</td>
+<td align="right">$80 &#x2F; $200 &#x2F; $400</td>
+</tr>
+</tbody></table></div>
+<p>The weekly cap is only half the monthly one, so <strong>using the full monthly quota takes at least two weeks</strong>. If you tend to burn through usage during one crunch week, half the monthly quota is the most you can use that week.</p>
+<p>OpenCode also lists roughly how many requests fit in each 5-hour window. For the same $10, the gap between models is over 400x:</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">Model</th>
+<th align="right">Go per 5 hours (approx.)</th>
+<th align="right">Go Plus per 5 hours (approx.)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Kimi K3</td>
+<td align="right">98</td>
+<td align="right">392</td>
+</tr>
+<tr>
+<td align="left">GLM-5.4</td>
+<td align="right">198</td>
+<td align="right">792</td>
+</tr>
+<tr>
+<td align="left">DeepSeek V4 Pro</td>
+<td align="right">1,040</td>
+<td align="right">4,180</td>
+</tr>
+<tr>
+<td align="left">GLM-5.3</td>
+<td align="right">2,640</td>
+<td align="right">5,280</td>
+</tr>
+<tr>
+<td align="left">GPT-6 Luna</td>
+<td align="right">4,230</td>
+<td align="right">16,900</td>
+</tr>
+<tr>
+<td align="left">MiMo-V2.6-Flash</td>
+<td align="right">30,100</td>
+<td align="right">60,200</td>
+</tr>
+<tr>
+<td align="left"><strong>DeepSeek V4.1 Flash</strong></td>
+<td align="right"><strong>43,300</strong></td>
+<td align="right"><strong>86,700</strong></td>
+</tr>
+</tbody></table></div>
+<p>With <strong>Kimi K3</strong> as your main model, Go gives you fewer than 100 requests per 5 hours, so a longer agent task can hit the cap. With <strong>DeepSeek V4.1 Flash</strong>, you will rarely run out within 5 hours.</p>
+<aside class="article-ad article-ad--article" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">Advertisement</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="Go-Plus-Costs-4x-but-Doesn’t-Always-Give-4x-the-Quota"><a href="#Go-Plus-Costs-4x-but-Doesn’t-Always-Give-4x-the-Quota" class="headerlink" title="Go Plus Costs 4x, but Doesn’t Always Give 4x the Quota"></a>Go Plus Costs 4x, but Doesn’t Always Give 4x the Quota</h2><p>Dividing each model’s monthly cap by the subscription price gives a multiplier: how many dollars of usage each $1 buys.</p>
+<figure class="blog-chart blog-chart--bar" data-chart-engine="chartjs" data-chart-type="bar" aria-label="Usage per $1 of subscription: Go vs Go Plus"><div class="blog-chart__header"><div class="blog-chart__title">Usage per $1 of subscription: Go vs Go Plus</div><div class="blog-chart__subtitle">Multiplier = model monthly cap ÷ subscription price; higher is better value</div></div><div class="blog-chart__canvas-wrap" style="--chart-height:360px"><canvas class="blog-chart__canvas" role="img" aria-label="Usage per $1 of subscription: Go vs Go Plus"></canvas></div><figcaption class="blog-chart__note">12 mainstream models: Kimi K3, Gemini 4 Argon, Qwen3.8 Max, Qwen4 Max, Grok 4.7, GLM-5.4, MiniMax M4, DeepSeek V4 Pro, MiMo-V2.6-Pro, GPT-5.6 Luna, GPT-6 Luna, Claude Haiku 5.5.</figcaption><script type="application/json" class="blog-chart-config">{"type":"bar","title":"Usage per $1 of subscription: Go vs Go Plus","subtitle":"Multiplier = model monthly cap ÷ subscription price; higher is better value","height":360,"ySuffix":"x","yMax":22,"yStep":4,"yLabel":"Usage multiplier","showBarLabels":true,"legendPosition":"top","labels":["Kimi K3 and 11 other mainstream models","MiniMax M3.1 Flash","Qwen3.8 Flash","Kimi K3.1 Pro, MiMo-V2.6-Flash","MiniMax-M3, GLM-5.3-Flash","Hy4, LongCat-2.5","DeepSeek V4.1 Flash, Hy4 flash","GLM-5.3"],"datasets":[{"label":"Go ($10)","data":[1.5,2,3,6,6,6,10,20],"color":"#2563eb","labelColor":"#1e40af"},{"label":"Go Plus ($40)","data":[1.5,2,2.25,3,4.5,6,5,10],"color":"#ea580c","labelColor":"#c2410c"}],"note":"12 mainstream models: Kimi K3, Gemini 4 Argon, Qwen3.8 Max, Qwen4 Max, Grok 4.7, GLM-5.4, MiniMax M4, DeepSeek V4 Pro, MiMo-V2.6-Pro, GPT-5.6 Luna, GPT-6 Luna, Claude Haiku 5.5."}</script><noscript><p class="blog-chart__fallback">Usage per $1 of subscription: Go vs Go Plus</p></noscript></figure>
+
+<div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:560px"><table>
+<thead>
+<tr>
+<th align="left">Monthly cap (Go &#x2F; Go Plus)</th>
+<th align="left">Example models</th>
+<th align="right">Go multiplier</th>
+<th align="right">Go Plus multiplier</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">$15 &#x2F; $60</td>
+<td align="left">Kimi K3, Gemini 4 Argon, GPT-6 Luna, Claude Haiku 5.5 and 8 more</td>
+<td align="right">1.5x</td>
+<td align="right">1.5x</td>
+</tr>
+<tr>
+<td align="left">$60 &#x2F; $240</td>
+<td align="left">Hy4, LongCat-2.5</td>
+<td align="right">6x</td>
+<td align="right">6x</td>
+</tr>
+<tr>
+<td align="left">$60 &#x2F; $180</td>
+<td align="left">MiniMax-M3, GLM-5.3-Flash, Qwen3.7 Plus</td>
+<td align="right">6x</td>
+<td align="right">4.5x</td>
+</tr>
+<tr>
+<td align="left">$60 &#x2F; $120</td>
+<td align="left">Kimi K3.1 Pro, MiMo-V2.6-Flash</td>
+<td align="right">6x</td>
+<td align="right">3x</td>
+</tr>
+<tr>
+<td align="left">$100 &#x2F; $200</td>
+<td align="left"><strong>DeepSeek V4.1 Flash</strong>, Hy4 flash</td>
+<td align="right"><strong>10x</strong></td>
+<td align="right">5x</td>
+</tr>
+<tr>
+<td align="left">$200 &#x2F; $400</td>
+<td align="left"><strong>GLM-5.3</strong></td>
+<td align="right"><strong>20x</strong></td>
+<td align="right">10x</td>
+</tr>
+</tbody></table></div>
+<p>Two things stand out:</p>
+<ol>
+<li><strong>Mainstream models get only 1.5x.</strong> Each $1 buys $1.50 of usage, so you pay about two-thirds of the list price, on both Go and Go Plus.</li>
+<li><strong>Upgrading to Go Plus only doubles the quota on cheap models.</strong> With DeepSeek V4.1 Flash, the extra $30 buys only $100 more usage, a marginal multiplier of 3.3x. That is still cheaper than paying per use once the quota runs out.</li>
+</ol>
+<h2 id="Pick-the-Plan-That-Matches-Your-Usage"><a href="#Pick-the-Plan-That-Matches-Your-Usage" class="headerlink" title="Pick the Plan That Matches Your Usage"></a>Pick the Plan That Matches Your Usage</h2><p>The numbers below assume overage is paid through Extra Usage from Console balance, including the 4.6% top-up fee (the fixed $0.31 per top-up depends on how often you top up and is left out). With DeepSeek V4.1 Flash as the main model, here is what each option actually costs per month:</p>
+<figure class="blog-chart blog-chart--line" data-chart-engine="chartjs" data-chart-type="line" aria-label="DeepSeek V4.1 Flash as main model: monthly cost vs usage"><div class="blog-chart__header"><div class="blog-chart__title">DeepSeek V4.1 Flash as main model: monthly cost vs usage</div><div class="blog-chart__subtitle">Go and Go Plus pay overage from Console balance after the quota runs out, including the 4.6% top-up fee</div></div><div class="blog-chart__canvas-wrap" style="--chart-height:360px"><canvas class="blog-chart__canvas" role="img" aria-label="DeepSeek V4.1 Flash as main model: monthly cost vs usage"></canvas></div><script type="application/json" class="blog-chart-config">{"type":"line","title":"DeepSeek V4.1 Flash as main model: monthly cost vs usage","subtitle":"Go and Go Plus pay overage from Console balance after the quota runs out, including the 4.6% top-up fee","height":360,"xType":"linear","xMin":0,"xMax":400,"xTicks":[0,50,100,150,200,250,300,350,400],"xPrefix":"$","xLabel":"Monthly DeepSeek V4.1 Flash usage (USD)","yMin":0,"yMax":420,"yStep":60,"yPrefix":"$","yLabel":"Monthly cost (USD)","tooltipTitlePrefix":"Monthly usage ","legendPosition":"top","referenceLines":[{"axis":"x","value":9.56,"color":"#64748b","label":"$9.56 Go starts paying off","labelBg":"#f8fafc","labelColor":"#334155","labelYOffset":4},{"axis":"x","value":128.68,"color":"#d97706","label":"$128.68 Go Plus starts paying off","labelBg":"#fffbeb","labelColor":"#92400e","labelYOffset":34}],"datasets":[{"label":"Console pay-as-you-go","color":"#7c3aed","data":[{"x":0,"y":0},{"x":9.56,"y":10},{"x":50,"y":52.3},{"x":100,"y":104.6},{"x":150,"y":156.9},{"x":200,"y":209.2},{"x":300,"y":313.8},{"x":400,"y":418.4}]},{"label":"Go ($10)","color":"#2563eb","data":[{"x":0,"y":10},{"x":100,"y":10},{"x":128.68,"y":40},{"x":150,"y":62.3},{"x":200,"y":114.6},{"x":250,"y":166.9},{"x":300,"y":219.2},{"x":400,"y":323.8}]},{"label":"Go Plus ($40)","color":"#ea580c","borderWidth":3.4,"data":[{"x":0,"y":40},{"x":200,"y":40},{"x":250,"y":92.3},{"x":300,"y":144.6},{"x":400,"y":249.2}]}]}</script><noscript><p class="blog-chart__fallback">DeepSeek V4.1 Flash as main model: monthly cost vs usage</p></noscript></figure>
+
+<p>The breakpoint for any main model follows one formula: <strong>upgrade to Go Plus once usage exceeds the Go monthly cap + $28.68</strong> ($28.68 is the $30 price difference divided by 1.046). And as soon as monthly usage passes <strong>$9.56</strong>, Go is cheaper than pay-as-you-go.</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:560px"><table>
+<thead>
+<tr>
+<th align="left">Main model</th>
+<th align="right">Console pay-as-you-go</th>
+<th align="right">Go</th>
+<th align="right">Go Plus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">$15 mainstream models (Kimi K3, etc.)</td>
+<td align="right">Under $9.56</td>
+<td align="right">$9.56–$43.68</td>
+<td align="right">Over $43.68</td>
+</tr>
+<tr>
+<td align="left">Kimi K3.1 Pro, MiMo-V2.6-Flash</td>
+<td align="right">Under $9.56</td>
+<td align="right">$9.56–$88.68</td>
+<td align="right">Over $88.68</td>
+</tr>
+<tr>
+<td align="left"><strong>DeepSeek V4.1 Flash</strong></td>
+<td align="right">Under $9.56</td>
+<td align="right">$9.56–$128.68</td>
+<td align="right">Over $128.68</td>
+</tr>
+<tr>
+<td align="left"><strong>GLM-5.3</strong></td>
+<td align="right">Under $9.56</td>
+<td align="right">$9.56–$228.68</td>
+<td align="right">Over $228.68</td>
+</tr>
+</tbody></table></div>
+<p>On annual billing (Go $9, Go Plus $36), the price difference drops to $27 and each breakpoint moves down by about $2.87. For DeepSeek V4.1 Flash, the upgrade point becomes <strong>$125.81</strong>.</p>
+<p>If your main model is a mainstream one, there is one more factor: Go allows only <strong>$3</strong> per 5 hours, which Kimi K3 uses up in about 98 requests. Even if your monthly usage is below $43.68, <strong>regularly hitting the 5-hour cap</strong> is reason enough to move to Go Plus.</p>
+<aside class="article-ad article-ad--article" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block;text-align:center" data-ad-client="ca-pub-3389697259947664" data-ad-slot="8046211557" data-ad-layout="in-article" data-ad-format="fluid"></ins><div class="article-ad-label">Advertisement</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside><h2 id="Compared-With-Command-Code-GOAT"><a href="#Compared-With-Command-Code-GOAT" class="headerlink" title="Compared With Command Code GOAT"></a>Compared With Command Code GOAT</h2><p>Both cost $10 a month and both give $100 of DeepSeek V4.1 Flash quota. The main differences between <a href="/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/">Command Code GOAT</a> and OpenCode Go are how overage is billed and which models you can use:</p>
+<div class="table-wrap data-table-wrap" role="region" aria-label="Table, scroll horizontally for more columns" tabindex="0" style="--table-min-width:0px"><table>
+<thead>
+<tr>
+<th align="left">Item</th>
+<th align="left">OpenCode Go</th>
+<th align="left">Command Code GOAT</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">Monthly price</td>
+<td align="left">$10</td>
+<td align="left">$10</td>
+</tr>
+<tr>
+<td align="left">DeepSeek V4.1 Flash monthly quota</td>
+<td align="left">$100</td>
+<td align="left">$100 at list price</td>
+</tr>
+<tr>
+<td align="left">Time caps</td>
+<td align="left">20% per 5 hours, 50% per week</td>
+<td align="left">Separate caps per 5 hours and per week</td>
+</tr>
+<tr>
+<td align="left">Overage billing</td>
+<td align="left">Console list price (DeepSeek V4.1 Flash currently 40% of list price), plus top-up fee</td>
+<td align="left">Top up at list price, or add MOAT for 60% off</td>
+</tr>
+<tr>
+<td align="left">Use in external tools</td>
+<td align="left">Verified clients such as Claude Code and Codex</td>
+<td align="left">GOAT supports a Provider API</td>
+</tr>
+</tbody></table></div>
+<p>If you use only DeepSeek V4.1 Flash, the quota is the same and the difference is overage: Command Code needs a paid MOAT membership to get 60% off, while OpenCode Console’s list price is already 40% of the original, but every top-up costs an extra 4.6% + $0.31. If you want to rotate between different models such as Kimi K3, GLM-5.4 and Qwen4 Max on one subscription, OpenCode Go’s shared pool is more flexible.</p>
+<h2 id="6-Things-to-Know-Before-You-Buy"><a href="#6-Things-to-Know-Before-You-Buy" class="headerlink" title="6 Things to Know Before You Buy"></a>6 Things to Know Before You Buy</h2><ol>
+<li><strong>DeepSeek requires the Global region</strong>: Go allows only European and US endpoints by default. To use DeepSeek V4.1 Flash, DeepSeek V4 Pro or LongCat-2.5, go to <strong>Settings → Privacy → Regions</strong> and check <strong>Global</strong>.</li>
+<li><strong>Extra Usage is off by default</strong>: once Go or Go Plus quota runs out, requests are blocked and only free models remain. To keep using paid models, top up your Console balance and turn on <strong>Extra Usage</strong> on the Go page. Go Teams has it on by default.</li>
+<li><strong>Flagship Claude, GPT and Gemini models are not in Go</strong>: Go includes only Claude Haiku 5.5, GPT-6 Luna, GPT-5.6 Luna and Gemini 4 Argon. Claude Opus 5.5, Fable 5.2, GPT-6 Sol and Gemini 4 Carbon are available only through Console pay-as-you-go.</li>
+<li><strong>External tools must send a session ID</strong>: Go keys work in verified clients such as Claude Code, Codex, Hermes, OpenClaw and Kilo Code CLI, and the usage API is <strong>&#x2F;inference&#x2F;go&#x2F;v1&#x2F;usage</strong>. Tools that don’t send the <strong>x-opencode-session</strong> header can’t use Go models.</li>
+<li><strong>Go Teams isn’t for individuals</strong>: you can open Go Teams alone, but $20 buys only $5 more quota than Go, a lower multiplier. Its value is centralized team management and billing.</li>
+<li><strong>Refund terms</strong>: request within 14 days of the charge and with less than half of the current period’s quota used; usage under 5% qualifies for a full refund.</li>
+</ol>
+<p>If you want to run Gemini for free, see <a href="/en/2026/08/21/gcp-300-credit-opencode-gemini/">using GCP’s $300 free credit with OpenCode</a>. To compare how much usage $20 buys across platforms, see <a href="/en/2026/09/17/how-to-buy-ai-subscriptions-best-value/">how to buy AI subscriptions for the best value</a>.</p>
+<h2 id="References"><a href="#References" class="headerlink" title="References"></a>References</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://opencode.ai/go">OpenCode Go plan page</a></li>
+<li><a target="_blank" rel="noopener" href="https://opencode.ai/docs/go">OpenCode Go docs: quota, billing cycle and privacy settings</a></li>
+<li><a target="_blank" rel="noopener" href="https://opencode.ai/docs/zen">OpenCode Console models and pricing</a></li>
+<li><a target="_blank" rel="noopener" href="https://opencode.ai/zen">OpenCode Console</a></li>
+</ul>
+
+      
+    </div>
+    
+      <aside class="article-ad article-ad--bottom" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="3935576155" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">Advertisement</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+    
+    <footer>
+      
+        
+  
+  <div class="categories">
+    <a href="/en/categories/AI-Tools/">AI Tools</a>
+  </div>
+
+        
+  
+  <div class="tags">
+    <a href="/en/tags/AI/">AI</a>, <a href="/en/tags/AI-Agent/">AI Agent</a>, <a href="/en/tags/Developer-Tools/">Developer Tools</a>, <a href="/en/tags/LLM/">LLM</a>, <a href="/en/tags/Indie-Developer/">Indie Developer</a>, <a href="/en/tags/OpenCode/">OpenCode</a>
+  </div>
+
+        
+<div class="article-share">
+  <div class="article-share-title">Share</div>
+  <div class="article-share-buttons">
+    <!-- 通用：複製連結 -->
+    <button type="button" class="share-btn share-btn-copy" data-action="copy-link" title="Copy Link" aria-label="Copy Link">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+      </svg>
+      <span>Copy Link</span>
+    </button>
+
+    
+      <!-- 英文（全球開發者生態）：X、LinkedIn、Reddit、Hacker News、Facebook -->
+      <a href="https://twitter.com/intent/tweet?text=OpenCode%20Go%20Pricing%3A%20Go%20vs%20Go%20Plus%20vs%20Pay-As-You-Go%2C%20Which%20Saves%20the%20Most%3F&url=https%3A%2F%2Fblog.6yuwei.com%2Fen%2F2026%2F12%2F11%2Fopencode-go-plus-pricing-analysis%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-twitter" title="Share on X" aria-label="Share on X">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+        <span>X</span>
+      </a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fblog.6yuwei.com%2Fen%2F2026%2F12%2F11%2Fopencode-go-plus-pricing-analysis%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-linkedin" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.25c-.9 0-1.63.73-1.63 1.63s.73 1.63 1.63 1.63 1.63-.73 1.63-1.63-.73-1.63-1.63-1.63z"/>
+        </svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://reddit.com/submit?url=https%3A%2F%2Fblog.6yuwei.com%2Fen%2F2026%2F12%2F11%2Fopencode-go-plus-pricing-analysis%2F&title=OpenCode%20Go%20Pricing%3A%20Go%20vs%20Go%20Plus%20vs%20Pay-As-You-Go%2C%20Which%20Saves%20the%20Most%3F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-reddit" title="Share on Reddit" aria-label="Share on Reddit">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.197-2.512-.73a.326.326 0 0 0-.232-.095z"/>
+        </svg>
+        <span>Reddit</span>
+      </a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fblog.6yuwei.com%2Fen%2F2026%2F12%2F11%2Fopencode-go-plus-pricing-analysis%2F" target="_blank" rel="noopener noreferrer" class="share-btn share-btn-facebook" title="Share on Facebook" aria-label="Share on Facebook">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+    
+
+    <!-- 原生分享（行動裝置自動啟用） -->
+    <button type="button" class="share-btn share-btn-native" data-action="native-share" data-title="OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?" data-url="https://blog.6yuwei.com/en/2026/12/11/opencode-go-plus-pricing-analysis/" title="Share" aria-label="Share" style="display: none;">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+      <span>Share...</span>
+    </button>
+  </div>
+</div>
+      
+      <div class="clearfix"></div>
+    </footer>
+    
+      
+
+<div class="related-posts" data-rel-source="/en/2026/12/11/opencode-go-plus-pricing-analysis/">
+  <h3 class="related-posts-title">Related Posts</h3>
+  <div class="related-posts-grid">
+    
+      <div class="related-post-card">
+        <a href="/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/" class="related-post-link"
+           data-rel-title="Command Code Pricing Breakdown: Go vs GOAT vs MOAT Value Analysis"
+           data-rel-path="/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/"
+           data-rel-tag="AI"
+           data-rel-position="1">
+          <div class="related-post-cover">
+            
+              <img src="/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/cover.jpg?v=6f9265cc" alt="Command Code Pricing Breakdown: Go vs GOAT vs MOAT Value Analysis" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Command Code Pricing Breakdown: Go vs GOAT vs MOAT Value Analysis</h4>
+            
+              <time class="related-post-date">2026-11-26</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/en/2026/12/02/amazon-ergo-open-weights-model-guide/" class="related-post-link"
+           data-rel-title="Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks"
+           data-rel-path="/en/2026/12/02/amazon-ergo-open-weights-model-guide/"
+           data-rel-tag="AI"
+           data-rel-position="2">
+          <div class="related-post-cover">
+            
+              <img src="/en/2026/12/02/amazon-ergo-open-weights-model-guide/cover.jpg?v=f9f991d2" alt="Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Amazon Ergo Explained: 1.1T Open-Weights MoE, 2,200 tok/s Trainium3SR &amp; Coding Benchmarks</h4>
+            
+              <time class="related-post-date">2026-12-02</time>
+            
+          </div>
+        </a>
+      </div>
+    
+      <div class="related-post-card">
+        <a href="/en/2026/12/10/cursor-renamed-grok-build-plans-pricing/" class="related-post-link"
+           data-rel-title="Cursor Is Now Grok Build: Do Old Plans Still Work? New Pricing, Claude Billing, and OpenAI Models"
+           data-rel-path="/en/2026/12/10/cursor-renamed-grok-build-plans-pricing/"
+           data-rel-tag="AI"
+           data-rel-position="3">
+          <div class="related-post-cover">
+            
+              <img src="/en/2026/12/10/cursor-renamed-grok-build-plans-pricing/cover.jpg?v=27acb2e8" alt="Cursor Is Now Grok Build: Do Old Plans Still Work? New Pricing, Claude Billing, and OpenAI Models" loading="lazy" decoding="async">
+            
+          </div>
+          <div class="related-post-info">
+            
+              <span class="related-post-tag">AI</span>
+            
+            <h4 class="related-post-item-title">Cursor Is Now Grok Build: Do Old Plans Still Work? New Pricing, Claude Billing, and OpenAI Models</h4>
+            
+              <time class="related-post-date">2026-12-10</time>
+            
+          </div>
+        </a>
+      </div>
+    
+  </div>
+</div>
+
+
+    
+  </div>
+</article>
+
+
+
+</div></div>
+    <aside id="sidebar" class="alignright">
+
+  <div class="search">
+  <button type="button" class="search-trigger" aria-label="Search">
+    <span class="search-trigger__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </span>
+    <span class="search-trigger__label">Search</span>
+    <kbd class="search-trigger__kbd" data-kbd-shortcut>&#8984;K</kbd>
+  </button>
+</div>
+
+  
+    <aside class="widget site-ad site-ad--sidebar" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3389697259947664" data-ad-slot="6279943553" data-ad-format="auto" data-full-width-responsive="true"></ins><div class="article-ad-label">Advertisement</div><script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script></aside>
+  
+
+  
+<div class="widget tag category-summary">
+  <h3 class="title">Categories</h3>
+  <ul class="entry">
+  
+    <li><a href="/en/categories/AI/">AI</a><small>10</small></li>
+  
+    <li><a href="/en/categories/AI-Technology/">AI Technology</a><small>7</small></li>
+  
+    <li><a href="/en/categories/AI-Tools/">AI Tools</a><small>26</small></li>
+  
+    <li><a href="/en/categories/Cybersecurity/">Cybersecurity</a><small>2</small></li>
+  
+    <li><a href="/en/categories/Frontend-Development/">Frontend Development</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Game-Development/">Game Development</a><small>6</small></li>
+  
+    <li><a href="/en/categories/Gaming-Guides/">Gaming Guides</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Independent-Development/">Independent Development</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Indie-Development/">Indie Development</a><small>4</small></li>
+  
+    <li><a href="/en/categories/Indie-Hacker/">Indie Hacker</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Information-Security/">Information Security</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Japan-Travel/">Japan Travel</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Japanese-Learning/">Japanese Learning</a><small>3</small></li>
+  
+    <li><a href="/en/categories/Life/">Life</a><small>2</small></li>
+  
+    <li><a href="/en/categories/Servers-Hosting/">Servers &amp; Hosting</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Shopping/">Shopping</a><small>2</small></li>
+  
+    <li><a href="/en/categories/Software-Engineering/">Software Engineering</a><small>4</small></li>
+  
+    <li><a href="/en/categories/Tech-Trends/">Tech Trends</a><small>1</small></li>
+  
+    <li><a href="/en/categories/Toys-and-Games/">Toys and Games</a><small>1</small></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/en/categories/">View all categories</a>
+</div>
+
+
+  
+
+  
+<div class="widget tag tag-summary">
+  <h3 class="title">Popular tags</h3>
+  <ul class="entry tag-summary__list">
+  
+    <li><a href="/en/tags/AI/"><span>AI</span><small>44</small></a></li>
+  
+    <li><a href="/en/tags/AI-Agent/"><span>AI Agent</span><small>15</small></a></li>
+  
+    <li><a href="/en/tags/Developer-Tools/"><span>Developer Tools</span><small>14</small></a></li>
+  
+    <li><a href="/en/tags/Claude/"><span>Claude</span><small>13</small></a></li>
+  
+    <li><a href="/en/tags/Indie-Developer/"><span>Indie Developer</span><small>13</small></a></li>
+  
+    <li><a href="/en/tags/Claude-Code/"><span>Claude Code</span><small>11</small></a></li>
+  
+    <li><a href="/en/tags/Codex/"><span>Codex</span><small>10</small></a></li>
+  
+    <li><a href="/en/tags/ChatGPT/"><span>ChatGPT</span><small>9</small></a></li>
+  
+    <li><a href="/en/tags/Anthropic/"><span>Anthropic</span><small>8</small></a></li>
+  
+    <li><a href="/en/tags/OpenAI/"><span>OpenAI</span><small>7</small></a></li>
+  
+    <li><a href="/en/tags/LLM/"><span>LLM</span><small>6</small></a></li>
+  
+    <li><a href="/en/tags/Artificial-Analysis/"><span>Artificial Analysis</span><small>5</small></a></li>
+  
+    <li><a href="/en/tags/Game-Development/"><span>Game Development</span><small>5</small></a></li>
+  
+    <li><a href="/en/tags/Software-Engineering/"><span>Software Engineering</span><small>5</small></a></li>
+  
+    <li><a href="/en/tags/Taiwan/"><span>Taiwan</span><small>5</small></a></li>
+  
+    <li><a href="/en/tags/Free-Resources/"><span>Free Resources</span><small>4</small></a></li>
+  
+    <li><a href="/en/tags/Grok/"><span>Grok</span><small>4</small></a></li>
+  
+    <li><a href="/en/tags/AI-Agents/"><span>AI Agents</span><small>3</small></a></li>
+  
+    <li><a href="/en/tags/AI-Image-Generation/"><span>AI Image Generation</span><small>3</small></a></li>
+  
+    <li><a href="/en/tags/Cursor/"><span>Cursor</span><small>3</small></a></li>
+  
+  </ul>
+  <a class="widget-directory-link" href="/en/tags/">View all tags</a>
+</div>
+
+
+  
+</aside>
+    <div class="clearfix"></div>
+  </div>
+  <footer id="footer" class="inner"><div class="alignleft">
+  
+  &copy; 2026 <a class="copyright" target="_blank" rel="noopener" href="https://6yuwei.com">6yuwei</a>
+  
+</div>
+
+<div class="alignright"><a class="rss-link" href="/en/rss.xml">Subscribe via RSS</a></div>
+
+<div class="clearfix"></div>
+</footer>
+  <script>window.BLOG_I18N = {"copyCode":"Copy","codeCopied":"Copied","toastCodeCopied":"Code copied to clipboard","copyLinkLabel":"Copy Link","linkCopied":"Article link copied","headingCopied":"Section link copied","tocTitle":"Table of Contents","searchLoading":"Loading...","searchEmpty":"Type keywords to start searching...","searchNoResults":"No articles matching \"%s\"","tableScrollLabel":"Table, scroll horizontally for more columns","tableScrollHint":"Scroll horizontally to view the full table. You can also use the arrow keys."};</script>
+<div id="search-modal" class="search-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="search-modal__backdrop" data-action="close-search"></div>
+  <div class="search-modal__card">
+    <header class="search-modal__header">
+      <span class="search-modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-modal__input"
+        placeholder="Search articles, tags, or keywords..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-autocomplete="list"
+        aria-controls="search-results"
+      >
+      <button type="button" class="search-modal__close" data-action="close-search" aria-label="Close">
+        <kbd class="search-modal__kbd-esc">ESC</kbd>
+      </button>
+    </header>
+    <div id="search-results" class="search-modal__body" role="listbox">
+      <div class="search-modal__empty-hint">Type keywords to start searching...</div>
+    </div>
+    <footer class="search-modal__footer">
+      <div class="search-modal__shortcuts">
+        <span class="search-modal__shortcut"><kbd>↑</kbd><kbd>↓</kbd></span>
+        <span class="search-modal__shortcut"><kbd>↵</kbd></span>
+        <span class="search-modal__shortcut"><kbd>ESC</kbd></span>
+      </div>
+      <div class="search-modal__hint-text">ESC to close, ↑↓ to navigate, Enter to open</div>
+    </footer>
+  </div>
+</div>
+<div id="blog-toast" class="blog-toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/en/js/custom.js?v=260923-2"></script>
+
+
+<script defer src="/en/js/jquery-3.4.1.min.js"></script>
+<script defer src="/en/js/jquery.imagesloaded.min.js"></script>
+<script defer src="/en/js/gallery.js?v=260526-1"></script>
+
+
+
+
+
+
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.css">
+
+<script defer src="/en/fancybox/jquery.fancybox.pack.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  if (window.jQuery && jQuery.fn.fancybox) {
+    jQuery('.fancybox').fancybox();
+  }
+});
+</script>
+
+
+<script>
+(function(){
+  function initMermaid(){
+    var els = document.querySelectorAll('.mermaid');
+    if (!els || !els.length) return;
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js';
+    script.crossOrigin = 'anonymous';
+    script.onload = function(){
+      if (!window.mermaid) return;
+
+      // 初始化 Mermaid
+      window.mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          fontFamily: 'Noto Sans TC, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          fontSize: '15px',
+          primaryColor: '#f0f9ff',
+          primaryTextColor: '#0f172a',
+          primaryBorderColor: '#0284c7',
+          lineColor: '#334155',
+          secondaryColor: '#f8fafc',
+          tertiaryColor: '#ffffff',
+          edgeLabelBackground: '#ffffff',
+          clusterBkg: '#f8fafc',
+          clusterBorder: '#94a3b8',
+          nodeBorder: '#0284c7',
+          mainBkg: '#f0f9ff'
+        },
+        flowchart: {
+          useMaxWidth: false,
+          htmlLabels: true,
+          curve: 'basis',
+          nodeSpacing: 25,
+          rankSpacing: 35
+        }
+      });
+
+      // 執行渲染
+      window.mermaid.run({
+        querySelector: '.mermaid'
+      }).then(function(){
+        // 渲染完成後掛載外層卡片與純按鈕縮放工具列
+        els.forEach(function(el){
+          var svg = el.querySelector('svg');
+          if (!svg) return;
+
+          var box = document.createElement('div');
+          box.className = 'mermaid-box';
+
+          var header = document.createElement('div');
+          header.className = 'mermaid-header';
+          header.innerHTML = `
+            <span class="mermaid-title">架構流程圖</span>
+            <div class="mermaid-tools">
+              <span class="zoom-level">100%</span>
+              <button class="mermaid-btn btn-zoom-in" title="放大">＋ 放大</button>
+              <button class="mermaid-btn btn-zoom-out" title="縮小">－ 縮小</button>
+              <button class="mermaid-btn btn-reset" title="重置">↺ 重置</button>
+            </div>
+          `;
+
+          var viewport = document.createElement('div');
+          viewport.className = 'mermaid-viewport';
+
+          el.parentNode.insertBefore(box, el);
+          viewport.appendChild(el);
+          box.appendChild(header);
+          box.appendChild(viewport);
+
+          var currentScale = 1.0;
+          var zoomLevelText = header.querySelector('.zoom-level');
+
+          function applyScale(newScale){
+            currentScale = Math.min(Math.max(newScale, 0.75), 2.5);
+            svg.style.transform = 'scale(' + currentScale + ')';
+            svg.style.transformOrigin = 'top center';
+            svg.style.transition = 'transform 0.15s ease';
+            zoomLevelText.textContent = Math.round(currentScale * 100) + '%';
+          }
+
+          header.querySelector('.btn-zoom-in').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale + 0.25);
+          });
+          header.querySelector('.btn-zoom-out').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(currentScale - 0.25);
+          });
+          header.querySelector('.btn-reset').addEventListener('click', function(e){
+            e.stopPropagation();
+            applyScale(1.0);
+          });
+        });
+      }).catch(function(err){
+        console.error('Mermaid render error:', err);
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMermaid);
+  } else {
+    initMermaid();
+  }
+})();
+</script>
+
+<script>
+(function(){
+  function initCharts(){
+    if (!document.querySelector('.blog-chart')) return;
+    var script = document.createElement('script');
+    script.src = '/en/js/blog-charts.js?v=261126-1';
+    script.defer = true;
+    document.head.appendChild(script);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCharts);
+  } else {
+    initCharts();
+  }
+})();
+</script>
+
+</body>
+</html>
