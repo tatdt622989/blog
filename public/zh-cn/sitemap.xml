@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/12/15/ios-27-3-siri-ai-worth-upgrading-alternatives/</loc>
+
+    <lastmod>2026-12-15</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/12/11/opencode-go-plus-pricing-analysis/</loc>
 
     <lastmod>2026-12-11</lastmod>
@@ -182,7 +191,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/claude-banked-reset-guide/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/google-cloud-300-free-trial-guide/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -191,7 +200,7 @@
   </url>
 
   <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/google-cloud-300-free-trial-guide/</loc>
+    <loc>https://blog.6yuwei.com/zh-cn/2026/10/19/claude-banked-reset-guide/</loc>
 
     <lastmod>2026-11-24</lastmod>
 
@@ -326,6 +335,15 @@
   </url>
 
   <url>
+    <loc>https://blog.6yuwei.com/zh-cn/2024/06/08/asia-vps-contabo-review/</loc>
+
+    <lastmod>2026-10-19</lastmod>
+
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/06/18/claude-codex-usage-limits-guide/</loc>
 
     <lastmod>2026-10-19</lastmod>
@@ -336,15 +354,6 @@
 
   <url>
     <loc>https://blog.6yuwei.com/zh-cn/2026/08/18/aseprite-extensions-pixel-art-workflow/</loc>
-
-    <lastmod>2026-10-19</lastmod>
-
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://blog.6yuwei.com/zh-cn/2024/06/08/asia-vps-contabo-review/</loc>
 
     <lastmod>2026-10-19</lastmod>
 
@@ -688,7 +697,7 @@
 
   <url>
     <loc>https://blog.6yuwei.com/zh-cn/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
