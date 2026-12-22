@@ -17,7 +17,7 @@ tags:
   - AI Evaluation
   - Benchmarks
 date: 2026-08-31 14:41:53
-updated: 2026-08-31 14:41:53
+updated: 2026-12-22 08:00:00
 ---
 
 ![Five AI evaluation methods connected to a central processor](cover.jpg)
@@ -127,7 +127,7 @@ Do not copy only the first-place model. Inspect score uncertainty, rank spread, 
 
 Its Intelligence Index is a weighted composite of multiple evaluations rather than a mysterious single exam. The separate [Coding Agents](https://artificialanalysis.ai/agents/coding-agents) benchmark presents success rate alongside cost, time, and token usage, making it useful for deployment decisions.
 
-Methods and index versions change, so cite the version and date. The composite intelligence methodology remains primarily English and text based; multilingual, image, and speech capabilities have separate evaluations. For a deeper walkthrough, read our [Artificial Analysis definitive guide](/en/2026/08/17/artificial-analysis-definitive-guide-llm-selection/).
+Methods and index versions change, so cite the version and date. Any Intelligence Index score published before 2026-12-18 comes from the index version current at the time and cannot be compared directly with v5.1; see [what changed in v5.1](/en/2026/08/17/artificial-analysis-definitive-guide-llm-selection/). The composite intelligence methodology remains primarily English and text based; multilingual, image, and speech capabilities have separate evaluations. For a deeper walkthrough, read our [Artificial Analysis definitive guide](/en/2026/08/17/artificial-analysis-definitive-guide-llm-selection/).
 
 ### SWE-bench: Repairing Real GitHub Repositories
 

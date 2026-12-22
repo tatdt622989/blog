@@ -1,7 +1,7 @@
 ---
 title: GPT-6 Sol 与 Luna 发布：Artificial Analysis 评分、API 价格与选型
 date: 2026-09-23 08:33:00
-updated: 2026-09-23 08:33:00
+updated: 2026-12-22 08:00:00
 description: GPT-6 Sol 与 Luna 于 2026 年 9 月 22 日发布。本文对比官方 API 规格、标准与缓存单价、长上下文费率，以及 Artificial Analysis 的 Intelligence Index 分数与单项评测成本，说明如何选择 Sol 或 Luna。
 permalink: 2026/09/23/gpt-6-sol-luna-pricing-aa-review/
 translation_key: gpt-6-sol-luna-pricing-aa-review
@@ -21,7 +21,7 @@ tags:
 
 **GPT-6 Sol 与 GPT-6 Luna 已于 2026 年 9 月 22 日发布。这次更新的实际卖点，是把更先进的推理与智能体能力带到更低的 API 价位。** 不过，Sol 和 Luna 不是同一模型的快慢模式：Sol 面向复杂编程与多步骤智能体任务；Luna 更适合目标明确、调用量大且预算敏感的工作。
 
-我在 9 月 23 日查看 Artificial Analysis 实时榜单时，Sol 的最高推理档位得 48 分，Luna 得 37 分；与此同时，Luna 在该综合评测中的单项任务成本约为 7 美分。与其只问“谁全面胜出”，不如看两者怎样取舍。本文将 OpenAI 自行公布的测试与 Artificial Analysis 的独立评测分开整理，并附上[同日发布的 Claude Opus 5.5 评测分析](/zh-cn/2026/09/23/claude-opus-5-5-launch-benchmarks-pricing/)作为参照。
+我在 9 月 23 日查看 Artificial Analysis 实时榜单时，Sol 的最高推理档位得 48 分，Luna 得 37 分；与此同时，Luna 在该综合评测中的单项任务成本约为 7 美分。这是当时版本的分数，不能和 v5.1 直接比，差异见 [v5.1 版本对照](/zh-cn/2026/08/17/artificial-analysis-definitive-guide-llm-selection/)。与其只问“谁全面胜出”，不如看两者怎样取舍。本文将 OpenAI 自行公布的测试与 Artificial Analysis 的独立评测分开整理，并附上[同日发布的 Claude Opus 5.5 评测分析](/zh-cn/2026/09/23/claude-opus-5-5-launch-benchmarks-pricing/)作为参照。
 
 <!--more-->
 

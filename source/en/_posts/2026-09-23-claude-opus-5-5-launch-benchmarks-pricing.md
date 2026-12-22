@@ -1,7 +1,7 @@
 ---
 title: "Claude Opus 5.5 Launch: AA Leadership, Pricing, and Benchmark Analysis"
 date: 2026-09-23 00:56:00
-updated: 2026-09-24 23:44:00
+updated: 2026-12-22 08:00:00
 description: "Claude Opus 5.5 leads AA at 58. Compare all nine official benchmarks, five effort levels, API prices, subscription resets, and migration changes."
 permalink: 2026/09/23/claude-opus-5-5-launch-benchmarks-pricing/
 translation_key: claude-opus-5-5-launch-benchmarks-pricing
@@ -20,7 +20,7 @@ tags:
 
 ![Editorial illustration of Claude Opus 5.5 agentic coding, document work, and efficiency](cover.jpg)
 
-**Claude Opus 5.5 is available, and Artificial Analysis lists it first with an Intelligence Index score of 58.** Higher capability and lower token prices make this a release worth examining. There is one essential distinction: the headline score uses maximum reasoning effort, while Anthropic's estimated 40% task-cost reduction concerns typical work at default settings.
+**Claude Opus 5.5 is available, and Artificial Analysis lists it first with an Intelligence Index score of 58.** That score comes from the index version current at the time and cannot be compared directly with v5.1; see [what changed in v5.1](/en/2026/08/17/artificial-analysis-definitive-guide-llm-selection/). Higher capability and lower token prices make this a release worth examining. There is one essential distinction: the headline score uses maximum reasoning effort, while Anthropic's estimated 40% task-cost reduction concerns typical work at default settings.
 
 This launch-day analysis compares the announcement, API documentation, the complete official benchmark chart, and live Artificial Analysis pages. **It is source-based reporting, not a claim that this blog has independently tested the model.**
 

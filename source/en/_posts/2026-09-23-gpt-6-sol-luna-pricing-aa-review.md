@@ -1,7 +1,7 @@
 ---
 title: "GPT-6 Sol and Luna: Artificial Analysis Scores, API Prices, and How to Choose"
 date: 2026-09-23 08:33:00
-updated: 2026-09-23 09:57:11
+updated: 2026-12-22 08:00:00
 description: "Compare GPT-6 Sol and Luna API prices, cache discounts, context limits, Artificial Analysis scores, benchmark costs, and model-selection tradeoffs."
 permalink: 2026/09/23/gpt-6-sol-luna-pricing-aa-review/
 translation_key: gpt-6-sol-luna-pricing-aa-review
@@ -21,7 +21,7 @@ tags:
 
 **GPT-6 Sol and GPT-6 Luna became available on September 22, 2026. The practical pitch is newer reasoning and agent capabilities at lower API prices.** They are not simply two speed settings for one model: Sol targets complex coding and agentic workflows, while Luna is positioned for focused, high-volume work where cost matters.
 
-On September 23, Artificial Analysis listed Sol at 48 points and Luna at 37 at their highest reasoning settings. Luna’s measured cost per task in the composite evaluation was about seven cents. The useful question is therefore less “which model wins at everything?” and more “where does the additional capability justify its cost?” This article separates OpenAI’s own results from independent Artificial Analysis measurements. For a same-day product comparison, see the [Claude Opus 5.5 launch analysis](/en/2026/09/23/claude-opus-5-5-launch-benchmarks-pricing/).
+On September 23, Artificial Analysis listed Sol at 48 points and Luna at 37 at their highest reasoning settings. Luna’s measured cost per task in the composite evaluation was about seven cents. Those scores come from the index version current at the time and cannot be compared directly with v5.1; see [what changed in v5.1](/en/2026/08/17/artificial-analysis-definitive-guide-llm-selection/). The useful question is therefore less “which model wins at everything?” and more “where does the additional capability justify its cost?” This article separates OpenAI’s own results from independent Artificial Analysis measurements. For a same-day product comparison, see the [Claude Opus 5.5 launch analysis](/en/2026/09/23/claude-opus-5-5-launch-benchmarks-pricing/).
 
 <!--more-->
 

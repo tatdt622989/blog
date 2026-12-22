@@ -1,7 +1,7 @@
 ---
 title: Claude Opus 5.5 发布：AA 登顶、价格降幅与完整评测解读
 date: 2026-09-23 00:56:00
-updated: 2026-09-24 23:44:00
+updated: 2026-12-22 08:00:00
 description: Claude Opus 5.5 正式发布，以 58 分登顶 Artificial Analysis。汇总官方九项基准测试、五档推理强度、API 与缓存价格、订阅额度重置，以及开发者迁移前必须处理的四项不兼容变更，说明最高分与实际使用成本的区别。
 permalink: 2026/09/23/claude-opus-5-5-launch-benchmarks-pricing/
 translation_key: claude-opus-5-5-launch-benchmarks-pricing
@@ -20,7 +20,7 @@ tags:
 
 ![Claude Opus 5.5 智能体编程、文档处理与效率提升主题插画](cover.jpg)
 
-**Claude Opus 5.5 正式发布，在 Artificial Analysis 最新智能指数中以 58 分排名第一。** 这次发布同时带来了更高的能力上限和更低的调用单价。不过，58 分对应最高推理强度，而“成本降低 40%”是官方对默认设置下典型任务的估算，不能直接把两者拼成同一种使用体验。
+**Claude Opus 5.5 正式发布，在 Artificial Analysis 最新智能指数中以 58 分排名第一。** 这是当时版本的分数，不能和 v5.1 直接比，差异见 [v5.1 版本对照](/zh-cn/2026/08/17/artificial-analysis-definitive-guide-llm-selection/)。这次发布同时带来了更高的能力上限和更低的调用单价。不过，58 分对应最高推理强度，而“成本降低 40%”是官方对默认设置下典型任务的估算，不能直接把两者拼成同一种使用体验。
 
 本文核对 Anthropic 公告、API 文档、官方完整评测图和 Artificial Analysis 实时页面，分析性能、计费与迁移细节。**这是发布首日的资料分析，尚不包含本站自行运行的模型实测。**
 
