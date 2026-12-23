@@ -1,0 +1,13 @@
+# hexo-generator-json-content 把這幾個相依套件寫成 latest，重新解析時會自己跳到新版。
+# 固定在原本 package-lock.json 的版本；要升級時再一起改。
+overrides:
+  hexo-util: 2.6.0
+  hexo@6.3.0>hexo-util: 2.7.0
+  hexo-cli>hexo-util: 2.7.0
+  hexo-generator-json-content>keyword-extractor: 0.0.21
+  hexo-generator-json-content>moment: 2.29.1
+
+# 需要執行安裝腳本的套件要逐一列在這裡。
+# fsevents 只在 macOS 安裝，套件已附編譯好的檔案，不用再編譯。
+allowBuilds:
+  fsevents: false

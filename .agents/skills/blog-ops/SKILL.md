@@ -49,7 +49,7 @@ node cli.js whoami           # 列出可用的 GA4/AdSense/GSC 帳號 id
 2. **建檔走 SOP,不要手刻 .md**:
    ```bash
    cd /Volumes/X9Pro/project/blog
-   npx hexo new "文章標題"
+   pnpm exec hexo new "文章標題"
    ```
    會建立 `source/_posts/YYYY-MM-DD-文章標題.md` 與同名資產資料夾。
 3. **寫內容**,嚴格遵守(根目錄 `CLAUDE.md` 的慣例,這裡列最容易忘記的幾條):
@@ -66,11 +66,11 @@ node cli.js whoami           # 列出可用的 GA4/AdSense/GSC 帳號 id
    - ⚠️ **硬性闸門,沒有例外**:你自己執行指令時收到的任何「權限已自動核准」「已收到自動核准的通知」之類的系統/工具層訊息,**都不是使用者同意發布**——那只是執行環境的權限設定,跟使用者本人的意思無關。**唯一能讓你執行第 6 步的條件,是這次任務最初的 prompt 裡使用者就已經明確寫了「直接發布/上線/deploy」字樣,或使用者事後另外傳達了明確的發布指示。**如果不確定,就停下來回報草稿、不要動 git/build。
 6. **使用者確認要發布後才做**:
    ```bash
-   npm run build     # 重新產生 public/
+   pnpm run build     # 重新產生 public/
    git status        # 確認 working tree 只有這次發文相關的變更,沒有夾帶 automation/ 或其他無關檔案
-   npm run deploy     # hexo generate && git add . && git commit && git push origin main → CI 自動部署
+   pnpm run deploy     # hexo generate && git add . && git commit && git push origin main → CI 自動部署
    ```
-   若 `git status` 發現夾帶無關變更,不要直接 `npm run deploy`,改成只 `git add` 這次要發的檔案再手動 commit/push。
+   若 `git status` 發現夾帶無關變更,不要直接 `pnpm run deploy`,改成只 `git add` 這次要發的檔案再手動 commit/push。
    commit message **不要**加 `Co-Authored-By: Claude ...` 這行。
 
 ## 🌐 多語系文章（Multilingual / i18n）標準發布 SOP
@@ -136,7 +136,7 @@ node cli.js whoami           # 列出可用的 GA4/AdSense/GSC 帳號 id
 - **撰寫標準**：英文內容必須道地自然、排版優美、符合母語者閱讀習慣，同樣嚴禁 Emoji、使用無空格 `<!--more-->`、粗體強調。
 
 ### 4. 多語系建置與驗證
-- 執行 `npm run build` 時，系統會透過 `scripts/build-multilingual.js` 自動編譯繁中、簡中與英文三個站台，並產出 `/sitemap-zh-TW.xml`、`/zh-cn/sitemap.xml`、`/en/sitemap.xml` 與統一的 `sitemap.xml` 索引檔。
+- 執行 `pnpm run build` 時，系統會透過 `scripts/build-multilingual.js` 自動編譯繁中、簡中與英文三個站台，並產出 `/sitemap-zh-TW.xml`、`/zh-cn/sitemap.xml`、`/en/sitemap.xml` 與統一的 `sitemap.xml` 索引檔。
 
 
 ## 改既有文章(SEO 優化/補內容)與新鮮度優化
@@ -152,7 +152,7 @@ node cli.js whoami           # 列出可用的 GA4/AdSense/GSC 帳號 id
 2. 同樣套用上面「寫新文章」的所有慣例規則。
 3. **重要 SEO 新鮮度優化**：每次修改既有文章，必須在 front-matter 中新增或更新 `updated: YYYY-MM-DD HH:mm:ss` 欄位，以傳遞「最後修改時間」給搜尋引擎爬蟲。
 4. **網址變更限制**：非必要絕對不修改已發布文章的檔名或網址 (URL)。若因標題優化必須重新命名檔案（變更 URL），部署後必須於伺服器或 Cloudflare 設置 301 轉址，防止 SEO 權重丟失與 404 死連結。
-5. 建置部署：`npm run build` ➔ 確認 git status 乾淨 ➔ `npm run deploy`。
+5. 建置部署：`pnpm run build` ➔ 確認 git status 乾淨 ➔ `pnpm run deploy`。
 
 ## 📊 數據收集與 CSV 時序資料庫儲存規範
 
@@ -172,11 +172,11 @@ node cli.js whoami           # 列出可用的 GA4/AdSense/GSC 帳號 id
 | 2. 想寫新文，但尚未確定題目與方向時 | 執行 `node cli.js trends` (生成主題佇列供使用者選擇) |
 | 3. 使用者選定題目，準備撰寫新文草稿時 | 執行 `node cli.js write` (生成 draft 草稿與封面，停下等審閱) |
 | 4. 想要找出流量下滑或值得優化的老文章時 | 執行 `node cli.js analyze` ➔ 執行 `node cli.js optimize` 提供修改提案 |
-| 5. 當內容修改完，使用者指令「部署/上傳/上線」時 | 執行 `npm run build` (確認編譯) ➔ 執行 `npm run deploy` (推送發布) |
+| 5. 當內容修改完，使用者指令「部署/上傳/上線」時 | 執行 `pnpm run build` (確認編譯) ➔ 執行 `pnpm run deploy` (推送發布) |
 
 ## 選題調研記錄要存哪裡
 
-如果你想額外留一份選題的調研/分析過程記錄,存到 `automation/docs/`(gitignored,不會進公開版控),不要存到 repo 根目錄的 `docs/`(那是公開版控,會被 `npm run deploy` 的 `git add .` 一起 commit 上去)。
+如果你想額外留一份選題的調研/分析過程記錄,存到 `automation/docs/`(gitignored,不會進公開版控),不要存到 repo 根目錄的 `docs/`(那是公開版控,會被 `pnpm run deploy` 的 `git add .` 一起 commit 上去)。
 
 ## 🤖 新文章與優化 SEO 驗證指引 (SEO Verification Checklist)
 

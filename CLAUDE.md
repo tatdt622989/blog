@@ -6,7 +6,8 @@
 ## 環境
 
 - Node 版本：`v18.15.0`（見 `.nvmrc`，建議 `nvm use`）
-- 套件已安裝在 `node_modules/`，需要時 `npm install`
+- 套件管理用 pnpm，版本寫在 `package.json` 的 `packageManager`；沒有 pnpm 時先 `npm install -g pnpm@12.30.1`（Node 18 內建的 Corepack 太舊，裝不起來）
+- 套件已安裝在 `node_modules/`，需要時 `pnpm install`；不要用 `npm install`，會多出 `package-lock.json`
 
 ## 重要前提：CI/CD 已設定，push 即自動部署
 
@@ -18,14 +19,14 @@
 
 → **所以部署 = 把含 `public/` 的變更 push 到 `main`，不需要任何手動部署動作。**
 
-關鍵：`public/`（產出的靜態檔）**會進版控**，不在 `.gitignore`。CI 上傳的就是 repo 裡的 `public/`，因此 **push 前一定要先 `npm run build` 重新生成 `public/`**，否則部署的會是舊內容。
+關鍵：`public/`（產出的靜態檔）**會進版控**，不在 `.gitignore`。CI 上傳的就是 repo 裡的 `public/`，因此 **push 前一定要先 `pnpm run build` 重新生成 `public/`**，否則部署的會是舊內容。
 
 ## 發文流程
 
 ### 1. 建立文章
 
 ```bash
-npx hexo new "文章標題"
+pnpm exec hexo new "文章標題"
 ```
 
 - 產生 `source/_posts/YYYY-MM-DD-文章標題.md`（檔名格式見 `_config.yml` 的 `new_post_name`）
@@ -99,23 +100,23 @@ tags:
 ### 3. 本機預覽
 
 ```bash
-npm run server   # hexo server，預設 http://localhost:4000
+pnpm run server   # hexo server，預設 http://localhost:4000
 ```
 
 ### 4. 生成靜態檔
 
 ```bash
-npm run build    # hexo generate → 重新產生 public/
+pnpm run build    # hexo generate → 重新產生 public/
 ```
 
-若改動較大或產出怪異，先 `npm run clean`（`hexo clean`）再 build。
+若改動較大或產出怪異，先 `pnpm run clean`（`hexo clean`）再 build。
 
 ### 5. 部署（push 到 main）
 
 最簡單的方式是專案內建的：
 
 ```bash
-npm run deploy
+pnpm run deploy
 ```
 
 它等同於：
@@ -126,16 +127,16 @@ hexo generate && git add . && git commit -m "Updated Articles" && git push origi
 
 push 後 GitHub Actions 會自動把 `public/` 部署到伺服器。
 
-## ⚠️ `npm run deploy` 的注意事項
+## ⚠️ `pnpm run deploy` 的注意事項
 
-`npm run deploy` 內含 `git add .`，會把 **working tree 裡所有變更**一起 commit。
+`pnpm run deploy` 內含 `git add .`，會把 **working tree 裡所有變更**一起 commit。
 因此**只有在「本次變更全都是文章相關內容」時**才能直接跑，例如：
 
 - 新增/修改 `source/_posts/` 的文章
 - 新增/修改文章封面、圖片
 - 對應重新生成的 `public/`
 
-**若 working tree 夾帶無關變更，不要直接跑 `npm run deploy`**，否則會把不該上線的檔案一起推上去並自動部署。常見要排除的：
+**若 working tree 夾帶無關變更，不要直接跑 `pnpm run deploy`**，否則會把不該上線的檔案一起推上去並自動部署。常見要排除的：
 
 - `docs/` 臨時文件、測試檔
 - 與本次發文無關的設定修改
@@ -147,7 +148,7 @@ push 後 GitHub Actions 會自動把 `public/` 部署到伺服器。
 網站前面有 Cloudflare，**靜態圖片（png 等）會被快取約 4 小時**（`cache-control: max-age=14400`），但文章 HTML 是 `cf-cache-status: DYNAMIC`（不快取）。
 
 - **封面圖（cover.jpg / cover.png）嚴禁改名**：封面檔名**一律固定為 `cover.jpg`（或原格式副檔名），絕對禁止改名為 `cover-v2`、`cover-v3` 等**。
-- **快取更新一律由參數版號處理**：建置流程 `npm run build`（即 `node scripts/optimize-public-images.js`）會自動計算圖片內容的 MD5 hash，並在產出的 HTML 中自動注入 `?v=hash` 版本號參數（包含 `srcset` 的所有響應式卡片變體）。當圖片內容更新時，產出的版本號會自動變更，訪客與 CDN 即會立即載入新圖，不需要也不允許修改實體檔名。
+- **快取更新一律由參數版號處理**：建置流程 `pnpm run build`（即 `node scripts/optimize-public-images.js`）會自動計算圖片內容的 MD5 hash，並在產出的 HTML 中自動注入 `?v=hash` 版本號參數（包含 `srcset` 的所有響應式卡片變體）。當圖片內容更新時，產出的版本號會自動變更，訪客與 CDN 即會立即載入新圖，不需要也不允許修改實體檔名。
 - **內文其他圖片**：若需要立即穿透快取，使用 URL 版本號參數（例如 `panel.png?v=2`），或至 Cloudflare 後台 Purge Cache。
 - 自己的瀏覽器另外用 **Cmd + Shift + R** 硬刷。
 
@@ -155,9 +156,9 @@ push 後 GitHub Actions 會自動把 `public/` 部署到伺服器。
 
 1. 編輯 `source/_posts/` 文章
 2. 補上封面與相關圖片
-3. `npm run build` 確認 `public/` 正常生成
+3. `pnpm run build` 確認 `public/` 正常生成
 4. `git status` 確認 working tree 沒有夾帶無關檔案
-5. 確認全是文章相關內容後，`npm run deploy`（或手動 commit + `git push origin main`）
+5. 確認全是文章相關內容後，`pnpm run deploy`（或手動 commit + `git push origin main`）
 6. CI 自動部署，稍後到 https://blog.6yuwei.com 確認
 
 ## 專案結構速查
