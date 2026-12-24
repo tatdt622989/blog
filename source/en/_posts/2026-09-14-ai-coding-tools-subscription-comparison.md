@@ -1,9 +1,9 @@
 ---
-title: "AI Coding Subscriptions Compared (2026): Claude Code vs Codex vs Cursor vs Copilot Pricing"
+title: "AI Coding Subscription Comparison (December 2026): Claude Code vs Codex vs Cursor, $20 to $200"
 date: 2026-09-14 01:45:00
-updated: 2026-11-03 12:00:00
+updated: 2026-12-24 14:00:00
 translation_key: ai-frontend-coding-subscriptions-value-guide
-description: "Nov 2026 AI coding plans: Copilot Pro $10, Claude Code and Codex from $20, Claude Max 20× is now Ultra, Cursor joined X. Which is the best value?"
+description: "AI coding subscriptions compared for December 2026: what to buy at $20, $30, $100 or $200 a month, and whether ChatGPT chat eats your Codex limits."
 permalink: 2026/09/14/ai-coding-tools-subscription-comparison/
 translations:
   zh-TW: "/2026/09/14/ai-coding-tools-subscription-comparison/"
@@ -21,61 +21,130 @@ tags:
 
 ![AI coding subscription pricing comparison for 2026](cover.jpg)
 
-**Short answer (checked against official pricing pages on November 3, 2026):** on a $10 budget, pick **GitHub Copilot Pro**. At $20, **Claude Pro** (includes Claude Code) or **ChatGPT Plus** (includes Codex) gives the most agent usage. Heavy daily users should move up to **Claude Max** at $100, **Claude Ultra** at $200, or **ChatGPT Pro**. On October 30, Claude renamed Max 20× to Ultra and dropped the 5-hour limit for verified accounts. Since October 12, **Cursor** is sold as the X Subscription: the included allowance covers Grok models only, and Claude or GPT usage is billed separately at API list prices.
+**At $20 a month, buy ChatGPT Plus. At $30, buy ChatGPT Plus and Grok Build Plus ($28 total). At $100, buy ChatGPT Pro 100. At $200, buy Claude Ultra.** If you mainly want Claude models, go with Claude Pro at $20 or Claude Max at $100 instead. Cursor is now called Grok Build, and existing subscribers shouldn't rush to cancel or switch. Also new: since December 14, 2026, OpenAI has been moving advanced ChatGPT chats onto the same allowance as Codex, account by account.
 
 <!--more-->
 
-## November 2026 price table
+## Start with your budget: $20, $30, $100 or $200 a month
 
-Individual plans, USD per month, excluding tax. Data as of **2026-11-03**.
-
-| Tool | Plans and monthly price | How usage is measured | Models |
-| --- | --- | --- | --- |
-| **Claude Code** | Pro $20 (about $17/mo billed annually), Max $100, Ultra $200 | 5-hour session limit plus weekly limit, shared with the Claude apps; Max is 5× Pro; Ultra has 10× Pro weekly usage and no 5-hour limit on verified accounts | Opus, Sonnet, Haiku; Fable up to 50% of weekly limits on Max and Ultra |
-| **Codex** | Free, Go $8, Plus $20, Pro $100 / $200 / $500 | Plus has estimated messages per 5 hours by model; Pro currently has no 5-hour limit, only a weekly allowance | GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Astra, GPT-6 Luna |
-| **GitHub Copilot** | Free, Pro $10, Pro+ $39, Max $100 | Monthly AI Credits (1 credit = $0.01): 1,500 / 7,000 / 20,000; code completions are not charged | A selection of models on Pro; premium models from Pro+ |
-| **Cursor (X Subscription)** | Plus $8, Premium $30, Super $100, Ultra $200 | Weekly pool shared with Grok; Premium, Super and Ultra are 4×, 15× and 50× Plus | Included usage is Grok only; third-party models need Premium or above and are billed at API list price |
-
-Sources: [Claude pricing](https://claude.com/pricing), [Max plan](https://support.claude.com/en/articles/11049741-what-is-the-max-plan), [Codex pricing](https://learn.chatgpt.com/docs/pricing), [Copilot plans](https://docs.github.com/en/copilot/get-started/plans), [Cursor pricing](https://cursor.com/pricing).
-
-## Which plan is the best value? Pick by budget
-
-| Monthly budget | Pick | Why |
+| Budget | Buy this | What you can get, and the limits |
 | --- | --- | --- |
-| Under $10 | **Copilot Pro** | $10 buys $15 of AI Credits with unlimited completions; X Plus at $8 works if Grok is enough |
-| About $20 | **Claude Pro** or **ChatGPT Plus** | Used fully, multi-source estimates put their usage value far above the price; Claude Free does not include Claude Code |
-| $30 | **Cursor Premium** | Only if you want the Cursor editor; Claude and GPT usage costs extra |
-| $100 | **Claude Max**, **ChatGPT Pro 100**, **Copilot Max** | Copilot Max currently includes $200 of credits (the flex part can change); the other two publish no token figures |
-| $200+ | **Claude Ultra**, **ChatGPT Pro 200 / 500** | Neither has a 5-hour limit (Ultra requires account verification); only Pro 500 gets Codex Ultrafast mode |
+| **$20** | **ChatGPT Plus $20**<br>Instant text chats don't use up your Codex allowance | Claude Pro $20<br>ChatGPT Plus $20<br>Grok Build Plus $8<br>GitHub Copilot Pro $10<br>**5-hour limit**: yes on Claude and ChatGPT; Grok only lists a weekly limit; Copilot doesn't say<br>**Chat shares the allowance**: yes on all four; ChatGPT Plus is still being merged in stages |
+| **$30** | **ChatGPT Plus $20 + Grok Build Plus $8 ($28 total)**<br>Two separate allowances, so when one runs out you use the other | Grok Build Premium $30<br>Claude Pro $20 + Grok Build Plus $8 ($28 total)<br>ChatGPT Plus $20 + Grok Build Plus $8 ($28 total)<br>**5-hour limit**: yes on Claude and ChatGPT; Grok only lists a weekly limit<br>**Chat shares the allowance**: yes, within each company's own plan; ChatGPT Plus is still being merged in stages |
+| **$100** | **ChatGPT Pro 100 $100**<br>Currently no 5-hour limit to stop you mid-task | Claude Max $100<br>ChatGPT Pro 100 $100<br>Grok Build Super $100<br>GitHub Copilot Pro+ $39<br>GitHub Copilot Max $100<br>**5-hour limit**: yes on Claude; currently none on ChatGPT; Grok only lists a weekly limit; Copilot doesn't say<br>**Chat shares the allowance**: yes on all four |
+| **$200** | **Claude Ultra $200**<br>Officially 10 times the weekly usage of Claude Pro | Claude Ultra $200<br>ChatGPT Pro 200 $200<br>Grok Build Ultra $200<br>Claude Max $100 + ChatGPT Pro 100 $100 ($200 total)<br>**5-hour limit**: none on Claude Ultra once verified, yes on Claude Max; currently none on ChatGPT; Grok only lists a weekly limit<br>**Chat shares the allowance**: yes on all three |
 
-**Usage per dollar:** Copilot and Cursor charge third-party models at API prices. With flex credits, Copilot gives roughly **1.5× to 2×** its price; Cursor with Claude or GPT is **1×**. Anthropic and OpenAI do not publish token amounts. Multi-source estimates on my [Atlas ranking](https://atlas.6yuwei.com) as of October 19 range from a few times to dozens of times the price, with the highest samples at about 77× for Claude Max (formerly Max 5×) and 22× for ChatGPT Plus. These are research estimates, not guarantees. For how the multiplier works and common traps, see [How to buy AI subscriptions for the best value](/en/2026/09/17/how-to-buy-ai-subscriptions-best-value/).
+These are US dollar web prices as of **December 22, 2026**, billed monthly. Grok Build adds tax on top and Claude depends on your region, so a plan that exactly matches your budget can go over it at checkout. Sources: [Claude](https://claude.com/pricing), [ChatGPT](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers), [Grok Build](https://docs.grok.com/x-subscription/pricing), [GitHub Copilot](https://github.com/features/copilot/plans).
 
-## Claude Code plans: Pro, Max or Ultra?
+Two cases where the answer changes:
 
-- **Claude Code is included from Pro**; Free does not include it. Fable on Pro requires usage credits, while Max and Ultra can spend up to 50% of their weekly limit on Fable.
-- **Since October 30, Max 5× is called Max and Max 20× is called Ultra.** Prices are unchanged and existing subscribers need to do nothing. Verified Ultra accounts no longer have a 5-hour limit, only a weekly limit of 10× Pro; newer accounts keep a temporary 5-hour limit until verified. [Claude pricing](https://claude.com/pricing), [Claude Code plan help](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)
-- **Since September 14, the weekly limit is 125% of the pre-promotion baseline**, about 16.7% less than the 150% promotion. The 5-hour limit was not part of this change. [Official announcement](https://x.com/ClaudeDevs/status/2093742321473065266), [clarification](https://x.com/ClaudeDevs/status/2093742322525810912)
-- **The monthly $100 / $200 API credits on Max and Ultra cannot be used in Claude Code.** Usage credits beyond your limits are billed at API rates. [Anthropic help](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)
+- **You have $30 and mostly use Grok**: get Grok Build Premium, which has 4 times the usage of Plus.
+- **You're eyeing Grok Build Plus at $8**: it can't run Claude, Gemini or other third-party models, so it isn't a cheaper version of the old Cursor Pro.
 
-## Which ChatGPT plan for Codex?
+## All prices and sources
 
-- **Plus at $20 allows roughly** 15 to 160 local messages per 5 hours on GPT-6.1 Sol, 35 to 285 on GPT-6.1 Terra, 5 to 45 on GPT-6 Astra and 350 to 3,000 on GPT-6 Luna, with weekly limits on top.
-- **GPT-6.1 Terra arrived on October 26.** Its API price is half of GPT-6.1 Sol, it is available in Codex on Plus and Pro, and it allows roughly twice as many messages per 5 hours as Sol, which suits everyday tasks. [OpenAI announcement](https://openai.com/index/introducing-gpt-6-1-terra/)
-- **Pro comes in $100, $200 and $500 tiers**, none of which currently has a 5-hour limit. Only the $500 tier includes Ultrafast. New sign-ups for the $200 tier were paused on September 10 and reopened at the end of September with a changed allowance for new subscribers.
-- **Free and Go can run light Codex tasks** on GPT-6 Luna as it rolls out. GPT-5.5 was retired from Codex on October 14. [Codex pricing](https://learn.chatgpt.com/docs/pricing)
+| Tool | Individual plans (USD) | Source and date checked |
+| --- | --- | --- |
+| **Claude Code** | Pro $20 monthly, or $200 paid once a year (about $17 a month)<br>Max $100 a month<br>Ultra $200 a month | [Claude pricing](https://claude.com/pricing)<br>2026-12-22 |
+| **Codex** | ChatGPT Plus $20 a month<br>Pro 100 $100 a month<br>Pro 200 $200 a month<br>Pro 500 $500 a month | [OpenAI plan guide](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)<br>2026-12-22 |
+| **Grok Build (formerly Cursor)** | Plus $8 monthly, $80 yearly<br>Premium $30 monthly, $300 yearly<br>Super $100 monthly, $1,000 yearly<br>Ultra $200 monthly, $2,000 yearly | [X Subscription pricing](https://docs.grok.com/x-subscription/pricing)<br>2026-12-22 |
+| **GitHub Copilot** | Pro $10 a month<br>Pro+ $39 a month<br>Max $100 a month | [Copilot plans](https://github.com/features/copilot/plans)<br>2026-12-22 |
 
-Background on the new models and Pro 500 is in the [OpenAI DevDay 2026 recap](/en/2026/09/30/openai-devday-2026-announcements/); for running out of quota, see the [Claude and Codex usage limits guide](/en/2026/06/18/claude-codex-usage-limits-guide/).
+Claude Max and Ultra have no annual option. Claude prices on iOS and Android can differ from the web.
 
-## Is Cursor still worth it after the X Subscription change?
+## Does ChatGPT chat use up your Codex limits?
 
-- **Since October 12, Cursor is bundled with Grok and X Premium** as the X Subscription. Premium at $30 includes the former Cursor Pro benefits. [xAI announcement](https://x.ai/news/x-subscription)
-- **Included usage is Grok only.** Plus is Grok-only; Premium and above can use third-party models in Cursor, paid through top-ups at API list price.
-- **Existing Cursor subscribers are not switched automatically.** They keep their plan, price and included third-party usage, and get a prorated refund if they choose to switch.
+**Yes, except for ordinary Instant text chats.** Starting **December 14, 2026**, OpenAI began moving Plus, Pro and Business to one usage allowance shared by ChatGPT and Codex ([release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)). Where that stands as of December 22:
 
-If you mainly code with Claude or GPT, subscribing to Claude Pro or ChatGPT Plus directly is now cheaper than going through Cursor; Cursor's value is its editor and agent interface. For a feature comparison, see [Claude Code vs Codex vs Cursor](/en/2026/05/06/claude-code-vs-codex-vs-cursor/).
+- **Pro and eligible self-serve Business seats**: already merged.
+- **Plus**: still rolling out, so some accounts may still have separate limits. The completion date is not published ([rollout status](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business)).
 
-## GitHub Copilot plans and AI Credits
+To see which system your account is on, open **Settings → Usage** in ChatGPT.
 
-- **All plans moved to AI Credits on June 1.** Base credits equal the price, plus a flex allotment that can change ($5 on Pro, $31 on Pro+, $100 on Max). [GitHub announcement](https://github.blog/news-insights/company-news/github-copilot-individual-plans-introducing-flex-allotments-in-pro-and-pro-and-a-new-max-plan/)
-- **Code completions and next edit suggestions are free on paid plans**, so Pro at $10 is enough if completions are what you need.
-- **From Pro up, you can delegate tasks to third-party coding agents** such as Claude and Codex (public preview), and the Copilot cloud agent is included too; Free gets neither.
+| Counts toward the shared allowance? | What |
+| --- | --- |
+| **No** | Instant text chats, including web search, Python and questions about uploaded files inside them; abuse limits still apply |
+| **Yes** | Codex, advanced models, Voice, image generation, and any time Instant switches itself to deeper reasoning |
+
+This list comes from [OpenAI's shared usage guide](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits).
+
+### How limits differ on Plus, Pro and Business
+
+| Plan | 5-hour limit | Weekly limit |
+| --- | --- | --- |
+| **Plus, Business Standard** | Yes | Yes; hitting either one stops you |
+| **Pro 100 / 200 / 500, Business Premium** | Currently none | Yes |
+
+"Currently" is OpenAI's own word on the [Codex pricing page](https://developers.openai.com/codex/pricing), so this could change. The size of the weekly allowance is not published, and neither is how much more each Pro tier gets than Plus. The 5x and 20x figures you may see online come from an old announcement; allowances have changed since, so don't plan around them.
+
+For teams, ChatGPT Business Standard is $25 per person monthly, or $20 a month billed yearly. Premium is $125 monthly, or $100 a month billed yearly ([Business billing guide](https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business), 2026-12-22). Prices can vary by country, and the checkout page shows the minimum number of seats.
+
+## Claude Pro vs Max vs Ultra: what's the difference?
+
+| Plan | Usage | 5-hour limit | Fable models |
+| --- | --- | --- | --- |
+| **Pro $20** | Baseline | Yes | Requires paid usage credits |
+| **Max $100** | 5 times Pro, both per 5 hours and per week | Yes | Up to 50% of your weekly allowance |
+| **Ultra $200** | 10 times Pro per week | None on verified accounts; temporary limit until then | Up to 50% of your weekly allowance |
+
+All three have a weekly limit. The actual number of messages or tokens is not published. Sources: [Ultra plan guide](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan), [Fable rules](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan), [pricing](https://claude.com/pricing) (2026-12-22).
+
+- **Chat draws on the same allowance**: Claude chat and Claude Code in the terminal or your IDE all share it ([official guide](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)).
+- **Ultra is the old Max 20x**, and Max is the old Max 5x. Prices didn't change and existing subscribers don't need to do anything ([announcement](https://claude.com/changelog/ultra-plan)).
+- **The bundled API credits don't pay for Claude Code**: Max includes $100 a month and Ultra $200, for API use only ([credit rules](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)).
+- **The holiday promotion ends January 3, 2027 at 4 p.m. PT**: until then, usage counts at half rate toward your limits, for accounts created before 10 a.m. PT on December 21, 2026 ([promotion details](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)). It's too short-lived to be a reason to subscribe.
+
+## Cursor is now Grok Build: what should new and existing users buy?
+
+Cursor was renamed Grok Build on November 30, 2026. For the full story, see [Cursor Is Now Grok Build](/en/2026/12/10/cursor-renamed-grok-build-plans-pricing/).
+
+### New customers: X Subscription only
+
+| Plan | Monthly price | Usage | Claude, Gemini and other third-party models |
+| --- | --- | --- | --- |
+| **Plus** | $8 | Baseline | Not available |
+| **Premium** | $30 | 4 times Plus | Available, billed separately |
+| **Super** | $100 | 15 times Plus | Available, billed separately |
+| **Ultra** | $200 | 50 times Plus | Available, billed separately |
+
+There is no $20 plan for new customers. Third-party models draw on prepaid credit at API prices from the first request and aren't part of the weekly allowance. Sources: [pricing](https://docs.grok.com/x-subscription/pricing), [models and billing](https://docs.grok.com/build/agents-window/models-and-pricing) (2026-12-22).
+
+- **Chat eats into your coding allowance**: Chat, Imagine, Voice, Grok Bot and Grok Build share one weekly pool ([usage limits](https://docs.grok.com/x-subscription/usage-limits)).
+- **Don't compare multipliers across companies**: Grok's 50 times is measured against its $8 Plus plan, Claude's 10 times against its $20 Pro plan. How much usage Grok Plus actually includes is not published.
+
+### Existing Cursor subscribers: check before you cancel
+
+The original Cursor **Pro $20, Pro+ $60 and Ultra $200** plans are closed to new customers, but current subscribers can keep theirs until they cancel or move to a new plan, and can switch between the old plans ([legacy plan guide](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans), 2026-12-22). There's no published end date, and no promise that it lasts forever.
+
+Check three things first:
+
+1. **Moving to the X Subscription is one-way**: canceling the new plan later won't bring the old one back. Unused time is refunded pro rata; if you pay through Apple, you have to cancel yourself and ask Apple for the refund ([switching guide](https://cursor.com/help/the-x-subscription/overview)).
+2. **If you simply cancel, you probably can't buy it back**: the old plans are no longer sold. After you cancel, the plan won't renew, and your paid features last until the end of the current billing period. Your account then drops to the free Hobby plan ([cancellation guide](https://grok.com/help/account-and-billing/cancel), 2026-12-24). If you might want the old plan again, ask support before you cancel.
+3. **Do you use Claude or GPT a lot?** Old plans reset monthly and include an allowance that works with third-party models. New plans reset weekly and charge extra for them. If you rely on those models, stay where you are.
+
+## What to do when you run out
+
+1. **Wait for the reset**: check whether you hit the 5-hour limit or the weekly one.
+2. **Buy credits**: best if you only go over now and then.
+3. **Upgrade**: do this if you run out every week. If the 5-hour limit is your only problem, ChatGPT Pro 100 at $100 currently doesn't have one, while Claude Max raises it to 5 times Pro.
+
+For how to check your usage and reset times, see the [Claude and Codex usage limits guide](/en/2026/06/18/claude-codex-usage-limits-guide/). If you haven't settled on a tool yet, start with [Claude Code vs Codex vs Cursor](/en/2026/05/06/claude-code-vs-codex-vs-cursor/).
+
+## Just want code completion? GitHub Copilot Pro at $10
+
+If all you need is completions in your editor rather than heavy agent use, Copilot is simpler than anything above. **Code completions are unlimited and cost no credits on paid plans**, so Pro at $10 a month is enough.
+
+What does cost credits is Copilot Chat, Copilot CLI and the cloud agent. They share one pool of AI Credits, and the cost depends on the model and the number of tokens ([billing guide](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing)).
+
+| Plan | Monthly price | Total AI Credits per month (base + flex) |
+| --- | --- | --- |
+| **Pro** | $10 | 1,500 (1,000 + 500) |
+| **Pro+** | $39 | 7,000 (3,900 + 3,100) |
+| **Max** | $100 | 20,000 (10,000 + 10,000) |
+
+Sources: [prices](https://github.com/features/copilot/plans), [credits and completions](https://docs.github.com/en/copilot/get-started/plans) (2026-12-22).
+
+- **One credit is worth $0.01**, so the 1,500 credits on Pro cover $15 of usage ([credit rates](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)).
+- **Flex credits can change**: only the base credits are tied to the subscription price ([GitHub announcement](https://blog.github.com/news-insights/company-news/github-copilot-individual-plans-introducing-flex-allotments-in-pro-and-pro-and-a-new-max-plan/)).
+- **Unused credits don't roll over**: they reset at 00:00 UTC on the 1st of each month, whatever your billing date ([reset rules](https://docs.github.com/copilot/concepts/billing/usage-based-billing-for-individuals)).
+- **Older annual subscriptions work differently**: until they expire, they keep the previous system of 300 premium requests a month on Pro and 1,500 on Pro+ ([premium requests guide](https://docs.github.com/en/enterprise-cloud@latest/copilot/managing-copilot/monitoring-usage-and-entitlements/about-premium-requests)).

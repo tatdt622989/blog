@@ -1,9 +1,9 @@
 ---
-title: "AI 寫程式訂閱比較 2026：Claude Code、Codex、Cursor、Copilot 價格與額度"
+title: "AI 寫程式訂閱比較（2026 年 12 月）：Claude Code、Codex、Cursor 每月 $20 到 $200 怎麼選"
 date: 2026-09-14 01:45:00
-updated: 2026-11-03 12:00:00
+updated: 2026-12-24 14:00:00
 translation_key: ai-frontend-coding-subscriptions-value-guide
-description: "2026 年 11 月 AI 寫程式訂閱比較：Copilot Pro $10 最便宜，Claude Code 與 Codex 都從 $20 起，Claude Max 20× 已改名 Ultra 並取消 5 小時上限，Cursor 改為 X 訂閱。一表看懂各方案月費、額度與依預算怎麼選最划算。"
+description: "2026 年 12 月 AI 寫程式訂閱比較：每月 $20、$30、$100、$200 各買得到哪些方案、該選哪個。整理 Cursor 改名 Grok Build 後的新舊方案、Claude Pro 與 Max、Ultra 的差別，以及 ChatGPT 聊天會不會吃掉 Codex 額度。"
 translations:
   zh-CN: "/zh-cn/2026/09/14/ai-coding-tools-subscription-comparison/"
   en: "/en/2026/09/14/ai-coding-tools-subscription-comparison/"
@@ -21,61 +21,130 @@ permalink: 2026/09/14/ai-coding-tools-subscription-comparison/
 
 ![2026 AI 寫程式訂閱方案價格比較](cover.jpg)
 
-**結論（2026 年 11 月 3 日查核官方價格頁）**：只想花 $10，選 **GitHub Copilot Pro**；$20 價位想要最多 agent 用量，選 **Claude Pro**（含 Claude Code）或 **ChatGPT Plus**（含 Codex）；每天重度使用再升 $100 的 **Claude Max**、$200 的 **Claude Ultra** 或 **ChatGPT Pro**。Claude 10 月 30 日把 Max 20× 改名為 Ultra，已驗證帳號不再有 5 小時上限。**Cursor** 10 月 12 日起改賣 X 訂閱，新方案內含額度只給 Grok 模型，用 Claude、GPT 要另外按 API 牌價付費。
+**每月 $20 買 ChatGPT Plus，$30 買 ChatGPT Plus 加 Grok Build Plus（共 $28），$100 買 ChatGPT Pro 100，$200 買 Claude Ultra。** 主要想用 Claude 模型的話，$20 和 $100 改買 Claude Pro、Claude Max。Cursor 已經改名 Grok Build，舊用戶先別急著取消或切換。另外，ChatGPT 的進階聊天從 2026 年 12 月 14 日起，會分批改成和 Codex 扣同一份額度。
 
 <!--more-->
 
-## 2026 年 11 月價格總表
+## 先看你的預算：每月 $20、$30、$100、$200 買哪個
 
-以下為個人方案美元月費，不含稅；資料日期 **2026-11-03**。
-
-| 工具 | 方案與月費 | 額度怎麼算 | 可用模型 |
-| --- | --- | --- | --- |
-| **Claude Code** | Pro $20（年繳約 $17／月）、Max $100、Ultra $200 | 每 5 小時 + 每週上限，與 Claude app 共用；Max 為 Pro 的 5 倍；Ultra 週額度為 Pro 的 10 倍，已驗證帳號無 5 小時上限 | Opus、Sonnet、Haiku；Fable 在 Max、Ultra 最多占週額度 50% |
-| **Codex** | Free、Go $8、Plus $20、Pro $100／$200／$500 | Plus 依模型估算每 5 小時訊息數；Pro 目前沒有 5 小時上限，只有週額度 | GPT-6.1 Sol、GPT-6.1 Terra、GPT-6 Astra、GPT-6 Luna |
-| **GitHub Copilot** | Free、Pro $10、Pro+ $39、Max $100 | 每月 AI Credits（1 credit = $0.01）：1,500／7,000／20,000；程式補全不扣點 | Pro 為部分模型，Pro+ 起含 premium 模型 |
-| **Cursor（X 訂閱）** | Plus $8、Premium $30、Super $100、Ultra $200 | 與 Grok 共用每週額度；Premium、Super、Ultra 為 Plus 的 4、15、50 倍 | 內含額度只限 Grok；第三方模型需 Premium 以上並按 API 牌價另計 |
-
-來源：[Claude 定價](https://claude.com/pricing)、[Max 方案說明](https://support.claude.com/en/articles/11049741-what-is-the-max-plan)、[Codex 定價](https://learn.chatgpt.com/docs/pricing)、[Copilot 方案](https://docs.github.com/en/copilot/get-started/plans)、[Cursor 定價](https://cursor.com/pricing)。
-
-## 哪個最划算？依預算選
-
-| 每月預算 | 建議 | 理由 |
+| 預算 | 建議買 | 買得到的方案與限制 |
 | --- | --- | --- |
-| $10 以下 | **Copilot Pro** | $10 換 $15 的 AI Credits，補全無限；只用 Grok 的話 X Plus $8 也行 |
-| $20 左右 | **Claude Pro** 或 **ChatGPT Plus** | 用滿時，多來源估算的用量價值遠高於月費；Claude Free 不含 Claude Code |
-| $30 | **Cursor Premium** | 想要 Cursor 編輯器體驗才選；Claude、GPT 用量另外付 |
-| $100 | **Claude Max**、**ChatGPT Pro 100**、**Copilot Max** | Copilot Max 目前含 $200 credits（flex 部分可能調整）；前兩者官方不公布 token 數 |
-| $200 以上 | **Claude Ultra**、**ChatGPT Pro 200／500** | 兩者都沒有 5 小時上限（Ultra 須完成帳號驗證）；只有 Pro 500 有 Codex Ultrafast 模式 |
+| **$20** | **ChatGPT Plus $20**<br>Instant 文字聊天不會吃掉 Codex 額度 | Claude Pro $20<br>ChatGPT Plus $20<br>Grok Build Plus $8<br>GitHub Copilot Pro $10<br>**5 小時限制**：Claude、ChatGPT 有；Grok 官方只列每週限制；Copilot 官方未寫明<br>**聊天共用額度**：四家都是；ChatGPT Plus 還在分批合併 |
+| **$30** | **ChatGPT Plus $20 + Grok Build Plus $8（共 $28）**<br>兩份獨立額度，一邊用完換另一邊 | Grok Build Premium $30<br>Claude Pro $20 + Grok Build Plus $8（共 $28）<br>ChatGPT Plus $20 + Grok Build Plus $8（共 $28）<br>**5 小時限制**：Claude、ChatGPT 有；Grok 官方只列每週限制<br>**聊天共用額度**：各家的聊天扣各家的額度；ChatGPT Plus 還在分批合併 |
+| **$100** | **ChatGPT Pro 100 $100**<br>目前沒有 5 小時限制，不會做到一半被卡住 | Claude Max $100<br>ChatGPT Pro 100 $100<br>Grok Build Super $100<br>GitHub Copilot Pro+ $39<br>GitHub Copilot Max $100<br>**5 小時限制**：Claude 有；ChatGPT 目前沒有；Grok 官方只列每週限制；Copilot 官方未寫明<br>**聊天共用額度**：四家都是 |
+| **$200** | **Claude Ultra $200**<br>官方寫明每週用量是 Claude Pro 的 10 倍 | Claude Ultra $200<br>ChatGPT Pro 200 $200<br>Grok Build Ultra $200<br>Claude Max $100 + ChatGPT Pro 100 $100（共 $200）<br>**5 小時限制**：Claude Ultra 通過驗證就沒有、Claude Max 有；ChatGPT 目前沒有；Grok 官方只列每週限制<br>**聊天共用額度**：三家都是 |
 
-**每美元能換多少用量**：Copilot 與 Cursor 的第三方模型是按 API 價格扣款，Copilot 含 flex 額度約為月費的 **1.5 到 2 倍**，Cursor 用 Claude、GPT 則是 **1 倍**。Claude 與 ChatGPT 沒有公布 token 數，我的 [Atlas 排行榜](https://atlas.6yuwei.com) 10 月 19 日的多來源估算從數倍到數十倍都有，最高樣本是 Claude Max（原 Max 5×）約 77 倍、ChatGPT Plus 約 22 倍，屬研究估算而非官方保證。倍率怎麼算、怎麼避開陷阱，見 [AI 訂閱怎麼買最划算](/2026/09/17/how-to-buy-ai-subscriptions-best-value/)。
+以上是 **2026 年 12 月 22 日**的美元網頁月繳價。Grok Build 的稅金另計，Claude 依地區而定，所以剛好等於預算的方案，結帳時可能超過。來源：[Claude](https://claude.com/pricing)、[ChatGPT](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)、[Grok Build](https://docs.grok.com/x-subscription/pricing)、[GitHub Copilot](https://github.com/features/copilot/plans)。
 
-## Claude Code 方案：Pro、Max 還是 Ultra？
+有兩種情況要換個選法：
 
-- **Claude Pro 起就含 Claude Code**，Free 不含。Pro 用 Fable 要另買 usage credits，Max 與 Ultra 則可用到週額度的 50%。
-- **10 月 30 日起 Max 5× 改名 Max、Max 20× 改名 Ultra**，價格不變、舊訂戶不用操作。Ultra 已驗證帳號取消 5 小時上限，只剩週上限（Pro 的 10 倍），較新的帳號在驗證完成前仍有暫時的 5 小時上限。[Claude 價格頁](https://claude.com/pricing)、[Claude Code 方案說明](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)
-- **9 月 14 日起週上限改為促銷前基準的 125%**，比促銷期間的 150% 少約 16.7%；5 小時上限不受這次調整影響。[官方公告](https://x.com/ClaudeDevs/status/2093742321473065266)、[官方補充](https://x.com/ClaudeDevs/status/2093742322525810912)
-- **Max、Ultra 附的每月 $100／$200 API credits 不能用在 Claude Code**，超出額度後的 usage credits 以 API 價格計費。[Anthropic 說明](https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan)
+- **$30 但主要用 Grok**：直接買 Grok Build Premium，用量是 Plus 的 4 倍。
+- **打算買 $8 的 Grok Build Plus**：它不能用 Claude、Gemini 等第三方模型，和以前的 Cursor Pro 不一樣。
 
-## Codex 要買哪個 ChatGPT 方案？
+## 價格總表與來源
 
-- **Plus $20 每 5 小時大約可發** GPT-6.1 Sol 15 至 160 則、GPT-6.1 Terra 35 至 285 則、GPT-6 Astra 5 至 45 則、GPT-6 Luna 350 至 3,000 則本機訊息，另有週上限。
-- **10 月 26 日新增 GPT-6.1 Terra**：API 價格為 GPT-6.1 Sol 的一半，Plus、Pro 可在 Codex 使用，同樣 5 小時內能發的訊息約是 Sol 的兩倍，適合日常任務。[OpenAI 公告](https://openai.com/index/introducing-gpt-6-1-terra/)
-- **Pro 分 $100、$200、$500 三檔**，目前都沒有 5 小時上限；只有 $500 方案有 Ultrafast。$200 方案 9 月 10 日曾暫停新訂閱，9 月底已恢復，但新訂戶額度有調整。
-- **Free 與 Go 也能用 Codex 做輕量任務**（GPT-6 Luna，逐步開放）；GPT-5.5 已於 10 月 14 日從 Codex 退役。[Codex 定價](https://learn.chatgpt.com/docs/pricing)
+| 工具 | 個人方案（美元） | 來源與核對日期 |
+| --- | --- | --- |
+| **Claude Code** | Pro 月繳 $20，或年繳一次付 $200（約每月 $17）<br>Max 每月 $100<br>Ultra 每月 $200 | [Claude 價格頁](https://claude.com/pricing)<br>2026-12-22 |
+| **Codex** | ChatGPT Plus 每月 $20<br>Pro 100 每月 $100<br>Pro 200 每月 $200<br>Pro 500 每月 $500 | [OpenAI 方案說明](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)<br>2026-12-22 |
+| **Grok Build（原 Cursor）** | Plus 月繳 $8、年繳 $80<br>Premium 月繳 $30、年繳 $300<br>Super 月繳 $100、年繳 $1,000<br>Ultra 月繳 $200、年繳 $2,000 | [X Subscription 價格頁](https://docs.grok.com/x-subscription/pricing)<br>2026-12-22 |
+| **GitHub Copilot** | Pro 每月 $10<br>Pro+ 每月 $39<br>Max 每月 $100 | [Copilot 方案頁](https://github.com/features/copilot/plans)<br>2026-12-22 |
 
-新模型與 Pro 500 的來龍去脈見 [OpenAI DevDay 2026 總整理](/2026/09/30/OpenAI-DevDay-2026-總整理：Dots、Space、GPT-6-1-Sol-與-25-項更新/)；額度用完怎麼辦見 [Codex 額度指南](/2026/06/18/claude-codex-quota-guide/)。
+Claude Max 和 Ultra 沒有年繳。iOS、Android 的 Claude 訂閱價格可能和網頁不同。
 
-## Cursor 改成 X 訂閱後，還值得買嗎？
+## ChatGPT 聊天會不會吃掉 Codex 的額度？
 
-- **10 月 12 日起 Cursor 與 Grok、X Premium 綁成 X 訂閱**，Premium $30 含原本 Cursor Pro 的權益。[xAI 公告](https://x.ai/news/x-subscription)
-- **內含額度只給 Grok**：Plus 只能用 Grok 模型；Premium 以上可在 Cursor 用第三方模型，但要先儲值、按 API 牌價扣款。
-- **舊 Cursor 訂戶不會被自動轉換**，可維持原方案、價格與內含的第三方模型用量，自行切換時會按比例退費。
+**會，但一般的 Instant 文字聊天不算。** 從 **2026 年 12 月 14 日**起，Plus、Pro、Business 分批改成 ChatGPT 和 Codex 共用同一份用量（[版本說明](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)）。到 12 月 22 日的進度：
 
-如果你主要用 Claude 或 GPT 寫程式，現在直接訂 Claude Pro 或 ChatGPT Plus 比走 Cursor 划算；Cursor 的價值在編輯器與 Agent 介面。三者功能差異見 [Claude Code、Codex、Cursor 功能比較](/2026/05/06/AI-coding-工具比較：Claude-Code、Codex、Cursor-怎麼選？/)。
+- **Pro 和符合資格的自助式 Business**：已經合併。
+- **Plus**：還在分批推出，有些帳號可能仍分開計算，全部完成的日期未公布（[推出進度](https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business)）。
 
-## GitHub Copilot 方案與 AI Credits
+想知道自己的帳號換了沒，到 ChatGPT 的 **Settings → Usage** 看。
 
-- **6 月 1 日起全面改用 AI Credits**：基本額度等於月費，再加會變動的 flex 額度（Pro $5、Pro+ $31、Max $100）。[GitHub 公告](https://github.blog/news-insights/company-news/github-copilot-individual-plans-introducing-flex-allotments-in-pro-and-pro-and-a-new-max-plan/)
-- **程式補全與 next edit suggestions 在付費方案不扣點**，所以只要補全的人，Pro $10 就夠。
-- **Pro 起就能把任務派給 Claude、Codex 等第三方 coding agent**（公開預覽），也含 Copilot 雲端 agent；Free 兩者都不含。
+| 會不會扣共用額度 | 項目 |
+| --- | --- |
+| **不會** | Instant 文字聊天，包含其中的網頁搜尋、Python 和詢問上傳檔案；另有防濫用限制 |
+| **會** | Codex、進階模型、Voice、產生圖片，以及 Instant 自動切到更深推理的時候 |
+
+這份清單來自 [OpenAI 共用用量說明](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits)。
+
+### Plus、Pro、Business 的限制差在哪
+
+| 方案 | 5 小時限制 | 每週限制 |
+| --- | --- | --- |
+| **Plus、Business Standard** | 有 | 有，任一個用完就停 |
+| **Pro 100／200／500、Business Premium** | 目前沒有 | 有 |
+
+「目前」是 [OpenAI 的 Codex 價格頁](https://developers.openai.com/codex/pricing)自己的用字，之後可能會改。每週額度的絕對數字未公布，Pro 各級相對 Plus 的倍數也未公布。網路上流傳的 5 倍、20 倍是舊公告的數字，之後額度又調整過，不要拿來算。
+
+團隊可以看 ChatGPT Business：Standard 每人月繳 $25、年繳每月 $20；Premium 每人月繳 $125、年繳每月 $100（[Business 計費說明](https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business)，2026-12-22）。各國價格可能不同，最少席次看結帳頁。
+
+## Claude Pro、Max、Ultra 差在哪？
+
+| 方案 | 用量 | 5 小時限制 | Fable 模型 |
+| --- | --- | --- | --- |
+| **Pro $20** | 基準 | 有 | 要另付用量點數 |
+| **Max $100** | 5 小時和每週用量都是 Pro 的 5 倍 | 有 | 最多用掉每週額度的 50% |
+| **Ultra $200** | 每週用量是 Pro 的 10 倍 | 通過驗證的帳號沒有；驗證前有暫時限制 | 最多用掉每週額度的 50% |
+
+三個方案都有每週限制，實際的次數和 token 數未公布。來源：[Ultra 方案說明](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)、[Fable 使用規則](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan)、[價格頁](https://claude.com/pricing)（2026-12-22）。
+
+- **聊天也扣同一份額度**：Claude 聊天、終端機和 IDE 裡的 Claude Code 全部共用（[官方說明](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)）。
+- **Max 20x 就是現在的 Ultra**：原本的 Max 5x 則改叫 Max，價格不變，舊訂戶不用操作（[改名公告](https://claude.com/changelog/ultra-plan)）。
+- **附贈的 API 點數不能抵 Claude Code**：Max 每月附 $100、Ultra 附 $200，只能用在 API（[點數說明](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)）。
+- **年底優惠只到 2027 年 1 月 4 日早上 8 點（台灣時間）**：這段期間用量以一半計入限制，帳號要在 2026 年 12 月 22 日凌晨 2 點前建立（[優惠說明](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion)）。這是短期優惠，不適合當成訂閱的理由。
+
+## Cursor 改名 Grok Build 後，新客和舊用戶怎麼選？
+
+Cursor 在 2026 年 11 月 30 日改名 Grok Build，經過和收購細節見 [Cursor 改名 Grok Build 整理](/2026/12/10/Cursor-改名-Grok-Build/)。
+
+### 新客：只能買 X Subscription
+
+| 方案 | 月費 | 用量 | Claude、Gemini 等第三方模型 |
+| --- | --- | --- | --- |
+| **Plus** | $8 | 基準 | 不能用 |
+| **Premium** | $30 | Plus 的 4 倍 | 可以用，另外付費 |
+| **Super** | $100 | Plus 的 15 倍 | 可以用，另外付費 |
+| **Ultra** | $200 | Plus 的 50 倍 | 可以用，另外付費 |
+
+新客沒有 $20 方案。第三方模型從第一次請求起，就按 API 定價扣預付點數，不含在每週用量內。來源：[價格頁](https://docs.grok.com/x-subscription/pricing)、[模型與計費](https://docs.grok.com/build/agents-window/models-and-pricing)（2026-12-22）。
+
+- **聊天會吃掉寫程式的額度**：Chat、Imagine、Voice、Grok Bot 和 Grok Build 共用同一份每週用量（[用量限制](https://docs.grok.com/x-subscription/usage-limits)）。
+- **倍數不能跨家比**：Grok 的 50 倍以 $8 的 Plus 為準，Claude 的 10 倍以 $20 的 Pro 為準。Grok Plus 的實際用量未公布。
+
+### 舊用戶：先確認，再決定要不要取消
+
+原本的 Cursor **Pro $20、Pro+ $60、Ultra $200** 已經不賣給新客，但現有用戶可以保留到自己取消或換到新方案為止，舊方案之間也能互換（[舊方案說明](https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans)，2026-12-22）。官方沒寫保留到哪一天，也沒保證永久。
+
+動手前先確認三件事：
+
+1. **換到 X Subscription 就回不去**：之後取消新方案，舊方案也不會回來。沒用完的時間按比例退款；透過 Apple 付款的人要自己取消，並向 Apple 申請退款（[切換說明](https://cursor.com/help/the-x-subscription/overview)）。
+2. **直接取消，很可能買不回來**：舊方案已經不開放新購。取消後月費不再續扣，付費功能用到本期結束，之後降為免費的 Hobby（[取消說明](https://grok.com/help/account-and-billing/cancel)，2026-12-24）。想保留舊方案的話，取消前先問客服。
+3. **你是不是常用 Claude 或 GPT**：舊方案每月重置，有一份用量可以用在第三方模型；新方案每週重置，第三方模型要另外付費。常用的話，留在舊方案比較好。
+
+## 額度用完怎麼辦？
+
+1. **等重置**：先看卡住的是 5 小時限制還是每週限制。
+2. **買點數**：適合偶爾超量的人。
+3. **升級**：每週都用完再升。只是常被 5 小時限制卡住，$100 的 ChatGPT Pro 100 目前沒有這道限制，Claude Max 則是放寬到 Pro 的 5 倍。
+
+查看用量和重置時間的步驟，見 [Claude 與 Codex 額度指南](/2026/06/18/claude-codex-quota-guide/)。還沒決定用哪個工具，先看 [Claude Code、Codex、Cursor 功能比較](/2026/05/06/AI-coding-工具比較：Claude-Code、Codex、Cursor-怎麼選？/)。
+
+## 只要程式補全：GitHub Copilot Pro $10
+
+如果你只需要編輯器裡的程式補全，不需要大量 agent 用量，Copilot 比上面的方案都單純。**付費方案的程式補全不限量，也不扣點**，Pro 每月 $10 就夠用。
+
+會扣點的是 Copilot Chat、Copilot CLI 和 cloud agent，它們共用同一份 AI Credits，扣多少看模型和 token 數（[計費說明](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing)）。
+
+| 方案 | 月費 | 每月 AI Credits 總數（基本＋彈性） |
+| --- | --- | --- |
+| **Pro** | $10 | 1,500 點（1,000＋500） |
+| **Pro+** | $39 | 7,000 點（3,900＋3,100） |
+| **Max** | $100 | 20,000 點（10,000＋10,000） |
+
+來源：[月費](https://github.com/features/copilot/plans)、[點數與補全規則](https://docs.github.com/en/copilot/get-started/plans)（2026-12-22）。
+
+- **1 點等於 $0.01**：Pro 的 1,500 點等於 $15 的用量（[點數換算](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing)）。
+- **彈性點數可能調整**：只有基本點數和訂閱價固定對應（[GitHub 公告](https://blog.github.com/news-insights/company-news/github-copilot-individual-plans-introducing-flex-allotments-in-pro-and-pro-and-a-new-max-plan/)）。
+- **沒用完不會留到下個月**：每月 1 日早上 8 點（台灣時間）重置，和你的扣款日無關（[重置規則](https://docs.github.com/copilot/concepts/billing/usage-based-billing-for-individuals)）。
+- **舊年繳用戶不適用這張表**：到期前沿用舊制，Pro 每月 300 次、Pro+ 每月 1,500 次 premium requests（[舊制說明](https://docs.github.com/en/enterprise-cloud@latest/copilot/managing-copilot/monitoring-usage-and-entitlements/about-premium-requests)）。
