@@ -1,7 +1,7 @@
 ---
 title: Aseprite 插件推荐：五款必装扩展提升像素画效率（附安装教程）
 date: 2026-08-18 21:00:00
-updated: 2026-10-19 16:00:00
+updated: 2026-12-25 00:16:00
 description: Aseprite 插件（扩展）推荐：Lospec 调色板导入、Magic Pencil 自动描边、等距网格、Wave Warp 波浪动画、Parallixel 视差背景，附价格、版本要求、下载地址与 Add Extension 安装步骤。
 permalink: 2026/08/18/aseprite-extensions-pixel-art-workflow/
 translation_key: aseprite-extensions-pixel-art-workflow
@@ -18,6 +18,8 @@ tags:
 ---
 
 ![Aseprite 扩展与 Lua 脚本工作流指南封面](cover.jpg)
+
+**还没装好？先看这里**：[Aseprite 购买、下载与安装步骤](/zh-cn/2026/06/15/how-to-install-aseprite/)
 
 值得装的五款 **Aseprite 插件**：可免费下载的 **Lospec Palette Importer**（搜索导入调色板）、**Magic Pencil**（自动描边、喷溅、图层拆分）、**Isometric Guidelines**（等距网格），以及 5 美元起的 **Wave Warp**（波浪动画）和 **Parallixel**（视差背景）。安装入口是 **Edit → Preferences → Extensions → Add Extension**。试用版不能运行脚本，这些插件都用不了。
 

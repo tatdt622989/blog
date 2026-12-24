@@ -1,7 +1,7 @@
 ---
 title: "Best Aseprite Extensions: 5 Plugins for Pixel Art and How to Install Them"
 date: 2026-08-18 21:00:00
-updated: 2026-10-19 16:00:00
+updated: 2026-12-25 00:16:00
 description: "Best Aseprite extensions: Lospec Palette Importer, Magic Pencil, Wave Warp, Parallixel and an isometric grid, with prices and install steps."
 permalink: 2026/08/18/aseprite-extensions-pixel-art-workflow/
 translation_key: aseprite-extensions-pixel-art-workflow
@@ -18,6 +18,8 @@ tags:
 ---
 
 ![Aseprite extensions and Lua scripts for a pixel art asset workflow](cover.jpg)
+
+**Haven't installed it yet? Start here**: [how to buy, download, and install Aseprite](/en/2026/06/15/how-to-install-aseprite/)
 
 The five **Aseprite extensions** worth installing are three pay-what-you-want tools (free is allowed): **Lospec Palette Importer** (palette search and import), **Magic Pencil** (auto outlines, spray, layer lifting), and **Isometric Guidelines** (isometric grids). Two more cost US$5 or more: **Wave Warp** (wave animation) and **Parallixel** (parallax backgrounds). Install them from **Edit → Preferences → Extensions → Add Extension**. The trial version cannot run scripts, so none of them work there.
 

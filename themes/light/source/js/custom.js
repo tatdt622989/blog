@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   initDataTables();
+  initDealBoxes();
   initTaxonomyFilter();
   initGuideTracking();
 
@@ -132,6 +133,20 @@ function initDataTables() {
     } else {
       window.addEventListener('resize', updateOverflow);
     }
+  });
+}
+
+/* 限時價格：過了 data-deal-ends 就改顯示「已結束」那一行 */
+function isDealEnded(endsAt, now) {
+  var end = Date.parse(endsAt);
+  return !Number.isNaN(end) && now >= end;
+}
+
+function initDealBoxes() {
+  document.querySelectorAll('[data-deal-ends]').forEach(function (box) {
+    var ended = isDealEnded(box.dataset.dealEnds, Date.now());
+    box.querySelector('[data-deal="live"]').hidden = ended;
+    box.querySelector('[data-deal="ended"]').hidden = !ended;
   });
 }
 
@@ -339,6 +354,7 @@ function scrollToAnchor() {
 
   var target = document.getElementById(id);
   if (target) {
+    if (target.tagName === 'DETAILS') target.open = true;
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }

@@ -505,6 +505,59 @@ article
         a
           width 100%
 
+    // Reader self-selection: a short list of <details>, one open at a time.
+    .choice-list
+      margin 20px 0
+      details
+        margin-top 10px
+        padding 0 16px
+        border 1px solid #7fb59c
+        border-radius 10px
+        &[open]
+          border-color #16754f
+          padding-bottom 16px
+          > summary
+            border-radius 9px 9px 0 0
+            background #16754f
+            color #fff
+            &:hover
+              background #115c3e
+      summary
+        margin 0 -16px
+        padding 12px 16px
+        border-radius 9px
+        background #eef7f2
+        color #14532d
+        font-size 18px
+        font-weight 600
+        line-height 1.5
+        text-align left
+        cursor pointer
+        &:hover
+          background #d8ece1
+        &:focus-visible
+          outline 3px solid #0b3d29
+          outline-offset 2px
+      li
+        margin-top 6px
+      a
+        color #14532d
+        text-decoration underline
+
+    // Time-limited price. custom.js swaps the two lines after data-deal-ends.
+    .deal-box
+      margin 20px 0
+      padding 14px 16px
+      border 1px solid #d9a441
+      border-radius 10px
+      background #fff8e6
+      color #3f3f3f
+      p
+        margin-top 0
+      a
+        color #14532d
+        text-decoration underline
+
     a.fancybox
       display inline-flex
       width 100%
