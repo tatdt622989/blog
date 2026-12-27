@@ -1,8 +1,8 @@
 ---
-title: "Command Code Pricing Breakdown: Go vs GOAT vs MOAT Value Analysis"
+title: "Command Code Go Limits and 403 Errors After 12/15: Go vs GOAT vs MOAT"
 date: 2026-11-26 11:34:00
-updated: 2026-11-26 11:34:00
-description: "Visual breakdown of Command Code Go, GOAT, and MOAT pricing for DeepSeek V4.1 Flash—effective token cost curves, MOAT breakeven rules, and best plans."
+updated: 2026-12-23 14:00:00
+description: "Command Code Go error 403? Old clients are blocked since 12/15. See the fix, Go plan limits ($3/5h, $6/week, up to $10/mo), when GOAT or MOAT wins."
 permalink: 2026/11/26/command-code-go-goat-moat-pricing-analysis/
 translation_key: command-code-go-goat-moat-pricing-analysis
 translations:
@@ -21,11 +21,107 @@ tags:
 
 ![Modern flat editorial vector illustration on a deep navy background showing three ascending geometric subscription tier pedestals with a glowing shield halo on the left, paired with smooth intersecting cost efficiency curves and geometric token coins on the right](cover.jpg)
 
-When developers first open **Command Code** pricing and see **Go**, **GOAT**, and **MOAT** side by side, the immediate question is almost always the same: do these plans replace each other, or should I skip GOAT and just buy MOAT? One everyday analogy clears it up in seconds: **Go and GOAT work like 90%-off prepaid gift cards with a monthly cap, whereas MOAT works like a Costco wholesale membership card—no free credits, 60% off every extra dollar you spend—and you can stack them together.**
+**December update (verified 2026-12-23)**
 
-Using pricing data as of **November 26, 2026** (all amounts in USD) with **DeepSeek V4.1 Flash** as the primary model, this guide breaks down real out-of-pocket costs, effective token discount curves, MOAT breakeven thresholds, and concrete monthly savings using interactive bar charts, multi-line graphs, a usage range diagram, and a decision flowchart—no complicated math required.
+- **Got a 403? Don't replace your key yet.** Since 12/15, Go has blocked outdated official clients. Update to CLI 1.96.0, desktop app 0.2.4, or VS Code extension 0.2.7 or later and Go works again.
+- **If you connected a third-party tool or script to Go, updating won't help.** Go only works in the official CLI, desktop app, and VS Code extension. For the API or other tools you need GOAT or higher, or MOAT.
+- **Go limits are now $3 per 5 hours, $6 per week, and up to $10 per month.** The price is still $1. (Source for all three points: [official Go plan page](https://commandcode.ai/docs/plans/go))
+- **Four models lost credits on GOAT in December.** Monthly credits are now Qwen 3.8 27B $15, DeepSeek V4.1 Flash Fast $45, GLM-5.3 $60, and DeepSeek V4.1 Flash Ultrafast $10 ([official GOAT plan page](https://commandcode.ai/docs/plans/goat)).
+- **What to buy:** stay on Go if you only use the official clients and less than $18.33 of DeepSeek V4.1 Flash a month. Pick GOAT if you need the API or more usage. Add annual MOAT above $108.33 a month.
+
+Below: how to read the error, what the new limits mean, and the full Go, GOAT, and MOAT math for DeepSeek V4.1 Flash. All amounts are in USD, and "usage" means the list-price value of your tokens, not what you pay.
 
 <!--more-->
+
+## How to Read Command Code 403 and 401 Errors
+
+An outdated client and an unsupported plan both return **HTTP 403**. The message, and the tool you are using, tell you which one you have:
+
+| What you see | Fix | Cause | Source |
+| :--- | :--- | :--- | :--- |
+| **HTTP 403** with "This version of Command Code is no longer supported" | **Update** to CLI 1.96.0, desktop app 0.2.4, or VS Code extension 0.2.7 or later | Your official client is below Go's minimum version | Versions and message: [official Go page](https://commandcode.ai/docs/plans/go). Status code: third-party [#157](https://github.com/Mars-Sea/dsh-commandcode-provider/issues/157) and [#76](https://github.com/MAXeaglet/commandcode-proxy/issues/76) (2026-12-15) |
+| **HTTP 403** with "This method is not allowed" | **Updating won't help.** Switch to GOAT or higher, or MOAT | A third-party tool, script, or API call is using a Go plan | [Official Go page](https://commandcode.ai/docs/plans/go); third-party [#157](https://github.com/Mars-Sea/dsh-commandcode-provider/issues/157) (2026-12-15) |
+| **401 invalid key** in a third-party tool, and you are on **Go** | A new key won't help. Switch to GOAT or higher, or MOAT | Go doesn't work in third-party tools even with a valid key. The tool may be turning a 403 into a 401, so the real cause can be the version or the plan, **not necessarily your key** | [Official Go page](https://commandcode.ai/docs/plans/go); third-party [#76](https://github.com/MAXeaglet/commandcode-proxy/issues/76) (2026-12-15) |
+| **401 invalid key** in a third-party tool, and you are on **GOAT or higher, or MOAT** | **Keep your plan.** Create a new API key in Studio and replace the one saved in the tool | The key in the tool may be mistyped, expired, or revoked. A working official CLI only shows your account is fine, not that this key is valid | [Official API docs](https://commandcode.ai/docs/provider); user report [#1084](https://github.com/CommandCodeAI/command-code/issues/1084) (2026-10-29) |
+| **401** in the official CLI | Check with `cmd status`, then run `cmd logout` and `cmd login` | Expired login or a wrong key | [Official 401 docs](https://commandcode.ai/docs/troubleshooting/errors/unauthorized) |
+| **HTTP 400** `session_id_required` | Send `CommandCode-Session-Id` as the docs describe. Claude Code and Codex already do | A GOAT, Pro, or Max API request has no conversation ID. Enforced from December 23, 23:59 UTC | [Official 400 docs](https://commandcode.ai/docs/troubleshooting/errors/session_id_required) |
+| "You've reached your 5-hour usage limit" | Wait for the reset, buy credits with `/extra`, or upgrade | Your 5-hour allowance is used up. HTTP status: unknown | [Official usage limits](https://commandcode.ai/docs/resources/usage-limits) |
+
+If you are in the first row, here is how to update:
+
+- **CLI:** run `cmd update` (`cmdc update` on Windows), or `npm i -g command-code@latest`.
+- **Desktop app:** restart it to update, or reinstall from the [official download page](https://commandcode.ai/download).
+- **VS Code extension:** find Command Code in the Extensions panel and click Update.
+
+## Go Plan Limits: $3 per 5 Hours, $6 per Week, up to $10 per Month
+
+| Window | Current limit (official, 2026-12-23) | Old value (third-party, page as of 2026-12-09) | Change |
+| :--- | ---: | ---: | ---: |
+| 5 hours | **$3** | $2 | +$1 (+50%) |
+| Weekly | **$6** | $5 | +$1 (+20%) |
+| Monthly | **Up to $10** | $10 | Same amount, now worded "up to" |
+
+Current values come from the [official usage limits page](https://commandcode.ai/docs/resources/usage-limits). Old values come from [PR #305](https://github.com/Fei-Craft/real-api-pricing/pull/305) in the third-party project Fei-Craft/real-api-pricing, recorded around December 10. It shows when the page wording changed; **the date the new limits actually took effect is unknown**.
+
+Three things to know before you rely on these numbers:
+
+- **Not every model gets $10 a month.** DeepSeek V4.1 Flash does. Qwen 3.8 27B and DeepSeek V4.1 Flash Fast get $6, and all models draw from one shared pool.
+- **The $3 and $6 caps also assume a $10 model.** For a $6 model they scale down to about $1.80 per 5 hours and $3.60 per week.
+- **You can use at most 60% of the monthly allowance in one week**, so using all of it takes at least two weekly windows. A window starts with your first request; run `/usage` to see what is left.
+
+The three plans side by side:
+
+| Item | Go | GOAT | MOAT |
+| :--- | ---: | ---: | ---: |
+| Price | $1/mo | $10/mo | $60/yr ($5/mo) or $10/mo |
+| 5-hour cap | $3 | Up to $20 | None |
+| Weekly cap | $6 | Up to $50 | None |
+| Included per month | Up to $10 | Up to $100 | $0 |
+| API and third-party tools | No | Yes | Yes, paid from credits only |
+| Processing fee | Yes, amount unknown | Yes, amount unknown | None |
+
+All from official pages, checked 2026-12-23: [usage limits](https://commandcode.ai/docs/resources/usage-limits), [pricing](https://commandcode.ai/pricing), [MOAT docs](https://commandcode.ai/docs/moat).
+
+## December Model Credit Changes: Qwen 3.8 27B Took the Biggest Cut
+
+This table shows **monthly credits per model on GOAT**. The "Now" column matches the [official GOAT plan page](https://commandcode.ai/docs/plans/goat); the "Before" values and dates come from third-party records:
+
+| Model | Before | Now | Difference | Left | Third-party record |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| Qwen 3.8 27B | $70 | **$15** | −$55 (about −79%) | About 21% | [PR #309](https://github.com/Fei-Craft/real-api-pricing/pull/309) (2026-12-15) |
+| DeepSeek V4.1 Flash Fast | $60 | **$45** | −$15 (−25%) | 75% | [PR #309](https://github.com/Fei-Craft/real-api-pricing/pull/309) (2026-12-15) |
+| DeepSeek V4.1 Flash Ultrafast | $20 | **$10** | −$10 (−50%) | 50% | [PR #305](https://github.com/Fei-Craft/real-api-pricing/pull/305) (2026-12-10) |
+| GLM-5.3 | $70 | **$60** | −$10 (about −14%) | About 86% | [PR #312](https://github.com/Fei-Craft/real-api-pricing/pull/312) (2026-12-17) |
+| Kimi K3.1 Pro | $20 | **$60** | +$40 (+200%) | 300% | [PR #310](https://github.com/Fei-Craft/real-api-pricing/pull/310), [PR #312](https://github.com/Fei-Craft/real-api-pricing/pull/312) (2026-12-16, 12-17) |
+
+Ultrafast's token price was halved the same day, so the official estimate is unchanged at about 3,210 requests a month.
+
+On Go, PR #309 records Qwen 3.8 27B dropping from $10 to $6, while DeepSeek V4.1 Flash Fast stayed at $6. **DeepSeek V4.1 Flash did not change:** still $10 on Go and $100 on GOAT, so the breakeven math below still holds.
+
+## Go vs GOAT vs MOAT: Who Should Buy What Under the New Limits
+
+| Your situation | Buy | Check the math |
+| :--- | :--- | :--- |
+| Official clients only, under $18.33/mo of V4.1 Flash | **Go** | $1 + list price for anything over $10 |
+| $20–$108.33/mo of V4.1 Flash | **GOAT** | $10 + list price for anything over $100 |
+| Over $108.33/mo of V4.1 Flash | **GOAT + annual MOAT** | $5 ÷ 60% = pays off after $8.33 of overage |
+| You need the API or third-party tools | **GOAT**, or annual MOAT alone under $12.50/mo of V4.1 Flash | $5 + $12.50 × 40% = $10 |
+| Mostly Qwen 3.8 27B | **Go**, unless you need the API | At $15/mo: Go costs $1 + $9 = $10, and GOAT is also $10 |
+| Mostly V4.1 Flash Fast | **Go** under $15/mo, **GOAT** above | $1 + ($15 − $6) = $10 |
+
+Between $18.33 and $20, Go + MOAT is technically cheapest, but it saves $0.67 at most, so you can skip it. Qwen 3.8 27B and V4.1 Flash Fast get [no member discount on MOAT](https://commandcode.ai/docs/moat), so adding MOAT for those models saves nothing.
+
+**If your usage comes in bursts, breakeven arrives sooner.** The 5-hour and weekly caps stop you from using the whole monthly allowance, and you top up the rest at list price. For DeepSeek V4.1 Flash:
+
+| How your usage is spread | Allowance you can reach (Go / GOAT) | Go vs GOAT breakeven | Annual MOAT pays off on GOAT |
+| :--- | ---: | ---: | ---: |
+| Evenly over the month | $10 / $100 | $19 | $108.33 |
+| All in one week | $6 / $50 | $15 | $58.33 |
+| All in one 5-hour window | $3 / $20 | $12 | $28.33 |
+
+Two rules produce every number here. Go vs GOAT breaks even at Go's reachable allowance plus the $9 price difference. MOAT pays off at GOAT's reachable allowance plus $8.33.
+
+So if you do **all your coding in one weekend, moving from Go to GOAT pays off at $15 a month**, not $19. None of this includes the processing fee on Go and GOAT.
 
 ## The Simple Analogy: 90%-Off Credit Packs vs a Wholesale Club Card
 
@@ -62,7 +158,7 @@ As we covered in our earlier guide on [how to buy AI subscriptions without overp
       "labelColor": "#047857"
     }
   ],
-  "note": "Data as of 2026-11-26 | MOAT is also available monthly at $10/mo (cancel anytime); stacked plans burn included credits first."
+  "note": "Data as of 2026-12-23 | MOAT is also available monthly at $10/mo (cancel anytime); stacked plans burn included credits first."
 }
 ```
 
@@ -416,7 +512,7 @@ The savings compound fast once you run agentic coding workflows heavily:
 
 ## 30-Second Decision Flowchart: Pick Your Ideal Plan
 
-Still weighing your options? Walk down three quick checkpoints to land on the optimal subscription:
+Still weighing your options? Walk down four quick checkpoints. The first is whether you need the API or a third-party tool, because Go supports neither:
 
 ```mermaid
 flowchart TD
@@ -428,15 +524,18 @@ flowchart TD
     classDef done fill:#059669,stroke:#047857,stroke-width:2px,color:#ffffff;
 
     Start([Estimate Monthly DeepSeek V4.1 Flash<br>List-Price Token Usage]):::intake
-    G1["Check 1: Does monthly list usage<br>exceed $20?"]:::gate
+    G0["Check 1: Do you need the API<br>or third-party tools?"]:::gate
+    G1["Check 2: Does monthly list usage<br>exceed $20?"]:::gate
     P_Go["Pick Go<br>$1/mo ($10 included)"]:::dev
-    G2["Check 2: Will you exceed GOAT's<br>$100 monthly allowance?"]:::gate
+    G2["Check 3: Will you exceed GOAT's<br>$100 monthly allowance?"]:::gate
     P_Goat["Pick GOAT<br>$10/mo ($100 included, 10% floor)"]:::review
-    G3["Check 3: Is overage steady every month<br>or only during occasional sprints?"]:::gate
+    G3["Check 4: Is overage steady every month<br>or only during occasional sprints?"]:::gate
     P_Annual(["Pick GOAT + MOAT Annual<br>Breaks even above $100/yr overage"]):::done
     P_Monthly["Keep GOAT + Add MOAT Monthly on spikes<br>Breaks even above $16.67/mo overage"]:::test
 
-    Start --> G1
+    Start --> G0
+    G0 -->|No, official clients only| G1
+    G0 -->|Yes, Go is out| G2
     G1 -->|No, under $20| P_Go
     G1 -->|Yes, over $20| G2
     G2 -->|No, within $100| P_Goat
@@ -447,7 +546,7 @@ flowchart TD
 
 In four quick lines:
 
-- **Light users**: Pick **Go** ($1/mo) for the lowest entry cost.
+- **Light users**: Pick **Go** ($1/mo) if you only use the official CLI, desktop app, or VS Code extension.
 - **Moderate users**: Pick **GOAT** ($10/mo for $100 in DeepSeek list usage)—the single highest-value sweet spot.
 - **Heavy users**: Pick **GOAT + MOAT (Annual)** to combine GOAT's 90%-off allowance with MOAT's 60%-off overage rate.
 - **Bursty heavy users**: Keep **GOAT**, and toggle on **MOAT Monthly** only in high-volume months.
@@ -464,19 +563,34 @@ Ultimately, **MOAT is not designed to replace GOAT—it is built to slash your o
 
 Before pulling out your card, keep these seven practical terms in mind:
 
-1. **Single-model scope**: All figures above apply specifically to **DeepSeek V4.1 Flash**; included quotas and MOAT discount rates may differ for other models.
+1. **Single-model scope**: All figures above apply specifically to **DeepSeek V4.1 Flash**, now listed officially as DeepSeek V4.1 Flash 1214. Other models have different credits and MOAT discounts: Qwen 3.8 27B, for example, gets only $15 a month on GOAT and no MOAT discount.
 2. **Promotional continuity assumption**: Annual figures assume current promotional pricing remains unchanged all year and are not a guaranteed fixed yearly quota.
-3. **Rolling rate limits**: Included **Go** and **GOAT** allowances reset monthly and are subject to **5-hour and weekly usage caps**; paid overage tokens are not subject to those window limits.
-4. **Provider API eligibility**: **Go**'s included allowance cannot be used via the Provider API, whereas **GOAT** supports Provider API usage.
+3. **Rolling rate limits**: Included **Go** and **GOAT** allowances reset monthly and are subject to **5-hour and weekly usage caps**: $3 and $6 on Go, up to $20 and $50 on GOAT. Tokens paid for with extra credits are not capped.
+4. **Provider API eligibility**: **Go** cannot use the Provider API, even if you buy extra credits. It only works in the official CLI, desktop app, and VS Code extension. **GOAT** supports the Provider API and spends its plan allowance there; the **MOAT API** spends credits only, never your plan allowance.
 5. **Pay-as-you-go alternative**: If your monthly usage is tiny (well under $1), paying directly as you go without a subscription can be cheaper.
-6. **Excluded costs and tiers**: This analysis excludes other tiers such as **Pro** and **Max**, as well as card processing fees, taxes, and FX conversion spreads.
+6. **Excluded costs and tiers**: This analysis excludes other tiers such as **Pro** and **Max**, as well as the processing fee on Go and GOAT (the official pages do not state the amount), taxes, and FX conversion spreads.
 7. **Uneven monthly usage**: Annual comparisons assume steady monthly consumption; if your workload swings sharply from month to month, judge MOAT breakeven based on your **actual overage top-up spend** rather than annualized averages.
 
 ## References
 
-- [Command Code MOAT Membership](https://commandcode.ai/zh/moat)
+**Official (checked 2026-12-23)**
+
+- [Command Code MOAT Membership](https://commandcode.ai/moat)
 - [Command Code Go Plan Docs](https://commandcode.ai/docs/plans/go)
 - [Command Code GOAT Plan Docs](https://commandcode.ai/docs/plans/goat)
 - [Command Code Official Pricing](https://commandcode.ai/pricing)
 - [Command Code Provider API Docs](https://commandcode.ai/docs/provider)
 - [Command Code Usage Limits](https://commandcode.ai/docs/resources/usage-limits)
+- [Command Code 401 error docs](https://commandcode.ai/docs/troubleshooting/errors/unauthorized)
+- [Command Code 400 session_id_required docs](https://commandcode.ai/docs/troubleshooting/errors/session_id_required)
+- [Command Code MOAT models and API docs](https://commandcode.ai/docs/moat)
+
+**Third-party records (not official announcements)**
+
+- Go limit wording change, V4.1 Flash Ultrafast credits and price halved: [Fei-Craft/real-api-pricing PR #305](https://github.com/Fei-Craft/real-api-pricing/pull/305) (2026-12-10)
+- Qwen 3.8 27B and V4.1 Flash Fast credit cuts: [PR #309](https://github.com/Fei-Craft/real-api-pricing/pull/309) (2026-12-15)
+- Kimi K3.1 Pro credit increase: [PR #310](https://github.com/Fei-Craft/real-api-pricing/pull/310) (2026-12-16)
+- GLM-5.3 cut, second Kimi K3.1 Pro increase: [PR #312](https://github.com/Fei-Craft/real-api-pricing/pull/312) (2026-12-17)
+- 403 for old versions and third-party tools on Go: [Mars-Sea/dsh-commandcode-provider #157](https://github.com/Mars-Sea/dsh-commandcode-provider/issues/157) (2026-12-15)
+- 403 turned into 401 by a tool: [MAXeaglet/commandcode-proxy #76](https://github.com/MAXeaglet/commandcode-proxy/issues/76) (2026-12-15)
+- GOAT key stopped working and a new one fixed it (user report): [CommandCodeAI/command-code #1084](https://github.com/CommandCodeAI/command-code/issues/1084) (2026-10-29)

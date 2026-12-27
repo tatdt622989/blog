@@ -1,8 +1,8 @@
 ---
-title: "Command Code 方案性價比分析：Go、GOAT、MOAT 怎麼搭最省錢？"
+title: "Command Code 方案怎麼選？12/15 後 Go 額度、403 錯誤與 GOAT、MOAT 比較"
 date: 2026-11-26 11:34:00
-updated: 2026-11-26 11:34:00
-description: "以 DeepSeek V4.1 Flash 實算 Command Code 的 Go、GOAT 與 MOAT 訂閱性價比，透過互動長條圖、五方案折線圖與使用區間圖看懂平均 Token 成本、回本門檻與省錢幅度。"
+updated: 2026-12-23 14:00:00
+description: "Command Code Go 出現 403 錯誤？12/15 起舊版被擋，第三方工具和 API 也不能接 Go。先用一張表判斷該更新還是換方案，再看 Go 額度（5 小時 $3、每週 $6、每月最多 $10）與 GOAT、MOAT 哪個划算。"
 permalink: 2026/11/26/Command-Code-方案性價比分析/
 translation_key: command-code-go-goat-moat-pricing-analysis
 translations:
@@ -21,11 +21,107 @@ tags:
 
 ![深藍色現代扁平向量插畫描繪三個階梯式發光方案積木台座與盾牌光環，右側搭配平滑交會的成本折數曲線與幾何代幣圖示，呈現 Command Code 訂閱方案與 Token 性價比分析主題](cover.jpg)
 
-剛接觸 **Command Code** 的開發者，看到官網列出 **Go**、**GOAT** 和 **MOAT** 三個方案時，十個有九個會先愣一下：這三個到底誰取代誰？訂了 **GOAT** 還需要買 **MOAT** 嗎？還是乾脆只買 **MOAT** 就好？其實只要換個生活比喻，整套定價邏輯三秒就能看懂：**Go 和 GOAT 像是「打一折的預付禮券」，MOAT 則是「好市多四折會員卡」——而且兩張卡可以同時疊加使用。**
+**12 月更新（查證日期：2026-12-23）**
 
-這篇文章以 **2026 年 11 月 26 日** 的官方方案資料為基準、聚焦多數人主力使用的 **DeepSeek V4.1 Flash**（以下金額皆為美元），透過互動式長條圖、五方案折線圖、區間示意圖與決策流程圖，把**各方案真實支出、平均 Token 折數、MOAT 回本門檻、每月省錢幅度與各用量最佳組合**一次拆解清楚，不講複雜數學，讓你兩分鐘就能選出最省荷包的訂閱組合。
+- **出現 403 先別換金鑰。** 12/15 起，Go 擋下舊版官方程式，更新到 CLI 1.96.0、桌面版 0.2.4、VS Code 擴充 0.2.7 以上就能繼續用。
+- **第三方工具或腳本接 Go，更新沒有用。** Go 只限官方 CLI、桌面版與 VS Code 擴充；要接 API 或其他工具，得用 GOAT 以上或 MOAT。
+- **Go 額度現在是 5 小時 $3、每週 $6、每月最多 $10**，月費一樣是 $1。（以上三點來源：[官方 Go 方案頁](https://commandcode.ai/docs/plans/go)）
+- **GOAT 在 12 月有四個模型額度變少**：每月額度 Qwen 3.8 27B 剩 $15、DeepSeek V4.1 Flash Fast 剩 $45、GLM-5.3 剩 $60、DeepSeek V4.1 Flash Ultrafast 剩 $10（[官方 GOAT 方案頁](https://commandcode.ai/docs/plans/goat)）。
+- **怎麼選**：只用官方程式、DeepSeek V4.1 Flash 每月用不到 $18.33，留在 Go；要接 API 或用更多，選 GOAT；每月超過 $108.33 再加 MOAT 年繳。
+
+下面先教你判斷錯誤，再看新額度，最後用 DeepSeek V4.1 Flash 把 Go、GOAT、MOAT 的帳算一遍。金額都是美元，「用量」指 Token 的原價價值，不是你付出去的錢。
 
 <!--more-->
+
+## Command Code 403、401 錯誤怎麼判斷
+
+版本太舊和方案不支援，回的都是 **HTTP 403**。要分辨，看訊息內容和你用的是哪個工具：
+
+| 你看到的狀況 | 怎麼處理 | 原因 | 來源 |
+| :--- | :--- | :--- | :--- |
+| **HTTP 403**，訊息寫「This version of Command Code is no longer supported」 | **更新**到 CLI 1.96.0、桌面版 0.2.4、VS Code 擴充 0.2.7 以上 | 官方程式低於 Go 的最低版本 | 版本與訊息：[官方 Go 頁](https://commandcode.ai/docs/plans/go)。狀態碼：第三方 [#157](https://github.com/Mars-Sea/dsh-commandcode-provider/issues/157)、[#76](https://github.com/MAXeaglet/commandcode-proxy/issues/76)（2026-12-15） |
+| **HTTP 403**，訊息寫「This method is not allowed」 | **更新無效**，要改用 GOAT 以上或 MOAT | 第三方工具、腳本或 API 接到 Go | [官方 Go 頁](https://commandcode.ai/docs/plans/go)；第三方 [#157](https://github.com/Mars-Sea/dsh-commandcode-provider/issues/157)（2026-12-15） |
+| 第三方工具顯示 **401 金鑰無效**，你買的是 **Go** | 換金鑰沒用，要改用 GOAT 以上或 MOAT | Go 的金鑰有效也不能接第三方工具。工具可能把 403 轉成 401，真正原因是版本或方案限制，**不一定是金鑰** | [官方 Go 頁](https://commandcode.ai/docs/plans/go)；第三方 [#76](https://github.com/MAXeaglet/commandcode-proxy/issues/76)（2026-12-15） |
+| 第三方工具顯示 **401 金鑰無效**，你買的是 **GOAT 以上或 MOAT** | **不用換方案。** 到 Studio 建立新的 API 金鑰，更新工具裡填的那把 | 工具裡的金鑰可能填錯、過期或失效。官方 CLI 能用只代表帳號正常，不代表這把金鑰有效 | [官方 API 文件](https://commandcode.ai/docs/provider)；使用者回報 [#1084](https://github.com/CommandCodeAI/command-code/issues/1084)（2026-10-29） |
+| 官方 CLI 顯示 **401** | 用 `cmd status` 檢查，再 `cmd logout`、`cmd login` 重新登入 | 登入失效或金鑰有誤 | [官方 401 說明](https://commandcode.ai/docs/troubleshooting/errors/unauthorized) |
+| **HTTP 400** `session_id_required` | 照官方說明送出 `CommandCode-Session-Id`；Claude Code 和 Codex 本來就會送 | GOAT、Pro、Max 的 API 請求沒帶對話 ID，台灣時間 12/24 07:59 起強制 | [官方 400 說明](https://commandcode.ai/docs/troubleshooting/errors/session_id_required) |
+| 訊息寫「You've reached your 5-hour usage limit」 | 等重置、用 `/extra` 加購，或升級方案 | 5 小時額度用完；HTTP 狀態碼未知 | [官方額度說明](https://commandcode.ai/docs/resources/usage-limits) |
+
+屬於第一列的話，這樣更新：
+
+- **CLI**：執行 `cmd update`，Windows 用 `cmdc update`；也可以跑 `npm i -g command-code@latest`。
+- **桌面版**：重新啟動讓它更新，或到[官方下載頁](https://commandcode.ai/download)重裝。
+- **VS Code 擴充**：在擴充功能面板找到 Command Code，按更新。
+
+## Go 額度上限：5 小時 $3、每週 $6、每月最多 $10
+
+| 期間 | 目前上限（官方，2026-12-23） | 舊值（第三方，2026-12-09 的頁面） | 變化 |
+| :--- | ---: | ---: | ---: |
+| 每 5 小時 | **$3** | $2 | +$1（+50%） |
+| 每週 | **$6** | $5 | +$1（+20%） |
+| 每月 | **最多 $10** | $10 | 金額沒變，多了「最多」 |
+
+目前值來自[官方額度說明](https://commandcode.ai/docs/resources/usage-limits)；舊值來自第三方專案 Fei-Craft/real-api-pricing 的 [PR #305](https://github.com/Fei-Craft/real-api-pricing/pull/305)（約 12/10 的紀錄）。它記到的是頁面改字的時間，**新上限真正生效的日期未知**。
+
+用之前要知道三件事：
+
+- **每月 $10 不是每個模型都有。** DeepSeek V4.1 Flash 是 $10，Qwen 3.8 27B 和 DeepSeek V4.1 Flash Fast 都是 $6，而且所有模型共用同一池。
+- **$3 和 $6 也是以每月 $10 的模型計算。** 每月 $6 的模型按比例換算，5 小時約 $1.80、每週約 $3.60。
+- **一週最多用掉每月額度的六成**，所以要用滿一個月的額度，至少得跨兩個週時段。時段從第一次使用開始算，用 `/usage` 可以看剩多少。
+
+三個方案放在一起看：
+
+| 項目 | Go | GOAT | MOAT |
+| :--- | ---: | ---: | ---: |
+| 月費 | $1 | $10 | 年繳 $60（每月 $5）或月繳 $10 |
+| 5 小時上限 | $3 | 最多 $20 | 無 |
+| 每週上限 | $6 | 最多 $50 | 無 |
+| 每月內含額度 | 最多 $10 | 最多 $100 | $0 |
+| API 與第三方工具 | 不行 | 可以 | 可以，只扣儲值 |
+| 刷卡處理費 | 有，金額未知 | 有，金額未知 | 無 |
+
+來源都是官方：[額度說明](https://commandcode.ai/docs/resources/usage-limits)、[定價頁](https://commandcode.ai/pricing)、[MOAT 說明](https://commandcode.ai/docs/moat)（2026-12-23 查證）。
+
+## 12 月模型額度變動：Qwen 3.8 27B 縮水最多
+
+這張表是 **GOAT 每個模型的每月額度**。「目前」欄已對過[官方 GOAT 方案頁](https://commandcode.ai/docs/plans/goat)，「變更前」和日期來自第三方紀錄：
+
+| 模型 | 變更前 | 目前 | 差額 | 剩下 | 第三方紀錄 |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| Qwen 3.8 27B | $70 | **$15** | −$55（約 −79%） | 約 21% | [PR #309](https://github.com/Fei-Craft/real-api-pricing/pull/309)（2026-12-15） |
+| DeepSeek V4.1 Flash Fast | $60 | **$45** | −$15（−25%） | 75% | [PR #309](https://github.com/Fei-Craft/real-api-pricing/pull/309)（2026-12-15） |
+| DeepSeek V4.1 Flash Ultrafast | $20 | **$10** | −$10（−50%） | 50% | [PR #305](https://github.com/Fei-Craft/real-api-pricing/pull/305)（2026-12-10） |
+| GLM-5.3 | $70 | **$60** | −$10（約 −14%） | 約 86% | [PR #312](https://github.com/Fei-Craft/real-api-pricing/pull/312)（2026-12-17） |
+| Kimi K3.1 Pro | $20 | **$60** | +$40（+200%） | 300% | [PR #310](https://github.com/Fei-Craft/real-api-pricing/pull/310)、[PR #312](https://github.com/Fei-Craft/real-api-pricing/pull/312)（2026-12-16、12-17） |
+
+Ultrafast 的單價在同一天也減半，所以官方估計的次數沒變，每月仍約 3,210 次請求。
+
+Go 這邊，PR #309 記錄 Qwen 3.8 27B 從 $10 降到 $6，DeepSeek V4.1 Flash Fast 維持 $6。**DeepSeek V4.1 Flash 沒有變**：Go 還是 $10，GOAT 還是 $100，所以後面以它計算的損益平衡仍然成立。
+
+## 新上限下，誰該買 Go、GOAT 還是 MOAT
+
+| 你的情況 | 買哪個 | 驗算 |
+| :--- | :--- | :--- |
+| 只用官方程式，V4.1 Flash 每月 $18.33 以下 | **Go** | $1 ＋ 超過 $10 的部分照原價 |
+| V4.1 Flash 每月 $20～$108.33 | **GOAT** | $10 ＋ 超過 $100 的部分照原價 |
+| V4.1 Flash 每月超過 $108.33 | **GOAT＋MOAT 年繳** | $5 ÷ 60% ＝ 超額 $8.33 回本 |
+| 一定要接 API 或第三方工具 | **GOAT**；V4.1 Flash 每月不到 $12.50 可單買 MOAT 年繳 | $5 ＋ $12.50 × 40% ＝ $10 |
+| 主力是 Qwen 3.8 27B | **Go**；需要 API 才選 GOAT | 每月用 $15：Go 付 $1 ＋ $9 ＝ $10，GOAT 也是 $10 |
+| 主力是 V4.1 Flash Fast | 每月 $15 以下 **Go**，以上 **GOAT** | $1 ＋（$15 － $6）＝ $10 |
+
+$18.33～$20 之間是 Go＋MOAT 最便宜，但最多只省 $0.67，可以略過。Qwen 3.8 27B 和 V4.1 Flash Fast 在 MOAT 都[沒有會員折扣](https://commandcode.ai/docs/moat)，為了它們加購 MOAT 不會省錢。
+
+**用量擠在幾天內，打平點會提早。** 5 小時和每週上限會讓你吃不完整個月的額度，其餘要用原價儲值補。以 DeepSeek V4.1 Flash 計算：
+
+| 用量怎麼分布 | 吃得到的額度（Go／GOAT） | Go 與 GOAT 打平 | GOAT 加 MOAT 年繳回本 |
+| :--- | ---: | ---: | ---: |
+| 平均分散整個月 | $10／$100 | $19 | $108.33 |
+| 全擠在同一週 | $6／$50 | $15 | $58.33 |
+| 全擠在 5 小時內 | $3／$20 | $12 | $28.33 |
+
+算法只有兩條：Go 與 GOAT 的打平點是 Go 吃得到的額度加 $9 月費差；加購 MOAT 的回本點是 GOAT 吃得到的額度加 $8.33。
+
+也就是說，如果你習慣**週末一次衝完，每月用到 $15 就值得從 Go 換 GOAT**，不必等到 $19。以上都沒計入 Go 與 GOAT 的刷卡處理費。
 
 ## 先用生活比喻看懂三個方案：一折禮券 vs 好市多會員卡
 
@@ -62,7 +158,7 @@ tags:
       "labelColor": "#047857"
     }
   ],
-  "note": "資料日期：2026/11/26｜MOAT 另提供月繳 $10（隨時取消）；疊加訂閱時先扣內含額度，超額享 DeepSeek V4.1 Flash 四折。"
+  "note": "資料日期：2026/12/23｜MOAT 另提供月繳 $10（隨時取消）；疊加訂閱時先扣內含額度，超額享 DeepSeek V4.1 Flash 四折。"
 }
 ```
 
@@ -218,7 +314,7 @@ tags:
       ]
     }
   ],
-  "note": "年度用量超過 $3,600 後，GOAT 會持續攀升至趨近 100%（原價），而 GOAT + MOAT 與 MOAT 均穩穩壓在 40%（四折）以內。"
+  "note": "年度用量超過 $3,600 後，GOAT 會持續攀升至趨近 100%（原價），GOAT + MOAT 維持在 40%（四折）以內，單買 MOAT 則一直略高於 40%。"
 }
 ```
 
@@ -416,7 +512,7 @@ tags:
 
 ## 30 秒決策流程圖：一張圖決定你的最佳訂閱組合
 
-如果你還在猶豫自己該怎麼下單，照著下面這張流程圖走一遍，30 秒就能做出最划算的決定：
+如果你還在猶豫自己該怎麼下單，照著下面這張流程圖走一遍，30 秒就能做出最划算的決定。第一關先看你要不要接 API 或第三方工具，因為 Go 不支援：
 
 ```mermaid
 flowchart TD
@@ -428,6 +524,7 @@ flowchart TD
     classDef done fill:#059669,stroke:#047857,stroke-width:2px,color:#ffffff;
 
     Start([評估每月 DeepSeek V4.1 Flash<br>原價 Token 用量]):::intake
+    G0["先確認：要接 API<br>或第三方工具嗎？"]:::gate
     G1["門檻一：每月原價用量<br>超過 $20 嗎？"]:::gate
     P_Go["選擇 Go 方案<br>每月 $1（內含 $10 額度）"]:::dev
     G2["門檻二：每月原價用量<br>會超過 $100 內含額度嗎？"]:::gate
@@ -436,7 +533,9 @@ flowchart TD
     P_Annual(["選擇 GOAT ＋ MOAT 年繳<br>每年超額破 $100 即回本"]):::done
     P_Monthly["保留 GOAT，爆量當月開 MOAT 月繳<br>單月超額破 $16.67 即回本"]:::test
 
-    Start --> G1
+    Start --> G0
+    G0 -->|不用，只用官方程式| G1
+    G0 -->|要，Go 不支援| G2
     G1 -->|否，20 美元以下| P_Go
     G1 -->|是，超過 20 美元| G2
     G2 -->|否，100 美元以內| P_Goat
@@ -447,7 +546,7 @@ flowchart TD
 
 最後再用四句話幫不同身分的讀者做個總結：
 
-- **輕度使用者**：選 **Go**，每月只需 **$1**，把試水溫成本壓到最低。
+- **輕度使用者**：只用官方 CLI、桌面版或 VS Code 擴充，選 **Go**，每月只需 **$1**。
 - **中度使用者**：選 **GOAT**，每月 **$10** 就能穩穩用足 **$100** 原價用量，是 CP 值最高的甜點區。
 - **重度使用者**：選 **GOAT＋MOAT（年繳）**，前段吃滿 GOAT 一折額度、超額全面套用 MOAT 四折。
 - **短期重度使用者**：平常留著 **GOAT**，遇到趕專案的爆量月份再開 **MOAT 月繳**。
@@ -464,15 +563,17 @@ flowchart TD
 
 把帳算清楚之後，刷卡前還有幾個實務細節一定要先留意，避免落入規則落差：
 
-1. **模型基準限制**：本文所有折扣與額度試算僅針對 **DeepSeek V4.1 Flash**，Command Code 上其他模型的內含優惠額度與 MOAT 折扣比例可能不同。
+1. **模型基準限制**：本文所有折扣與額度試算僅針對 **DeepSeek V4.1 Flash**，官方現在的型號名稱是 DeepSeek V4.1 Flash 1214。其他模型的額度與 MOAT 折扣不同，例如 Qwen 3.8 27B 在 GOAT 每月只有 $15，MOAT 也沒有折扣。
 2. **年度試算前提**：本文的年度用量皆以「目前優惠規則維持全年」為前提推算，並非官方保證整年固定不變的年度額度。
-3. **時段限額差異**：**Go** 與 **GOAT** 的內含額度按月計算，且受到**每 5 小時及每週用量限制**；如果你改用額外付費儲值的 Token，則不受這些時段限額約束。
-4. **Provider API 支援差異**：**Go** 的內含額度**不能**用於 Provider API（僅限在 Command Code 內使用），**GOAT** 則支援 Provider API。
+3. **時段限額差異**：**Go** 與 **GOAT** 的內含額度按月計算，且受到**每 5 小時及每週用量限制**：Go 是 $3 和 $6，GOAT 最多 $20 和 $50。額外儲值的 Token 不受時段限制。
+4. **Provider API 支援差異**：**Go** **不能**用 Provider API，加買儲值也不行，只能在官方 CLI、桌面版與 VS Code 擴充使用。**GOAT** 支援 Provider API，會扣方案額度；**MOAT API** 只扣儲值，不扣方案額度。
 5. **極低用量選項**：如果你一個月連 $1 都用不到，也可以完全不訂閱任何方案，直接按量付費即可。
-6. **未納入項目**：本文未將 **Pro**、**Max** 等其他方案，以及海外刷卡手續費、稅金與匯率波動計入成本。
+6. **未納入項目**：本文未將 **Pro**、**Max** 等其他方案，以及 Go 與 GOAT 的刷卡處理費（官方頁面沒寫金額）、海外刷卡手續費、稅金與匯率波動計入成本。
 7. **淡旺季用量波動**：年度平均比較假設每個月的用量分布均勻；如果你的專案有明顯淡旺季落差，請改以**實際額外原價儲值金額**來判斷是否跨過回本門檻，才不會高估或低估省錢幅度。
 
 ## 參考資料
+
+**官方（2026-12-23 查證）**
 
 - [Command Code MOAT 會員說明](https://commandcode.ai/zh/moat)
 - [Command Code Go 方案文件](https://commandcode.ai/docs/plans/go)
@@ -480,3 +581,16 @@ flowchart TD
 - [Command Code 官方定價頁](https://commandcode.ai/pricing)
 - [Command Code Provider API 文件](https://commandcode.ai/docs/provider)
 - [Command Code 使用量限制說明](https://commandcode.ai/docs/resources/usage-limits)
+- [Command Code 401 錯誤說明](https://commandcode.ai/docs/troubleshooting/errors/unauthorized)
+- [Command Code 400 session_id_required 說明](https://commandcode.ai/docs/troubleshooting/errors/session_id_required)
+- [Command Code MOAT 模型與 API 文件](https://commandcode.ai/docs/moat)
+
+**第三方紀錄（不是官方公告）**
+
+- Go 上限改字、V4.1 Flash Ultrafast 額度與單價減半：[Fei-Craft/real-api-pricing PR #305](https://github.com/Fei-Craft/real-api-pricing/pull/305)（2026-12-10）
+- Qwen 3.8 27B 與 V4.1 Flash Fast 額度調降：[PR #309](https://github.com/Fei-Craft/real-api-pricing/pull/309)（2026-12-15）
+- Kimi K3.1 Pro 額度調升：[PR #310](https://github.com/Fei-Craft/real-api-pricing/pull/310)（2026-12-16）
+- GLM-5.3 調降、Kimi K3.1 Pro 再調升：[PR #312](https://github.com/Fei-Craft/real-api-pricing/pull/312)（2026-12-17）
+- Go 舊版與第三方工具回報 403：[Mars-Sea/dsh-commandcode-provider #157](https://github.com/Mars-Sea/dsh-commandcode-provider/issues/157)（2026-12-15）
+- 403 被工具轉成 401：[MAXeaglet/commandcode-proxy #76](https://github.com/MAXeaglet/commandcode-proxy/issues/76)（2026-12-15）
+- GOAT 金鑰中途失效、換新後恢復（使用者回報）：[CommandCodeAI/command-code #1084](https://github.com/CommandCodeAI/command-code/issues/1084)（2026-10-29）
