@@ -1,7 +1,7 @@
 ---
 title: "Command Code 方案怎麼選？12/15 後 Go 額度、403 錯誤與 GOAT、MOAT 比較"
 date: 2026-11-26 11:34:00
-updated: 2026-12-23 14:00:00
+updated: 2026-12-28 13:30:00
 description: "Command Code Go 出現 403 錯誤？12/15 起舊版被擋，第三方工具和 API 也不能接 Go。先用一張表判斷該更新還是換方案，再看 Go 額度（5 小時 $3、每週 $6、每月最多 $10）與 GOAT、MOAT 哪個划算。"
 permalink: 2026/11/26/Command-Code-方案性價比分析/
 translation_key: command-code-go-goat-moat-pricing-analysis
@@ -550,6 +550,8 @@ flowchart TD
 - **中度使用者**：選 **GOAT**，每月 **$10** 就能穩穩用足 **$100** 原價用量，是 CP 值最高的甜點區。
 - **重度使用者**：選 **GOAT＋MOAT（年繳）**，前段吃滿 GOAT 一折額度、超額全面套用 MOAT 四折。
 - **短期重度使用者**：平常留著 **GOAT**，遇到趕專案的爆量月份再開 **MOAT 月繳**。
+
+打算接別的工具的話，買之前先看 [Command Code 能不能接 Claude Code、OpenCode、Codex](/2026/12/26/command-code-provider-api-client-guide/)。**Go 加值也不能接**，GOAT 目前也不建議只為了 Claude Code 買。
 
 給已經訂閱 GOAT 的人最簡單、完全不用開計算機的判斷口訣：
 

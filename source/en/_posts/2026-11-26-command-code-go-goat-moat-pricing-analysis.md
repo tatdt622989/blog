@@ -1,7 +1,7 @@
 ---
 title: "Command Code Go Limits and 403 Errors After 12/15: Go vs GOAT vs MOAT"
 date: 2026-11-26 11:34:00
-updated: 2026-12-23 14:00:00
+updated: 2026-12-28 13:30:00
 description: "Command Code Go error 403? Old clients are blocked since 12/15. See the fix, Go plan limits ($3/5h, $6/week, up to $10/mo), when GOAT or MOAT wins."
 permalink: 2026/11/26/command-code-go-goat-moat-pricing-analysis/
 translation_key: command-code-go-goat-moat-pricing-analysis
@@ -550,6 +550,8 @@ In four quick lines:
 - **Moderate users**: Pick **GOAT** ($10/mo for $100 in DeepSeek list usage)—the single highest-value sweet spot.
 - **Heavy users**: Pick **GOAT + MOAT (Annual)** to combine GOAT's 90%-off allowance with MOAT's 60%-off overage rate.
 - **Bursty heavy users**: Keep **GOAT**, and toggle on **MOAT Monthly** only in high-volume months.
+
+Planning to use it with another tool? Check [which Command Code plans work with OpenCode, Claude Code and Codex](/en/2026/12/26/command-code-provider-api-client-guide/) before you buy. **Go won't connect even with credits**, and I wouldn't buy GOAT just for Claude Code yet.
 
 If you already subscribe to GOAT, remember just two rules of thumb:
 

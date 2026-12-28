@@ -15,7 +15,7 @@ tags:
   - Codex
   - Cursor
 date: 2026-05-06 21:30:00
-updated: 2026-12-22 00:30:00
+updated: 2026-12-26 21:00:00
 ---
 
 ![Claude Code、Codex、Cursor 三款 AI coding 工具比較封面](cover-v2.jpg)
@@ -128,6 +128,8 @@ Pro 與 Max 都有 5 小時 session 與每週上限，Claude、Claude Code 與 I
 | 每天高強度、平行開多個任務 | **Claude Max 20x** 或 **ChatGPT Pro** |
 
 想知道每月 $20、$30、$100、$200 各該買哪個，見 [2026 年 12 月 AI 寫程式訂閱比較](/2026/09/14/ai-coding-tools-subscription-comparison/)；Codex 額度一直被重置的背景，見 [OpenAI 為什麼不停重置 Codex 額度](/2026/07/13/OpenAI-為什麼不停重置-Codex-額度/)。如果想進一步了解 Claude Code 怎麼靠寫程式減少工具呼叫浪費，可讀 [Claude Code 的 Code Mode 是什麼？](/2026/11/15/Claude-Code-的-Code-Mode-是什麼？用生活例子看懂-AI-如何靠寫程式少走冤枉路/)；對現代開發工具鏈為何大量改寫成 Rust 有興趣，則見 [Rust 為什麼越來越紅？Discord、Linux、GitHub 都改用 Rust 的原因與反例](/2026/11/12/Rust-為什麼越來越紅？Discord、Linux、GitHub-都改用-Rust-的原因與反例/)。
+
+想讓 Claude Code 改接 Command Code 的模型，先看 [Command Code 串接指南](/2026/12/26/command-code-provider-api-client-guide/)。Command Code 的 API 目前會拒絕 Claude Code 送出的 system 角色訊息，不建議只為了這個用途買方案。
 
 ## 參考資料
 

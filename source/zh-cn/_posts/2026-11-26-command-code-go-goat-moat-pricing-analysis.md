@@ -1,7 +1,7 @@
 ---
 title: "Command Code 套餐怎么选？12/15 后 Go 额度、403 报错与 GOAT、MOAT 对比"
 date: 2026-11-26 11:34:00
-updated: 2026-12-23 14:00:00
+updated: 2026-12-28 13:30:00
 description: "Command Code Go 报错 403？12/15 起旧版被停用，第三方工具和 API 也不能接 Go。先用一张表判断该升级还是换方案，再看 Go 额度（5 小时 $3、每周 $6、每月最多 $10）和 GOAT、MOAT 哪个划算。"
 permalink: 2026/11/26/command-code-go-goat-moat-pricing-analysis/
 translation_key: command-code-go-goat-moat-pricing-analysis
@@ -550,6 +550,8 @@ flowchart TD
 - **中度用户**：选 **GOAT**，每月 **$10** 拿下 **$100** 原价额度，是性价比最高的甜点区。
 - **重度用户**：选 **GOAT＋MOAT（年付）**，吃满 GOAT 前段一折，再用 MOAT 四折打底超额用量。
 - **阶段性爆量用户**：日常保持 **GOAT**，只在需要大量 Token 的冲刺月份加购 **MOAT 月付**。
+
+打算接入其他工具的话，下单前先看 [Command Code 能不能接入 Claude Code、OpenCode、Codex](/zh-cn/2026/12/26/command-code-provider-api-client-guide/)。**Go 充值也接不了**，GOAT 目前也不建议只为了 Claude Code 买。
 
 对于已经订阅 GOAT 的用户，不用每次按计算器，直接记住这两句判断口诀即可：
 

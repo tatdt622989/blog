@@ -1,7 +1,7 @@
 ---
 title: "OpenCode Go 方案性價比分析：Go、Go Plus 與按量付費怎麼選最省？"
 date: 2026-12-11 18:20:00
-updated: 2026-12-11 18:20:00
+updated: 2026-12-26 21:00:00
 description: "實算 OpenCode Go 的 Go $10、Go Plus $40 與 Console 按量付費：30 款模型共用額度怎麼扣、5 小時與每週上限、DeepSeek V4.1 Flash 與 GLM-5.3 的額度倍率，以及升級 Go Plus 的回本用量。"
 permalink: 2026/12/11/OpenCode-Go-方案性價比分析/
 translation_key: opencode-go-plus-pricing-analysis
@@ -200,6 +200,8 @@ Go 的定價頁替每個模型標了一個「每月上限」，意思是**整個
 | 在外部工具使用 | Claude Code、Codex 等驗證過的客戶端 | GOAT 支援 Provider API |
 
 只用 DeepSeek V4.1 Flash 的話，兩邊的額度一樣，差別在超額：Command Code 要另付 MOAT 會費才能打四折，OpenCode Console 的標價目前就是四折，但每次儲值要多付 4.6% + $0.31。如果想在同一個月費裡輪流用 Kimi K3、GLM-5.4、Qwen4 Max 這些不同模型，OpenCode Go 的共用池比較有彈性。
+
+想在 OpenCode 裡用 Command Code 的模型，設定檔和連線錯誤的處理方式寫在 [Command Code 串接指南](/2026/12/26/command-code-provider-api-client-guide/)。
 
 ## 下手前的 6 個注意事項
 

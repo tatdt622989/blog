@@ -1,7 +1,7 @@
 ---
 title: "OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?"
 date: 2026-12-11 18:20:00
-updated: 2026-12-11 18:20:00
+updated: 2026-12-26 21:00:00
 description: "OpenCode Go $10 vs Go Plus $40 vs pay-as-you-go: shared quota math, 5-hour and weekly caps, model multipliers, and when Go Plus pays off."
 permalink: 2026/12/11/opencode-go-plus-pricing-analysis/
 translation_key: opencode-go-plus-pricing-analysis
@@ -200,6 +200,8 @@ Both cost $10 a month and both give $100 of DeepSeek V4.1 Flash quota. The main 
 | Use in external tools | Verified clients such as Claude Code and Codex | GOAT supports a Provider API |
 
 If you use only DeepSeek V4.1 Flash, the quota is the same and the difference is overage: Command Code needs a paid MOAT membership to get 60% off, while OpenCode Console's list price is already 40% of the original, but every top-up costs an extra 4.6% + $0.31. If you want to rotate between different models such as Kimi K3, GLM-5.4 and Qwen4 Max on one subscription, OpenCode Go's shared pool is more flexible.
+
+To use Command Code models inside OpenCode, see the [Command Code setup guide](/en/2026/12/26/command-code-provider-api-client-guide/) for the config file and error fixes.
 
 ## 6 Things to Know Before You Buy
 

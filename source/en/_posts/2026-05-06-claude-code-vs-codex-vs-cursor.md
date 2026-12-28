@@ -14,7 +14,7 @@ tags:
   - Codex
   - Cursor
 date: 2026-05-06 21:30:00
-updated: 2026-12-22 00:30:00
+updated: 2026-12-26 21:00:00
 ---
 
 ![Claude Code, Codex, and Cursor AI coding workflow comparison](cover-v2.jpg)
@@ -127,6 +127,8 @@ The pool refreshes weekly and is shared with Grok apps. [Cursor pricing](https:/
 | You code intensively and run many tasks in parallel | **Claude Max 20x** or **ChatGPT Pro** |
 
 To decide what to buy at $20, $30, $100 or $200 a month, see the [December 2026 AI coding subscription comparison](/en/2026/09/14/ai-coding-tools-subscription-comparison/). To see how Claude Code reduces tool-calling overhead with scripting, read [What Is Claude Code's Code Mode?](/en/2026/11/15/claude-code-mode-explained/), or explore why modern dev toolchains keep rewriting core components in Rust in [Why Is Rust So Popular?](/en/2026/11/12/why-rust-is-popular-2026/).
+
+Thinking of pointing Claude Code at Command Code's models? Read the [Command Code setup guide](/en/2026/12/26/command-code-provider-api-client-guide/) first. Command Code's API currently rejects the system-role messages Claude Code sends, so don't buy a plan just for this.
 
 ## Official References
 

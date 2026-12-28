@@ -16,7 +16,7 @@ tags:
   - Codex
   - Cursor
 date: 2026-05-06 21:30:00
-updated: 2026-12-22 00:30:00
+updated: 2026-12-26 21:00:00
 ---
 
 ![Claude Code、Codex、Cursor 三款 AI 编程工具对比封面](cover-v2.jpg)
@@ -129,6 +129,8 @@ Pro 和 Max 都有 5 小时会话上限和每周上限，Claude、Claude Code �
 | 每天高强度编码、多任务并行 | **Claude Max 20x** 或 **ChatGPT Pro** |
 
 想知道每月 $20、$30、$100、$200 各该买哪个，见 [2026 年 12 月 AI 编程订阅对比](/zh-cn/2026/09/14/ai-coding-tools-subscription-comparison/)。想进一步了解 Claude Code 如何通过写脚本降低工具调用开销，推荐阅读 [Claude Code 的 Code Mode 是什么？](/zh-cn/2026/11/15/claude-code-mode-explained/)；如果好奇为何越来越多底层开发工具链转向 Rust，可延伸阅读 [Rust 为什么越来越火？Discord、Linux、GitHub 纷纷转向 Rust 的原因与反例](/zh-cn/2026/11/12/why-rust-is-popular-2026/)。
+
+想让 Claude Code 改接 Command Code 的模型，先看 [Command Code 接入指南](/zh-cn/2026/12/26/command-code-provider-api-client-guide/)。Command Code 的 API 目前会拒绝 Claude Code 发送的 system 角色消息，不建议只为了这个用途买套餐。
 
 ## 参考资料
 
