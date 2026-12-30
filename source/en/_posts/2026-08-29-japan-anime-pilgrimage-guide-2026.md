@@ -19,7 +19,7 @@ tags:
   - Anime Tourism
   - Independent Travel
 date: 2026-08-29 15:30:00
-updated: 2026-08-29 23:08:27
+updated: 2026-12-30 00:30:00
 ---
 
 ![Illustration of a 2026 Japan anime pilgrimage by train](cover.jpg)
@@ -123,7 +123,7 @@ Two rural locations may be only ten kilometers apart while their bus runs once e
 
 ### Save Key Information Offline
 
-Keep tickets, hotel addresses, offline maps, and official location guides on your phone. IC cards such as Suica and PASMO are convenient in major cities, but smaller buses, ferries, and shops may still require cash.
+Keep tickets, hotel addresses, offline maps, and official location guides on your phone. IC cards such as Suica and PASMO are convenient in major cities, but smaller buses, ferries, and shops may still require cash. An IC card is not always enough for trains marked 特急, so [check which ones need a limited express ticket](/en/2026/12/30/japan-limited-express-extra-fee-lookup/).
 
 ## Photography and Community Etiquette
 

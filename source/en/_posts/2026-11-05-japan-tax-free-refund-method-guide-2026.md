@@ -1,7 +1,7 @@
 ---
 title: "Japan Tax-Free Refund 2026: New Rules & 8 Airport Kiosks"
 date: 2026-11-05 12:00:00
-updated: 2026-11-25 00:30:00
+updated: 2026-12-30 00:30:00
 description: "Japan's Nov 2026 tax-free refund charges tax at the till and refunds after customs check. Rules, fees, and Haneda, Narita, Kansai & Kobe kiosks."
 permalink: 2026/11/05/japan-tax-free-refund-method-guide-2026/
 translation_key: japan-tax-free-refund-method-guide-2026
@@ -94,6 +94,7 @@ Enter the 10% and 8% amounts for each checkout to see what each receipt returns 
 - A passport scan takes seconds, but a red result means queuing for an inspection, so arrive early. If you give up on an inspection to make your flight, it counts as **not confirmed**, and neither the airline nor customs will compensate you.
 - Most cash refund machines are **airside** (Narita also has some landside). You can only use them after the customs check.
 - If you connect from a domestic flight to an international one, do the check at your **last airport in Japan**.
+- Some airport trains, such as the Keisei Skyliner, Nankai Rapi:t and JR Haruka, need a ticket on top of Suica. Check yours in [Do I need a limited express ticket in Japan?](/en/2026/12/30/japan-limited-express-extra-fee-lookup/)
 
 ## Kiosk locations at major airports
 

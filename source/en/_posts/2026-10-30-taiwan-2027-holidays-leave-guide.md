@@ -1,7 +1,7 @@
 ---
 title: "Taiwan Public Holidays 2027: All 9 Long Weekends and How to Turn 5 Days Off Into 16"
 date: 2026-10-30 10:00:00
-updated: 2026-10-30 10:00:00
+updated: 2026-12-30 00:30:00
 description: "Taiwan's 2027 holidays: 121 days off, 9 long weekends, a 7-day Lunar New Year and no make-up workdays, plus the best days to take leave."
 permalink: 2026/10/30/taiwan-2027-holidays-leave-guide/
 translation_key: taiwan-2027-holidays-leave-guide
@@ -84,6 +84,8 @@ If you are traveling to or from Taiwan during a long weekend, two small tools I 
 - [Currency Converter](https://tool.6yuwei.com/en/exchange-rate/) to check hotel and ticket prices in New Taiwan dollars.
 
 Both are free, need no sign-up, and run in your browser.
+
+Heading to Japan for one of these breaks? Some limited express trains take just an IC card and others need a second ticket. [Check yours by company and train name](/en/2026/12/30/japan-limited-express-extra-fee-lookup/).
 
 ## Do private companies follow this calendar?
 

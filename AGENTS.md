@@ -98,6 +98,10 @@ tags:
    - **英文文章**：`source/en/_posts/YYYY-MM-DD-<英文slug>.md`，front-matter 須包含 `permalink: YYYY/MM/DD/<英文slug>/`、相同 `translation_key`、`translations.zh-TW: /YYYY/MM/DD/<繁中標題URL>/` 與 `translations.zh-CN: /zh-cn/YYYY/MM/DD/<英文slug>/`。
    - **資源目錄**：簡中與英文文章資產目錄 `source/zh-cn/_posts/YYYY-MM-DD-<英文slug>/` 及 `source/en/_posts/YYYY-MM-DD-<英文slug>/` 須放置同名 `cover.jpg` 與相關插圖。
 
+8. **日本特急加價查詢的票價只改一個地方**
+   - 三種語言的「日本電車寫特急」文章共用 `lib/japan-limited-express-data.js`，文章裡用 `{% japan_express companies %}` 這類標籤輸出表格（可用的表列在 `scripts/japan-limited-express.js`）。
+   - 改票價或規則時改資料檔，查證日期一起更新；價差和省下的分鐘數由程式算。文章內文少數手寫的金額（JR 東日本 50 公里的例子、已公布的變更）三份要一起改。
+
 ### 3. 本機預覽
 
 ```bash
