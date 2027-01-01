@@ -1,7 +1,7 @@
 ---
 title: "AI 编程订阅对比（2026 年 12 月）：Claude Code、Codex、Cursor 每月 $20 到 $200 怎么选"
 date: 2026-09-14 01:45:00
-updated: 2026-12-26 14:00:00
+updated: 2027-01-01 17:00:00
 translation_key: ai-frontend-coding-subscriptions-value-guide
 description: "2026 年 12 月 AI 编程订阅对比：每月 $20、$30、$100、$200 各能买到哪些套餐、该选哪个。讲清 Cursor 更名 Grok Build 后的新老套餐、Claude Pro 与 Max、Ultra 的区别，以及 ChatGPT 聊天会不会占用 Codex 额度。"
 permalink: 2026/09/14/ai-coding-tools-subscription-comparison/
@@ -52,7 +52,7 @@ tags:
 
 Claude Max 和 Ultra 没有年付。在 iOS、Android 上订阅 Claude，价格可能和网页不同。
 
-如果只想花 1 到 10 美元、主要用 DeepSeek 这类模型，还可以看看 Command Code；额度和限制见 [Command Code Go、GOAT、MOAT 套餐对比](/zh-cn/2026/11/26/command-code-go-goat-moat-pricing-analysis/)。
+如果只想花 1 到 10 美元、主要用 DeepSeek 这类模型，还可以看看 Command Code；额度和限制见 [Command Code Go、GOAT、MOAT 套餐对比](/zh-cn/2026/11/26/command-code-go-goat-moat-pricing-analysis/)。想直接订 GLM、Kimi 或 MiniMax 官方的套餐，[GLM、Kimi、MiniMax 编程套餐对比](/zh-cn/2026/12/24/glm-kimi-minimax-coding-plan-guide/)列了国际版和中国版的价格，也写了哪一档不能写代码。
 
 ## ChatGPT 聊天会不会占用 Codex 的额度？
 

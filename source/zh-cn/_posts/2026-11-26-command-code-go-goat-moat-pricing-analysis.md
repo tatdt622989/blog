@@ -1,7 +1,7 @@
 ---
 title: "Command Code 套餐怎么选？12/15 后 Go 额度、403 报错与 GOAT、MOAT 对比"
 date: 2026-11-26 11:34:00
-updated: 2026-12-28 13:30:00
+updated: 2027-01-01 17:00:00
 description: "Command Code Go 报错 403？12/15 起旧版被停用，第三方工具和 API 也不能接 Go。先用一张表判断该升级还是换方案，再看 Go 额度（5 小时 $3、每周 $6、每月最多 $10）和 GOAT、MOAT 哪个划算。"
 permalink: 2026/11/26/command-code-go-goat-moat-pricing-analysis/
 translation_key: command-code-go-goat-moat-pricing-analysis
@@ -559,7 +559,7 @@ flowchart TD
 
 **如果单月额外原价充值的金额超过 $16.67，就值得考虑加购 MOAT 月付。**
 
-说到底，**MOAT 的核心定位并不是替代 GOAT，而是在 GOAT 内含额度耗尽之后，帮你把额外 Token 成本直接砍掉六成。** 如果你还在横向对比其他 AI 编程工具或模型能力，也可以顺便参考[Claude Code vs Codex vs Cursor 对比](/zh-cn/2026/05/06/claude-code-vs-codex-vs-cursor/)和[Artificial Analysis 排行榜完全指南](/zh-cn/2026/08/17/artificial-analysis-definitive-guide-llm-selection/)，先确认工具和模型是否契合自己的开发流，再挑最省钱的付费姿势。
+说到底，**MOAT 的核心定位并不是替代 GOAT，而是在 GOAT 内含额度耗尽之后，帮你把额外 Token 成本直接砍掉六成。** 如果你还在横向对比其他 AI 编程工具或模型能力，也可以顺便参考[Claude Code vs Codex vs Cursor 对比](/zh-cn/2026/05/06/claude-code-vs-codex-vs-cursor/)和[Artificial Analysis 排行榜完全指南](/zh-cn/2026/08/17/artificial-analysis-definitive-guide-llm-selection/)，先确认工具和模型是否契合自己的开发流，再挑最省钱的付费姿势。想直接订 GLM、Kimi 或 MiniMax 官方的套餐，[GLM、Kimi、MiniMax 编程套餐对比](/zh-cn/2026/12/24/glm-kimi-minimax-coding-plan-guide/)列了国际版和中国版的价格，也写了哪一档不能写代码。
 
 ## 下单前必读的 7 个注意事项与限制
 

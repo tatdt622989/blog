@@ -1,7 +1,7 @@
 ---
 title: "OpenCode Go Pricing: Go vs Go Plus vs Pay-As-You-Go, Which Saves the Most?"
 date: 2026-12-11 18:20:00
-updated: 2026-12-26 21:00:00
+updated: 2027-01-01 17:00:00
 description: "OpenCode Go $10 vs Go Plus $40 vs pay-as-you-go: shared quota math, 5-hour and weekly caps, model multipliers, and when Go Plus pays off."
 permalink: 2026/12/11/opencode-go-plus-pricing-analysis/
 translation_key: opencode-go-plus-pricing-analysis
@@ -212,7 +212,7 @@ To use Command Code models inside OpenCode, see the [Command Code setup guide](/
 5. **Go Teams isn't for individuals**: you can open Go Teams alone, but $20 buys only $5 more quota than Go, a lower multiplier. Its value is centralized team management and billing.
 6. **Refund terms**: request within 14 days of the charge and with less than half of the current period's quota used; usage under 5% qualifies for a full refund.
 
-If you want to run Gemini for free, see [using GCP's $300 free credit with OpenCode](/en/2026/08/21/gcp-300-credit-opencode-gemini/). To compare how much usage $20 buys across platforms, see [how to buy AI subscriptions for the best value](/en/2026/09/17/how-to-buy-ai-subscriptions-best-value/).
+If you want to run Gemini for free, see [using GCP's $300 free credit with OpenCode](/en/2026/08/21/gcp-300-credit-opencode-gemini/). To compare how much usage $20 buys across platforms, see [how to buy AI subscriptions for the best value](/en/2026/09/17/how-to-buy-ai-subscriptions-best-value/). If you would rather subscribe to GLM, Kimi or MiniMax directly, the [GLM, Kimi and MiniMax coding plan comparison](/en/2026/12/24/glm-kimi-minimax-coding-plan-guide/) lists international and China prices, plus the tier that cannot code.
 
 ## References
 

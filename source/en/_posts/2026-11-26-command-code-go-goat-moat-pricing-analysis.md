@@ -1,7 +1,7 @@
 ---
 title: "Command Code Go Limits and 403 Errors After 12/15: Go vs GOAT vs MOAT"
 date: 2026-11-26 11:34:00
-updated: 2026-12-28 13:30:00
+updated: 2027-01-01 17:00:00
 description: "Command Code Go error 403? Old clients are blocked since 12/15. See the fix, Go plan limits ($3/5h, $6/week, up to $10/mo), when GOAT or MOAT wins."
 permalink: 2026/11/26/command-code-go-goat-moat-pricing-analysis/
 translation_key: command-code-go-goat-moat-pricing-analysis
@@ -559,7 +559,7 @@ If you already subscribe to GOAT, remember just two rules of thumb:
 
 **If a single month's overage top-ups at list price exceed $16.67, Monthly MOAT pays for itself.**
 
-Ultimately, **MOAT is not designed to replace GOAT—it is built to slash your overage token bills by 60% once GOAT's monthly bucket runs out.** If you are also comparing broader coding agent ecosystems and model quality before locking in a stack, check out our [Claude Code vs Codex vs Cursor comparison](/en/2026/05/06/claude-code-vs-codex-vs-cursor/) and [Artificial Analysis LLM benchmark guide](/en/2026/08/17/artificial-analysis-definitive-guide-llm-selection/).
+Ultimately, **MOAT is not designed to replace GOAT—it is built to slash your overage token bills by 60% once GOAT's monthly bucket runs out.** If you are also comparing broader coding agent ecosystems and model quality before locking in a stack, check out our [Claude Code vs Codex vs Cursor comparison](/en/2026/05/06/claude-code-vs-codex-vs-cursor/) and [Artificial Analysis LLM benchmark guide](/en/2026/08/17/artificial-analysis-definitive-guide-llm-selection/). If you would rather subscribe to GLM, Kimi or MiniMax directly, the [GLM, Kimi and MiniMax coding plan comparison](/en/2026/12/24/glm-kimi-minimax-coding-plan-guide/) lists international and China prices, plus the tier that cannot code.
 
 ## 7 Important Caveats Before You Subscribe
 

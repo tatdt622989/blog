@@ -1,7 +1,7 @@
 ---
 title: "AI Coding Subscription Comparison (December 2026): Claude Code vs Codex vs Cursor, $20 to $200"
 date: 2026-09-14 01:45:00
-updated: 2026-12-26 14:00:00
+updated: 2027-01-01 17:00:00
 translation_key: ai-frontend-coding-subscriptions-value-guide
 description: "AI coding subscriptions compared for December 2026: what to buy at $20, $30, $100 or $200 a month, and whether ChatGPT chat eats your Codex limits."
 permalink: 2026/09/14/ai-coding-tools-subscription-comparison/
@@ -52,7 +52,7 @@ Two cases where the answer changes:
 
 Claude Max and Ultra have no annual option. Claude prices on iOS and Android can differ from the web.
 
-If you want to spend $1 to $10 and mostly use models like DeepSeek, Command Code is another option. See [Command Code Go vs GOAT vs MOAT](/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/) for its limits and restrictions.
+If you want to spend $1 to $10 and mostly use models like DeepSeek, Command Code is another option. See [Command Code Go vs GOAT vs MOAT](/en/2026/11/26/command-code-go-goat-moat-pricing-analysis/) for its limits and restrictions. If you would rather subscribe to GLM, Kimi or MiniMax directly, the [GLM, Kimi and MiniMax coding plan comparison](/en/2026/12/24/glm-kimi-minimax-coding-plan-guide/) lists international and China prices, plus the tier that cannot code.
 
 ## Does ChatGPT chat use up your Codex limits?
 

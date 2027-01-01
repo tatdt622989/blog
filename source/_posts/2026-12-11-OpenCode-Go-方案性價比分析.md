@@ -1,7 +1,7 @@
 ---
 title: "OpenCode Go 方案性價比分析：Go、Go Plus 與按量付費怎麼選最省？"
 date: 2026-12-11 18:20:00
-updated: 2026-12-26 21:00:00
+updated: 2027-01-01 17:00:00
 description: "實算 OpenCode Go 的 Go $10、Go Plus $40 與 Console 按量付費：30 款模型共用額度怎麼扣、5 小時與每週上限、DeepSeek V4.1 Flash 與 GLM-5.3 的額度倍率，以及升級 Go Plus 的回本用量。"
 permalink: 2026/12/11/OpenCode-Go-方案性價比分析/
 translation_key: opencode-go-plus-pricing-analysis
@@ -212,7 +212,7 @@ Go 的定價頁替每個模型標了一個「每月上限」，意思是**整個
 5. **Go Teams 不適合個人**：一個人也能開 Go Teams，但 $20 只換到比 Go 多 $5 的額度，倍率比 Go 低。它的價值在於團隊統一管理與帳單。
 6. **退款條件**：扣款後 14 天內申請，而且當期額度用不到一半可以退款；用量在 5% 以下可以全額退費。
 
-如果你的目標是免費跑 Gemini，可以看[用 GCP 300 美金試用金串接 OpenCode](/2026/08/21/用-GCP-300-美金免費額度，在-OpenCode-爽用-Gemini-最新模型/)。想跨平台比較每 $20 能換到多少用量，可以看 [AI 訂閱怎麼買最划算](/2026/09/17/how-to-buy-ai-subscriptions-best-value/)。
+如果你的目標是免費跑 Gemini，可以看[用 GCP 300 美金試用金串接 OpenCode](/2026/08/21/用-GCP-300-美金免費額度，在-OpenCode-爽用-Gemini-最新模型/)。想跨平台比較每 $20 能換到多少用量，可以看 [AI 訂閱怎麼買最划算](/2026/09/17/how-to-buy-ai-subscriptions-best-value/)。想直接訂 GLM、Kimi 或 MiniMax 官方的方案，[GLM、Kimi、MiniMax 寫程式方案比較](/2026/12/24/GLM-Kimi-MiniMax-寫程式方案比較/)列了國際版和中國版的價格，也寫了哪一檔不能寫程式。
 
 ## 參考資料
 
