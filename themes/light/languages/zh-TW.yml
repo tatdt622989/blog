@@ -53,6 +53,10 @@ topics_empty: 找不到符合的主題，請試試其他關鍵字。
 topic_description: "瀏覽 6yuwei 部落格中與「%s」相關的文章、教學與實測筆記。"
 table_scroll_label: 表格，可左右捲動
 table_scroll_hint: 左右滑動查看完整表格；鍵盤可使用方向鍵。
+diagram_title: 流程圖
+diagram_zoom_in: 放大
+diagram_zoom_out: 縮小
+diagram_reset: 重置
 start_here_title: 從這裡開始
 start_here_description: 挑一個現在想解決的問題，直接看實用教學。
 start_here_dev_map: 看完整開發地圖

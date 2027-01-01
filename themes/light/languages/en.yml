@@ -53,6 +53,10 @@ topics_empty: No matching topics. Try another keyword.
 topic_description: "Explore articles, tutorials, and hands-on notes about %s on the 6yuwei blog."
 table_scroll_label: Table, scroll horizontally for more columns
 table_scroll_hint: Scroll horizontally to view the full table. You can also use the arrow keys.
+diagram_title: Diagram
+diagram_zoom_in: Zoom in
+diagram_zoom_out: Zoom out
+diagram_reset: Reset
 start_here_title: Start here
 start_here_description: Pick a problem and go straight to a practical guide.
 start_here_dev_map: See the full dev map

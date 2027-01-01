@@ -16,6 +16,7 @@ description: 本部落格專用的 Mermaid 流程圖設計與排版手冊。當�
    * 系統已透過 `scripts/mermaid-support.js` 自動轉換為安全標籤，跳過 Hexo 默認代碼高亮。
 2. **純按鈕精準縮放 (零手勢干擾)**：
    * 每個流程圖卡片右上角配備：**`＋ 放大`**、**`－ 縮小`**、**`↺ 重置`** 與比例百分比顯示。
+   * 工具列的標題、按鈕文字與提示文字跟著頁面語言顯示，字串放在 `themes/light/languages/` 的 `zh-TW.yml`、`zh-CN.yml`、`en.yml`（`diagram_title`、`diagram_zoom_in`、`diagram_zoom_out`、`diagram_reset`），不要寫死在 `after_footer.ejs`。
    * **零手勢干擾原則**：嚴禁任何會攔截網頁上下滾動的拖曳平移（Pan）或雙指手勢，讀者在手機或桌機正常閱讀滑動頁面時 100% 平滑順暢。
    * **自適應滾動**：當點擊放大時，容器自然展開橫向滑動軸（`overflow-x: auto`），不影響全頁垂直流暢滾動。
 

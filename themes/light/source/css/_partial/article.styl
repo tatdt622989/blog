@@ -200,6 +200,8 @@ article
       
       .mermaid-header
         display flex
+        flex-wrap wrap
+        gap 6px
         justify-content space-between
         align-items center
         padding 10px 14px
@@ -217,8 +219,11 @@ article
           color #334155
         .mermaid-tools
           display inline-flex
+          flex-wrap wrap
+          justify-content flex-end
           align-items center
           gap 6px
+          margin-left auto
 
           .zoom-level
             font-size 12px
@@ -240,6 +245,7 @@ article
             border-radius 6px
             font-size 12px
             font-weight 500
+            white-space nowrap
             cursor pointer
             transition all 0.15s ease
             user-select none

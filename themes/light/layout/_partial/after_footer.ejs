@@ -87,12 +87,12 @@ window.addEventListener('DOMContentLoaded', function(){
           var header = document.createElement('div');
           header.className = 'mermaid-header';
           header.innerHTML = `
-            <span class="mermaid-title">架構流程圖</span>
+            <span class="mermaid-title"><%= __('diagram_title') %></span>
             <div class="mermaid-tools">
               <span class="zoom-level">100%</span>
-              <button class="mermaid-btn btn-zoom-in" title="放大">＋ 放大</button>
-              <button class="mermaid-btn btn-zoom-out" title="縮小">－ 縮小</button>
-              <button class="mermaid-btn btn-reset" title="重置">↺ 重置</button>
+              <button class="mermaid-btn btn-zoom-in" title="<%= __('diagram_zoom_in') %>">＋ <%= __('diagram_zoom_in') %></button>
+              <button class="mermaid-btn btn-zoom-out" title="<%= __('diagram_zoom_out') %>">－ <%= __('diagram_zoom_out') %></button>
+              <button class="mermaid-btn btn-reset" title="<%= __('diagram_reset') %>">↺ <%= __('diagram_reset') %></button>
             </div>
           `;
 
